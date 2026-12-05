@@ -1,8 +1,0 @@
-{
-  "direction": "LSM-Adaptive minus LSM-no-Gas",
-  "paired_seeds": 30,
-  "mean": 664286.5666666667,
-  "ci95_low": -241668.09648493084,
-  "ci95_high": 1570241.229818264,
-  "documentation_matches": false
-}

@@ -22,3 +22,15 @@ __pycache__/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Generated report bundle and intermediate experiment evidence.
+/outputs/project_report_package/
+/outputs/v3_m5_smoke/
+/outputs/v3_m5_acceptance_2026-12-05/
+/outputs/v3_m5_acceptance_audit_2026-12-05/
+/outputs/v3_m5_gas_fix_acceptance/
+
+# Retain the final M0 baseline only.
+/outputs/v3_baseline/m0-2026-12-05/
+/outputs/v3_baseline/m0-2026-12-05-r2/
+/outputs/v3_baseline/m0-acceptance-2026-12-05/
