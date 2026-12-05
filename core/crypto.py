@@ -2,6 +2,7 @@
 
 import json
 import re
+import hashlib
 
 from eth_account import Account
 from eth_account.messages import encode_defunct
@@ -20,6 +21,12 @@ def canonical_payload(record: SignedRecord) -> str:
         ensure_ascii=True,
         allow_nan=False,
     )
+
+
+def digest_json(payload: object) -> str:
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=True, allow_nan=False)
+    return "0x" + hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def sign_record(record: SignedRecord, private_key: str | bytes) -> str:

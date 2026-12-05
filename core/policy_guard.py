@@ -6,7 +6,7 @@ from enum import Enum
 
 from eth_utils import is_address, is_same_address
 
-from core.crypto import verify_record
+from core.crypto import digest_json, verify_record
 from core.models import (
     AuthorizationMandate,
     GatewayAcceptance,
@@ -76,10 +76,13 @@ def verify_quote_binding(
     *,
     trusted_payee: str,
     now: int,
+    trusted_provider: str | None = None,
+    provider_id: str | None = None,
 ) -> bool:
     """Verify provider signature, expiry, and every quote field bound to the intent."""
     return (
         is_address(trusted_payee)
+        and (provider_id is None or quote.provider_id == provider_id)
         and now < quote.expires_at
         and intent.quote_id == quote.quote_id
         and intent.endpoint == quote.endpoint
@@ -87,13 +90,14 @@ def verify_quote_binding(
         and intent.param_hash == quote.param_hash
         and is_same_address(intent.payee, quote.payee)
         and is_same_address(quote.payee, trusted_payee)
-        and verify_record(quote, trusted_payee)
+        and verify_record(quote, trusted_payee if trusted_provider is None else trusted_provider)
     )
 
 
 def verify_acceptance_binding(
     acceptance: GatewayAcceptance,
     intent: PaymentIntent,
+    quote: ServiceQuote,
     *,
     provider_id: str,
     trusted_gateway: str,
@@ -104,6 +108,8 @@ def verify_acceptance_binding(
         and acceptance.mandate_id == intent.mandate_id
         and acceptance.provider_id == provider_id
         and acceptance.reserved_amount == intent.amount
+        and acceptance.intent_digest == digest_json(intent.model_dump(mode="json"))
+        and acceptance.quote_digest == digest_json(quote.model_dump(mode="json"))
         and verify_record(acceptance, trusted_gateway)
     )
 
@@ -118,6 +124,8 @@ def verify_service_receipt(
         return False
     if (receipt.intent_id != acceptance.intent_id
             or receipt.provider_id != acceptance.provider_id
+            or receipt.intent_digest != acceptance.intent_digest
+            or receipt.quote_digest != acceptance.quote_digest
             or not verify_record(receipt, trusted_provider)):
         return False
     if receipt.delivery_status == "DELIVERED":

@@ -1,0 +1,27 @@
+{
+  "case": "admission-concurrency",
+  "expected": "Five concurrent 2-unit requests admit two",
+  "chain_id": 131277322940537,
+  "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "accounting": {
+    "settled": 0,
+    "cancelled": 0,
+    "result_unknown": 0,
+    "outstanding": 4,
+    "admission_cap": 4,
+    "owner_debit": 0,
+    "onchain_spent": 0,
+    "provider_credit": 0,
+    "four_party_difference": 0
+  },
+  "recovery_events": [],
+  "payments": [],
+  "windows": [],
+  "outcomes": [
+    "Reserved",
+    "CapExceeded",
+    "CapExceeded",
+    "CapExceeded",
+    "Reserved"
+  ]
+}

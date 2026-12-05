@@ -1,0 +1,226 @@
+{
+  "case": "F-01",
+  "expected": "Timeout resolves from signed provider status; one debit",
+  "chain_id": 131277322940537,
+  "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "accounting": {
+    "settled": 2,
+    "cancelled": 0,
+    "result_unknown": 0,
+    "outstanding": 0,
+    "admission_cap": 4,
+    "owner_debit": 2,
+    "onchain_spent": 2,
+    "provider_credit": 2,
+    "four_party_difference": 0
+  },
+  "recovery_events": [
+    {
+      "event_id": 1,
+      "record_key": "delivery:i-1",
+      "action": "query_provider",
+      "outcome": "Payable",
+      "created_at": 130,
+      "detail": {
+        "detail": ""
+      }
+    },
+    {
+      "event_id": 2,
+      "record_key": "window:w-01",
+      "action": "broadcast",
+      "outcome": "Settled",
+      "created_at": 150,
+      "detail": {
+        "detail": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+        "tx_hash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94"
+      }
+    }
+  ],
+  "payments": [
+    {
+      "payment": {
+        "intent_id": "i-1",
+        "mandate_id": "m4-session",
+        "idempotency_key": "key-1",
+        "request_payload": "{\"amount\":2,\"endpoint\":\"data\",\"idempotency_key\":\"key-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"nonce\":\"n-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"payee\":\"0x55adAf0b8Ee75b90929Ea36BB4Cdf5371056441F\",\"quote_id\":\"q-1\",\"record_type\":\"payment_intent\"}",
+        "protocol_version": "v3",
+        "endpoint": "data",
+        "payee": "0x55adAf0b8Ee75b90929Ea36BB4Cdf5371056441F",
+        "amount": 2,
+        "state": "Settled",
+        "batch_id": "w-01:sub:0",
+        "created_at": 100,
+        "payable_at": 130.0
+      },
+      "evidence": {
+        "intent_id": "i-1",
+        "intent_json": "{\"signature\":\"f07742ead77883f35501a2abbfad23018aedf4aa630fcf36b21e7c710493448d489b26dd90020f6e53daddbc999e17de83239ff9543e5ae5216e47f321da98a41c\",\"record_type\":\"payment_intent\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"endpoint\":\"data\",\"payee\":\"0x55adAf0b8Ee75b90929Ea36BB4Cdf5371056441F\",\"amount\":2,\"nonce\":\"n-1\",\"idempotency_key\":\"key-1\",\"quote_id\":\"q-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\"}",
+        "quote_json": "{\"signature\":\"856752591b039462d6b3826be1b2f1b44502bb54a161a63ef1d96872ed7f5ee269b237f1f17734fcfff64c97b408f29ffc2fb70ff96bfb619d388e9b9fa843bd1c\",\"record_type\":\"service_quote\",\"quote_id\":\"q-1\",\"provider_id\":\"provider-data\",\"endpoint\":\"data\",\"payee\":\"0x55adAf0b8Ee75b90929Ea36BB4Cdf5371056441F\",\"amount\":2,\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"expires_at\":500}",
+        "acceptance_json": "{\"signature\":\"26c5a98b7efe5bf6f3bda083e5d522d34089e7b486ff056adc41a72fbfa68b2e4a502f0d35839199a24fd6a1e8e3925ed6c999090f41ca35781654c4a36bffef1b\",\"record_type\":\"gateway_acceptance\",\"acceptance_id\":\"a-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"provider_id\":\"provider-data\",\"reserved_amount\":2,\"intent_digest\":\"0xff4aca1ce675ca50d8e764fac5defcbc5e9543baf901af3c941071182cdfc9ee\",\"quote_digest\":\"0xc50c8d8cdad08b64aa009d08e1f12202ebc7354cac6a80454f62b7e66c2a2749\",\"issued_at\":110}",
+        "receipt_json": "{\"signature\":\"fad11f16c11ddc715f8df8de01bed44aa7b081ecc7afe35a6ed1f077b8ed06552a64573daffaf60790e211b76ba510c3b301954dba3cf29a8fb78a014b4c6ba01c\",\"record_type\":\"service_receipt\",\"receipt_id\":\"receipt-i-1\",\"intent_id\":\"i-1\",\"provider_id\":\"provider-data\",\"intent_digest\":\"0xff4aca1ce675ca50d8e764fac5defcbc5e9543baf901af3c941071182cdfc9ee\",\"quote_digest\":\"0xc50c8d8cdad08b64aa009d08e1f12202ebc7354cac6a80454f62b7e66c2a2749\",\"delivery_status\":\"DELIVERED\",\"charged_amount\":2,\"result_hash\":\"0x2cad33326b15fee7acfc266786690f81069d3f9a6cb2728b027559baa614c81d\",\"completed_at\":120}",
+        "result_json": "{\"endpoint\":\"data\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"params\":{\"index\":1},\"result\":{\"rows\":25,\"source\":\"hk-fx-sample-feed\",\"status\":\"delivered\"},\"service\":\"Data\",\"unit_price\":2}",
+        "result_digest": "0x2cad33326b15fee7acfc266786690f81069d3f9a6cb2728b027559baa614c81d"
+      },
+      "events": [
+        {
+          "event_id": 1,
+          "intent_id": "i-1",
+          "from_state": null,
+          "to_state": "Reserved",
+          "reason": "Admitted",
+          "created_at": 100
+        },
+        {
+          "event_id": 2,
+          "intent_id": "i-1",
+          "from_state": "Reserved",
+          "to_state": "DeliveryUncertain",
+          "reason": "Timeout",
+          "created_at": 121
+        },
+        {
+          "event_id": 3,
+          "intent_id": "i-1",
+          "from_state": "DeliveryUncertain",
+          "to_state": "Payable",
+          "reason": "DELIVERED:0x2cad33326b15fee7acfc266786690f81069d3f9a6cb2728b027559baa614c81d",
+          "created_at": 130
+        },
+        {
+          "event_id": 4,
+          "intent_id": "i-1",
+          "from_state": "Payable",
+          "to_state": "Batched",
+          "reason": "Window:w-01",
+          "created_at": 140
+        },
+        {
+          "event_id": 5,
+          "intent_id": "i-1",
+          "from_state": "Batched",
+          "to_state": "Submitted",
+          "reason": "Submitted:0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+          "created_at": 150
+        },
+        {
+          "event_id": 6,
+          "intent_id": "i-1",
+          "from_state": "Submitted",
+          "to_state": "Settled",
+          "reason": "Settled:0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+          "created_at": 150
+        }
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "window": {
+        "window_id": "w-01",
+        "mandate_id": "m4-session",
+        "records_digest": "0xa5184ba032446709df74550bd2c41b34853c29da951aa1dc469e190b0e3869f6",
+        "total_amount": 2,
+        "status": "Settled",
+        "tx_hash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+        "chain_receipt_json": "{\"batch_id\":\"0x4f5457801a6314d5afe2d221322be07aa9ddb57f137a456215858bb179055cef\",\"block_number\":6,\"payments\":[{\"amount\":2,\"payee\":\"0x55adAf0b8Ee75b90929Ea36BB4Cdf5371056441F\"}],\"session_id\":\"0x640a933bbbe47c9a2e5f902c7d4146d1e25e08f70f317bd10cfcce01daaf68e0\",\"status\":1,\"total\":2,\"transaction_hash\":\"0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94\"}",
+        "owner": "0x8419A96F9561Df190648585E00A9695eF2df08c8",
+        "session_cap": 10,
+        "groups": [
+          {
+            "window_id": "w-01",
+            "payee": "0x55adaf0b8ee75b90929ea36bb4cdf5371056441f",
+            "amount": 2,
+            "event_index": 0
+          }
+        ],
+        "items": [
+          {
+            "intent_id": "i-1",
+            "window_id": "w-01",
+            "batch_id": "w-01:sub:0",
+            "provider_id": "provider-data",
+            "payee": "0x55adaf0b8ee75b90929ea36bb4cdf5371056441f",
+            "amount": 2,
+            "receipt_hash": "0x46d35a3ede5a95369ba4a3404cb42ee368ce980f9f686f66d1c293571f801935"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": "w-01:sub:0",
+            "mandate_id": "m4-session",
+            "total_amount": 2,
+            "status": "Settled",
+            "records_digest": "0x22e964f6b55dec9e62172ff873428f21f62f755429d30f4892866fe0f1df0cbf",
+            "provider_id": "provider-data",
+            "provider_payee": "0x55adaf0b8ee75b90929ea36bb4cdf5371056441f",
+            "tx_hash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "tx_hash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+          "window_id": "w-01",
+          "attempt_no": 1,
+          "chain_id": 131277322940537,
+          "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "gateway_address": "0x1E9C383b1aC59087BB64384Fe3B22a6cc2fB76ce",
+          "nonce": 0,
+          "raw_tx": "0xf9017080843b9aca00830f424094f2e246bb76df876cef8b38ae84130f4f55de395b80b90104a77500bb640a933bbbe47c9a2e5f902c7d4146d1e25e08f70f317bd10cfcce01daaf68e04f5457801a6314d5afe2d221322be07aa9ddb57f137a456215858bb179055cef000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000055adaf0b8ee75b90929ea36bb4cdf5371056441f0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000286eecac466e115a0d1e0808a6ba1180eaa049d61261628164f3e207a4d8b9954393918750c056434a07ee81f0a5ac93d0613f06cd8c84b3bf0d56025741f192585efb678f9ff20aab7",
+          "status": "Confirmed",
+          "error": null,
+          "created_at": 150
+        }
+      ],
+      "raw_chain_receipt": {
+        "blockHash": "0xd2f2ed753670db50632bd5141358766f904c6cfe3aaeae2888c4b39b31f136ce",
+        "blockNumber": 6,
+        "contractAddress": null,
+        "cumulativeGasUsed": 108913,
+        "effectiveGasPrice": 1000000000,
+        "from": "0x1E9C383b1aC59087BB64384Fe3B22a6cc2fB76ce",
+        "gasUsed": 108913,
+        "logs": [
+          {
+            "type": "mined",
+            "logIndex": 0,
+            "transactionIndex": 0,
+            "transactionHash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+            "blockHash": "0xd2f2ed753670db50632bd5141358766f904c6cfe3aaeae2888c4b39b31f136ce",
+            "blockNumber": 6,
+            "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "topics": [
+              "0x045f378280fcb3fa3107fcafa1cf5ea2afdc32af144bc2fa1a3682753b203c55",
+              "0x640a933bbbe47c9a2e5f902c7d4146d1e25e08f70f317bd10cfcce01daaf68e0",
+              "0x4f5457801a6314d5afe2d221322be07aa9ddb57f137a456215858bb179055cef",
+              "0x00000000000000000000000055adaf0b8ee75b90929ea36bb4cdf5371056441f"
+            ]
+          },
+          {
+            "type": "mined",
+            "logIndex": 1,
+            "transactionIndex": 0,
+            "transactionHash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+            "blockHash": "0xd2f2ed753670db50632bd5141358766f904c6cfe3aaeae2888c4b39b31f136ce",
+            "blockNumber": 6,
+            "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001",
+            "topics": [
+              "0x151775cf560339e68c6b213b353456477ca2ea43939d6d20af24b8a5e4b1d8ac",
+              "0x640a933bbbe47c9a2e5f902c7d4146d1e25e08f70f317bd10cfcce01daaf68e0",
+              "0x4f5457801a6314d5afe2d221322be07aa9ddb57f137a456215858bb179055cef"
+            ]
+          }
+        ],
+        "state_root": "0x01",
+        "status": 1,
+        "to": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+        "transactionHash": "0x161140c153ac1939a92cdac15f6a0d22e5f6daa8487f15d2e5c1307759e81b94",
+        "transactionIndex": 0,
+        "type": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+$ C:\Users\Collins\Python\FTEC5510\project\FTEC5510\.venv\Scripts\python.exe scripts/check_environment.py
+Solidity 0.8.20; Py-EVM backend: OK
+Contract: 0xF2E246BB76DF876Cef8b38ae84130F4F55De395b
+Transaction: 63d14d09cb66c9bba3fa291de0ce4008672b349a91e17e8d7f626aecee8b3e5c; gasUsed: 43718
+Contract call and state check: PASS

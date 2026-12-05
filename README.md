@@ -70,6 +70,44 @@ macOS / Linux：
 
 `services/mock_services.py` 实现 Data（2 分）和 Compute（15 分）两个内存模拟端点并返回规范 JSON 的 SHA-256 交付摘要。`experiments/run_check.py` 使用统一的 ECDSA 密钥驱动 Owner 授权/建会话、Agent 签发 5 笔混合采购（`3×2 + 2×15 = 36`，初始预算 `50`）、`LedgerDB` 全周期状态流转（`Reserved → Payable → Batched → Submitted → Settled`）与本地 `SettlementLedger.sol` 批量结算，并校验两条独立对账等式（`50 == 14 + 36` 与 `Settled_DB == OnChain Owner 扣款 == 服务商入账合计 == 链上事件 == 36`，`diff = 0`）。汇总结果保存在 `outputs/interim_summary.json`。
 
+## v3 M1：可信支付证据链
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q tests/test_v3_m1.py
+.venv/Scripts/python.exe -m experiments.run_v3_check
+```
+
+v3 注册服务商签名地址、Provider ID 和网关签名地址。原子预留要求有效签名报价；网关接收单签入完整意图与报价的摘要，在服务执行前验签并落库；仅请求绑定、签名及结果摘要均匹配的 `DELIVERED` 回执可转 `Payable`，明确的 `FAILED` 回执才可取消。超时保留 `DeliveryUncertain` 与额度。模拟服务将每个 `intent_id` 的终态写入独立 SQLite 数据库，可在响应丢失后查询。五笔 v3 场景按 Provider 分两批结算，输出 `outputs/v3_m1_summary.json`，不覆盖中期证据。实现和信任边界见 [v3_M1_可信支付证据链.md](docs/v3_M1_可信支付证据链.md)。
+
+## v3 M2：按收款方聚合与 Gas 实测
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q tests/test_m2_netting.py
+.venv/Scripts/python.exe -m experiments.run_m2_check
+.venv/Scripts/python.exe -m experiments.bench_m2_gas
+.venv/Scripts/python.exe -m experiments.verify_m2_gas
+```
+
+M2 从网关账本重验十笔 v3 成功回执，在一个结算窗口内归集为 Data 14 分和 Compute 45 分；窗口保存逐笔明细、子批次与链上聚合事件的映射。`outputs/v3_m2/ten_purchase.json` 保存端到端回执与对账，`outputs/v3_m2/gas/` 保存三方案相同清单的 Py-EVM Gas 原始回执和图表。详见 [v3_M2_清分与Gas验收.md](docs/v3_M2_清分与Gas验收.md)。
+
+## v3 M3：三指标联合调度
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q tests/test_m3_scheduler.py
+.venv/Scripts/python.exe -m experiments.run_m3_check
+```
+
+`LSMAdaptivePolicy` 在会话全局 `Payable` 队列上使用 EWMA 到达率、未结算额度占用和外部费用倍率；额度压力、笔数/金额硬上限及最早提交期限优先于费用权衡。`run_scheduler_tick()` 记录决策并将选中的意图交给 M2 结算窗口。示例输出 `outputs/v3_m3/scheduler_check.json`，保留十条决策快照、签名证据、窗口映射及链上回执。规则、唤醒条件和消融开关见 [v3_M3_联合调度验收.md](docs/v3_M3_联合调度验收.md)。
+
+## v3 M4：故障恢复与双层预算
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q tests/test_m4_recovery.py
+.venv/Scripts/python.exe -m experiments.run_m4_check
+```
+
+`recover_all()` 扫描未决交付和结算窗口；服务商签名终态或经交易 calldata、事件和固定窗口 ID 核验的链回执是状态推进依据。签名交易在广播前写入 SQLite，重启后优先查链、必要时重播同一交易。六案与并发预算测试的原始日志、回执及四方对账位于 `outputs/v3_m4/`。规则、复现步骤和链上信任边界见 [v3_M4_故障恢复与双层预算验收.md](docs/v3_M4_故障恢复与双层预算验收.md)。
+
 ### 全量验收一键复现（macOS / Linux 示例）
 
 ```bash

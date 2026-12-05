@@ -81,6 +81,8 @@ class GatewayAcceptance(SignedRecord):
     mandate_id: str = Field(min_length=1)
     provider_id: str = Field(min_length=1)
     reserved_amount: int = Field(gt=0)
+    intent_digest: str = Field(pattern=r"^0x[0-9a-f]{64}$")
+    quote_digest: str = Field(pattern=r"^0x[0-9a-f]{64}$")
     issued_at: int = Field(gt=0)
 
 
@@ -89,6 +91,8 @@ class ServiceReceipt(SignedRecord):
     receipt_id: str = Field(min_length=1)
     intent_id: str = Field(min_length=1)
     provider_id: str = Field(min_length=1)
+    intent_digest: str = Field(pattern=r"^0x[0-9a-f]{64}$")
+    quote_digest: str = Field(pattern=r"^0x[0-9a-f]{64}$")
     delivery_status: Literal["DELIVERED", "FAILED"]
     charged_amount: int = Field(ge=0)
     result_hash: str = Field(min_length=1)

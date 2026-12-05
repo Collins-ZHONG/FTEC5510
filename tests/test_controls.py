@@ -2,7 +2,7 @@ from eth_account import Account
 from pydantic import ValidationError
 import pytest
 
-from core.crypto import sign_record, verify_record
+from core.crypto import digest_json, sign_record, verify_record
 from core.models import AuthorizationMandate, PaymentIntent
 from core.policy_guard import (
     DecisionCode,
@@ -138,22 +138,38 @@ def test_signed_quote_is_bound_to_intent_and_trusted_provider(scenario):
 
 def test_acceptance_and_receipt_bind_provider_delivery(scenario):
     _, agent, provider, other, mandate, intent = scenario
+    quote = ServiceQuote(
+        quote_id="quote-1", provider_id="provider-data", endpoint="data",
+        payee=provider.address, amount=intent.amount,
+        param_hash="params-hash", expires_at=150,
+    )
+    quote = quote.model_copy(update={"signature": sign_record(quote, provider.key)})
+    intent = intent.model_copy(update={"quote_id": quote.quote_id, "param_hash": quote.param_hash})
+    intent = intent.model_copy(update={"signature": sign_record(intent, agent.key)})
     acceptance = GatewayAcceptance(
         acceptance_id="acceptance-1", intent_id=intent.intent_id,
         mandate_id=mandate.mandate_id, provider_id="provider-data",
-        reserved_amount=intent.amount, issued_at=110,
+        reserved_amount=intent.amount,
+        intent_digest=digest_json(intent.model_dump(mode="json")),
+        quote_digest=digest_json(quote.model_dump(mode="json")), issued_at=110,
     )
     acceptance = acceptance.model_copy(update={"signature": sign_record(acceptance, other.key)})
     assert not verify_acceptance_binding(
-        acceptance, intent, provider_id="provider-data", trusted_gateway=agent.address
+        acceptance, intent, quote, provider_id="provider-data", trusted_gateway=agent.address
     )
     acceptance = acceptance.model_copy(update={"signature": sign_record(acceptance, agent.key)})
     assert verify_acceptance_binding(
-        acceptance, intent, provider_id="provider-data", trusted_gateway=agent.address
+        acceptance, intent, quote, provider_id="provider-data", trusted_gateway=agent.address
+    )
+    changed_quote = quote.model_copy(update={"quote_id": "quote-2"})
+    assert not verify_acceptance_binding(
+        acceptance, intent, changed_quote, provider_id="provider-data",
+        trusted_gateway=agent.address,
     )
 
     receipt = ServiceReceipt(
         receipt_id="receipt-1", intent_id=intent.intent_id, provider_id="provider-data",
+        intent_digest=acceptance.intent_digest, quote_digest=acceptance.quote_digest,
         delivery_status="DELIVERED", charged_amount=intent.amount,
         result_hash="0x" + "ab" * 32, completed_at=120,
     )

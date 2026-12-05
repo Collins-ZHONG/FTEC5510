@@ -1,0 +1,3 @@
+N=1 transactions=10 total_gas=793486 gas_per_purchase=79348.6
+N=5 transactions=2 total_gas=240282 gas_per_purchase=24028.2
+N=10 transactions=1 total_gas=165127 gas_per_purchase=16512.7
