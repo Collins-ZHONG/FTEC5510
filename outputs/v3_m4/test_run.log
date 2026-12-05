@@ -2,19 +2,22 @@
 platform win32 -- Python 3.11.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Collins\Python\FTEC5510\project\FTEC5510\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: C:\Users\Collins\Python\FTEC5510\project\FTEC5510
-collecting ... collected 11 items
+collecting ... collected 14 items
 
-tests/test_m4_recovery.py::test_f01_timeout_after_provider_execution PASSED [  9%]
-tests/test_m4_recovery.py::test_f02_http_500_keeps_unknown_amount_reserved PASSED [ 18%]
-tests/test_m4_recovery.py::test_f03_forged_receipt_does_not_advance_payment PASSED [ 27%]
-tests/test_m4_recovery.py::test_f04_restart_after_provider_and_chain_execution PASSED [ 36%]
-tests/test_m4_recovery.py::test_f05_gas_and_owner_balance_shortage PASSED [ 45%]
-tests/test_m4_recovery.py::test_f06_duplicate_recovery_and_changed_window_id_limit PASSED [ 54%]
-tests/test_m4_recovery.py::test_signed_terminal_failure_is_the_only_release_signal PASSED [ 63%]
-tests/test_m4_recovery.py::test_sqlite_admission_cap_is_atomic_under_concurrent_requests PASSED [ 72%]
-tests/test_m4_recovery.py::test_contract_session_budget_rejects_over_cap PASSED [ 81%]
-tests/test_m4_recovery.py::test_parallel_windows_cannot_persist_same_gateway_nonce PASSED [ 90%]
+tests/test_m4_recovery.py::test_f01_timeout_after_provider_execution PASSED [  7%]
+tests/test_m4_recovery.py::test_f02_http_500_keeps_unknown_amount_reserved PASSED [ 14%]
+tests/test_m4_recovery.py::test_f03_forged_receipt_does_not_advance_payment PASSED [ 21%]
+tests/test_m4_recovery.py::test_f04_restart_after_provider_and_chain_execution PASSED [ 28%]
+tests/test_m4_recovery.py::test_reserved_after_gateway_crash_recovers_from_persisted_provider_status PASSED [ 35%]
+tests/test_m4_recovery.py::test_reserved_with_acceptance_keeps_budget_if_provider_has_no_status_or_errors PASSED [ 42%]
+tests/test_m4_recovery.py::test_reserved_without_acceptance_is_not_delivery_recovery_candidate PASSED [ 50%]
+tests/test_m4_recovery.py::test_f05_gas_and_owner_balance_shortage PASSED [ 57%]
+tests/test_m4_recovery.py::test_f06_duplicate_recovery_and_changed_window_id_limit PASSED [ 64%]
+tests/test_m4_recovery.py::test_signed_terminal_failure_is_the_only_release_signal PASSED [ 71%]
+tests/test_m4_recovery.py::test_sqlite_admission_cap_is_atomic_under_concurrent_requests PASSED [ 78%]
+tests/test_m4_recovery.py::test_contract_session_budget_rejects_over_cap PASSED [ 85%]
+tests/test_m4_recovery.py::test_parallel_windows_cannot_persist_same_gateway_nonce PASSED [ 92%]
 tests/test_m4_recovery.py::test_confirmed_revert_requires_explicit_same_window_retry PASSED [100%]
 
 - generated xml file: C:\Users\Collins\Python\FTEC5510\project\FTEC5510\outputs\v3_m4\faults.xml -
-============================= 11 passed in 42.44s =============================
+============================= 14 passed in 59.30s =============================

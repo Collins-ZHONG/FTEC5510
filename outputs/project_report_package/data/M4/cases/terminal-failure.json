@@ -1,0 +1,75 @@
+{
+  "case": "terminal-failure",
+  "expected": "Signed FAILED releases exactly one reservation",
+  "chain_id": 131277322940537,
+  "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "accounting": {
+    "settled": 0,
+    "cancelled": 2,
+    "result_unknown": 0,
+    "outstanding": 0,
+    "admission_cap": 4,
+    "owner_debit": 0,
+    "onchain_spent": 0,
+    "provider_credit": 0,
+    "four_party_difference": 0
+  },
+  "recovery_events": [
+    {
+      "event_id": 1,
+      "record_key": "delivery:i-1",
+      "action": "query_provider",
+      "outcome": "Cancelled",
+      "created_at": 130,
+      "detail": {
+        "detail": ""
+      }
+    }
+  ],
+  "payments": [
+    {
+      "payment": {
+        "intent_id": "i-1",
+        "mandate_id": "m4-session",
+        "idempotency_key": "key-1",
+        "request_payload": "{\"amount\":2,\"endpoint\":\"data\",\"idempotency_key\":\"key-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"nonce\":\"n-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"quote_id\":\"q-1\",\"record_type\":\"payment_intent\"}",
+        "protocol_version": "v3",
+        "endpoint": "data",
+        "payee": "0xe4ba4549CbA0d605BD220101123fC5Da34c516D1",
+        "amount": 2,
+        "state": "Cancelled",
+        "batch_id": null,
+        "created_at": 100,
+        "payable_at": null
+      },
+      "evidence": {
+        "intent_id": "i-1",
+        "intent_json": "{\"signature\":\"6b4aac36eab8d3261be2cc7e3d7c4c53d011686e89efd6afb9bd836aaec5828028705f47cfd87136b17df1306b00a1c84c57638d7211c0827a4a9c44933d247a1c\",\"record_type\":\"payment_intent\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"endpoint\":\"data\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"amount\":2,\"nonce\":\"n-1\",\"idempotency_key\":\"key-1\",\"quote_id\":\"q-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\"}",
+        "quote_json": "{\"signature\":\"8e3e9b623ec09236f8c8834e7a9542adf24be0bc35efce32b01bba986b0d7f140412f73842024f96d07e00fdd33003028ad8592fa0412df952a262a5f0c6f21b1c\",\"record_type\":\"service_quote\",\"quote_id\":\"q-1\",\"provider_id\":\"provider-data\",\"endpoint\":\"data\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"amount\":2,\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"expires_at\":500}",
+        "acceptance_json": "{\"signature\":\"f60cfa1fb97d4836ff7ff64a18ddf8e93401865f79addf678c4525aab5fa935859d2141ef9716c9923b081eaf72cb5dde4b1555e2f3cad353bf128af9cd653e81b\",\"record_type\":\"gateway_acceptance\",\"acceptance_id\":\"a-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"provider_id\":\"provider-data\",\"reserved_amount\":2,\"intent_digest\":\"0x00b22de1b9fe1492a50bf63dd5fcb121a186257a6a6e004c36c8f78ba6f1a607\",\"quote_digest\":\"0xabc38027a49296ca170455c59702bdb4a57f1cb78d759eeb081f3af5d3ec7500\",\"issued_at\":110}",
+        "receipt_json": "{\"signature\":\"e921c8ec54122348eddcbabddbfb5bd7258617c3007ef1ad6decf7366e96dd254d1f727de3feaf8b134e6fe23bbbaea71de82ba14a0a02c841b550f6e4c8bd2f1c\",\"record_type\":\"service_receipt\",\"receipt_id\":\"receipt-i-1\",\"intent_id\":\"i-1\",\"provider_id\":\"provider-data\",\"intent_digest\":\"0x00b22de1b9fe1492a50bf63dd5fcb121a186257a6a6e004c36c8f78ba6f1a607\",\"quote_digest\":\"0xabc38027a49296ca170455c59702bdb4a57f1cb78d759eeb081f3af5d3ec7500\",\"delivery_status\":\"FAILED\",\"charged_amount\":0,\"result_hash\":\"0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef\",\"completed_at\":120}",
+        "result_json": "{\"intent_id\":\"i-1\",\"reason\":\"Simulated terminal failure\",\"status\":\"failed\"}",
+        "result_digest": "0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef"
+      },
+      "events": [
+        {
+          "event_id": 1,
+          "intent_id": "i-1",
+          "from_state": null,
+          "to_state": "Reserved",
+          "reason": "Admitted",
+          "created_at": 100
+        },
+        {
+          "event_id": 2,
+          "intent_id": "i-1",
+          "from_state": "Reserved",
+          "to_state": "Cancelled",
+          "reason": "FAILED:0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef",
+          "created_at": 130
+        }
+      ]
+    }
+  ],
+  "windows": []
+}

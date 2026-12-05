@@ -1,0 +1,11 @@
+{
+  "unique_runs": 2430,
+  "regenerated_matching_traces": 90,
+  "requests_per_trace": 1000,
+  "caps_respected": true,
+  "all_terminal": true,
+  "missing_or_duplicate_settlements": 0,
+  "reconciliation_differences": 0,
+  "summary_rebuild_matches": true,
+  "identical_rebuilt_figures": 11
+}

@@ -106,6 +106,24 @@
       "evidence_file": "cases/F-06.json"
     }
   ],
+  "reserved_crash_regressions_passed": true,
+  "reserved_crash_regressions": [
+    {
+      "case": "reserved-crash",
+      "passed": true,
+      "evidence_file": "cases/reserved-crash.json"
+    },
+    {
+      "case": "reserved-unknown",
+      "passed": true,
+      "evidence_file": "cases/reserved-unknown.json"
+    },
+    {
+      "case": "not-dispatched",
+      "passed": true,
+      "evidence_file": null
+    }
+  ],
   "junit_file": "faults.xml",
   "log_file": "test_run.log"
 }

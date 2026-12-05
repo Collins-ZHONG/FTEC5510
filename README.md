@@ -106,7 +106,17 @@ M2 从网关账本重验十笔 v3 成功回执，在一个结算窗口内归集�
 .venv/Scripts/python.exe -m experiments.run_m4_check
 ```
 
-`recover_all()` 扫描未决交付和结算窗口；服务商签名终态或经交易 calldata、事件和固定窗口 ID 核验的链回执是状态推进依据。签名交易在广播前写入 SQLite，重启后优先查链、必要时重播同一交易。六案与并发预算测试的原始日志、回执及四方对账位于 `outputs/v3_m4/`。规则、复现步骤和链上信任边界见 [v3_M4_故障恢复与双层预算验收.md](docs/v3_M4_故障恢复与双层预算验收.md)。
+`recover_all()` 扫描 `DeliveryUncertain`、已持久化接收单的 v3 `Reserved` 和结算窗口；服务商签名终态或经交易 calldata、事件和固定窗口 ID 核验的链回执是状态推进依据。签名交易在广播前写入 SQLite，重启后优先查链、必要时重播同一交易。六案、`Reserved` 崩溃窗口回归与并发预算测试的原始日志、回执及四方对账位于 `outputs/v3_m4/`。规则、复现步骤和链上信任边界见 [v3_M4_故障恢复与双层预算验收.md](docs/v3_M4_故障恢复与双层预算验收.md)。
+
+## v3 M5：策略对照与三项消融
+
+```powershell
+.venv/Scripts/python.exe -m experiments.run_m5_strategy
+.venv/Scripts/python.exe -m experiments.plot_strategy_results
+.venv/Scripts/python.exe -m pytest -q tests/test_m5_strategy.py
+```
+
+M5 按冻结协议生成稳定、稀疏、突发三类各 30 条、每条 1,000 笔的成对轨迹，并在每种负载上追加动态 Gas 和 `admission_cap=60` 两类压力场景。九种策略共 2,430 次运行；CSV 保存每个 seed 的结果，压缩 JSON 保存外生轨迹，汇总包含均值和配对 95% 区间，11 张图可直接从 CSV 重建。Gas 使用 M2 Py-EVM 回执拟合，M5 本身为事件仿真，未将模拟 Gas 表述为链上实测。详细结果、统计口径和限制见 [v3_M5_策略对照与三项消融验收.md](docs/v3_M5_策略对照与三项消融验收.md)。
 
 ### 全量验收一键复现（macOS / Linux 示例）
 

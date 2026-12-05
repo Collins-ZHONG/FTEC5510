@@ -213,9 +213,9 @@ def test_f04_restart_after_provider_and_chain_execution(tmp_path, compiled):
     quote, intent, acceptance, params = s.reserve(1)
     s.provider.execute_signed(intent, quote, acceptance, request_params=params,
                               completed_at=120)
-    s.db.mark_delivery_uncertain(intent.intent_id, 'Gateway crashed', now=121)
+    assert s.db.get_payment(intent.intent_id)['state'] == 'Reserved'
     s.restart()
-    assert recover_delivery(s.db, s.provider, intent.intent_id, now=130).status == 'Payable'
+    assert recover_all(s.db, s.provider, s.chain, now=130)[0].status == 'Payable'
     window = s.window('w-04', intent.intent_id)
     signed = s.chain.prepare(window)
     attempt = s.db.record_window_attempt('w-04', signed, now=140)
@@ -234,6 +234,59 @@ def test_f04_restart_after_provider_and_chain_execution(tmp_path, compiled):
     assert s.accounting()['four_party_difference'] == 0
     record_case('F-04', s, 'Restart finds persisted provider result and chain event',
                 tx_hash=signed['tx_hash'])
+
+
+def test_reserved_after_gateway_crash_recovers_from_persisted_provider_status(tmp_path, compiled):
+    s = Scenario(tmp_path / 'reserved-crash', compiled)
+    quote, intent, acceptance, params = s.reserve(1)
+    s.provider.execute_signed(intent, quote, acceptance, request_params=params,
+                              completed_at=120)
+    assert s.db.get_payment(intent.intent_id)['state'] == 'Reserved'
+    assert [item['intent_id'] for item in s.db.list_recovery_candidates()['deliveries']] == [
+        intent.intent_id]
+
+    s.restart()
+    recovered = recover_all(s.db, s.provider, s.chain, now=130)
+    assert [(item.record_key, item.status) for item in recovered] == [
+        (f'delivery:{intent.intent_id}', 'Payable')]
+    assert s.db.get_payment(intent.intent_id)['state'] == 'Payable'
+    assert recover_all(s.db, s.provider, s.chain, now=131) == []
+
+    s.window('reserved-crash-window', intent.intent_id)
+    assert recover_all(s.db, s.provider, s.chain, now=150)[0].status == 'Settled'
+    assert recover_all(s.db, s.provider, s.chain, now=151) == []
+    assert s.accounting()['settled'] == 2
+    assert s.accounting()['four_party_difference'] == 0
+    record_case('reserved-crash', s,
+                'Reserved payment with persisted acceptance and Provider result recovers once')
+
+
+def test_reserved_with_acceptance_keeps_budget_if_provider_has_no_status_or_errors(
+        tmp_path, compiled):
+    s = Scenario(tmp_path / 'reserved-unknown', compiled)
+    _, intent, _, _ = s.reserve(1)
+
+    class FailingProvider:
+        def get_status(self, _intent_id):
+            raise RuntimeError('HTTP 500')
+
+    s.restart()
+    assert recover_all(s.db, FailingProvider(), s.chain, now=130)[0].status == 'Error'
+    assert recover_all(s.db, s.provider, s.chain, now=131)[0].status == 'Reserved'
+    assert s.db.get_payment(intent.intent_id)['state'] == 'Reserved'
+    assert s.accounting()['outstanding'] == 2
+    assert s.accounting()['owner_debit'] == 0
+    record_case('reserved-unknown', s,
+                'Accepted Reserved payment remains budget locked while status is unknown')
+
+
+def test_reserved_without_acceptance_is_not_delivery_recovery_candidate(tmp_path, compiled):
+    s = Scenario(tmp_path / 'not-dispatched', compiled)
+    quote, intent, _ = s.prepare_purchase(1)
+    s.db.admit_and_reserve(intent, quote=quote, now=100)
+    assert s.db.list_recovery_candidates()['deliveries'] == []
+    assert recover_all(s.db, s.provider, s.chain, now=130) == []
+    assert s.db.get_payment(intent.intent_id)['state'] == 'Reserved'
 
 
 def test_f05_gas_and_owner_balance_shortage(tmp_path, compiled):
@@ -286,7 +339,6 @@ def test_f06_duplicate_recovery_and_changed_window_id_limit(tmp_path, compiled):
 def test_signed_terminal_failure_is_the_only_release_signal(tmp_path, compiled):
     s = Scenario(tmp_path / 'terminal-failure', compiled)
     quote, intent, acceptance, params = s.reserve(1)
-    s.db.mark_delivery_uncertain(intent.intent_id, 'HTTP 500 after dispatch', now=121)
     s.provider.execute_signed(intent, quote, acceptance, request_params=params,
                               completed_at=120, terminal_failure=True)
     assert s.db.get_mandate_summary(s.mandate_id)['outstanding_amount'] == 2

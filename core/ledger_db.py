@@ -692,12 +692,15 @@ class LedgerDB:
             return result
 
     def list_recovery_candidates(self) -> dict[str, list[dict]]:
-        """Return unresolved v3 deliveries and settlement windows."""
+        """Return v3 deliveries dispatched before a possible Gateway crash."""
         with self._connection() as conn:
             deliveries = [dict(row) for row in conn.execute(
-                "SELECT intent_id, mandate_id, endpoint, amount, state FROM payments "
-                "WHERE protocol_version = 'v3' AND state = 'DeliveryUncertain' "
-                "ORDER BY created_at, intent_id")]
+                "SELECT p.intent_id, p.mandate_id, p.endpoint, p.amount, p.state "
+                "FROM payments p JOIN payment_evidence e ON e.intent_id = p.intent_id "
+                "WHERE p.protocol_version = 'v3' "
+                "AND p.state IN ('Reserved', 'DeliveryUncertain') "
+                "AND e.acceptance_json IS NOT NULL "
+                "ORDER BY p.created_at, p.intent_id")]
             windows = [dict(row) for row in conn.execute(
                 "SELECT * FROM settlement_windows WHERE status IN ('Batched', 'Submitted') "
                 "ORDER BY window_id")]

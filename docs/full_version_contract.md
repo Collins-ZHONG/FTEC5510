@@ -110,9 +110,11 @@ mandates should set it explicitly.
 
 ## Recovery Contract
 
-- `DeliveryUncertain`: query the provider by intent ID. A valid delivered receipt
+- `DeliveryUncertain`, or v3 `Reserved` with a persisted Gateway acceptance:
+  query the provider by intent ID. A valid delivered receipt
   moves to `Payable`; a valid terminal failure moves to `Cancelled`; unavailable
-  status leaves the record unresolved and holds its amount.
+  status leaves the original state unresolved and holds its amount. A `Reserved`
+  payment without an acceptance is not scanned as a dispatched request.
 - `Batched`: persist the signed transaction hash, raw bytes, nonce, chain ID,
   contract and Gateway before broadcast. Query the fixed window ID and
   transaction before rebroadcasting the same bytes. A missing transaction is

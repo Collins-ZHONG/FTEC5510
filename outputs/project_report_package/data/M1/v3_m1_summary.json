@@ -1,0 +1,442 @@
+{
+  "scenario": "v3_m1_signed_evidence",
+  "reconciliation_diff": 0,
+  "mandate": {
+    "signature": "186f384929d139fcf6e19f58fef2f0d783a81511feba5dc448528260a641a6d51b4138ad2c8bab403ee3b74249b0b9cc3669a387fb8c43f5935fc54885d7ed991c",
+    "record_type": "authorization",
+    "mandate_id": "mandate-v3-m1",
+    "owner": "0xFab8259204E498675CcC63D54b83331Db03ccdD9",
+    "agent": "0xCc58D17BB2D416203E103A72895D47626779C94E",
+    "session_cap": 50,
+    "max_per_tx": 15,
+    "allowed_endpoints": [
+      "data",
+      "compute"
+    ],
+    "expires_at": 1000
+  },
+  "initial_cap": 50,
+  "settled_db": 36,
+  "remaining_budget": 14,
+  "onchain_owner_deducted": 36,
+  "onchain_provider_credits": {
+    "data": 6,
+    "compute": 30
+  },
+  "onchain_event_amount": 36,
+  "onchain_event_count": 5,
+  "trusted_signers": {
+    "owner": "0xFab8259204E498675CcC63D54b83331Db03ccdD9",
+    "agent": "0xCc58D17BB2D416203E103A72895D47626779C94E",
+    "gateway": "0xB37D0821e55a7a5811C4677494b190DB63faBF81",
+    "providers": {
+      "data": {
+        "provider_id": "provider-data",
+        "signer": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80"
+      },
+      "compute": {
+        "provider_id": "provider-compute",
+        "signer": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00"
+      }
+    }
+  },
+  "state_counts": {
+    "Settled": 5
+  },
+  "evidence_count": 5,
+  "purchases": [
+    {
+      "intent_id": "intent-m1-1",
+      "endpoint": "data",
+      "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+      "amount": 2,
+      "receipt_hash": "0xdc05382da6db65ee8721fd5afec51572b79cdbbc201f4438e4a892e16c8d4905"
+    },
+    {
+      "intent_id": "intent-m1-2",
+      "endpoint": "compute",
+      "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+      "amount": 15,
+      "receipt_hash": "0x8509a5b162844fc4e0c5133ab27306021de798513384d53ae9b4e70caf90b68d"
+    },
+    {
+      "intent_id": "intent-m1-3",
+      "endpoint": "data",
+      "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+      "amount": 2,
+      "receipt_hash": "0x1cb51a6b87a5184932875e9858eb052afa88bfa769e765f3ab7ec7bf8e0d8d6d"
+    },
+    {
+      "intent_id": "intent-m1-4",
+      "endpoint": "data",
+      "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+      "amount": 2,
+      "receipt_hash": "0x8dbb011248fe2999f65aeab19df5e57723c6a54a195610e9ef5263adbc165524"
+    },
+    {
+      "intent_id": "intent-m1-5",
+      "endpoint": "compute",
+      "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+      "amount": 15,
+      "receipt_hash": "0x8657d8de092d0a1cd5a7d78c09154bddcb997556e64bd445b65ec51571be6970"
+    }
+  ],
+  "batches": [
+    {
+      "batch_id": "batch-m1-data",
+      "provider_id": "provider-data",
+      "amount": 6,
+      "tx_hash": "0x9a9ca3f969fa8547d6d0f2b33d92f1268e03c01de71837a6f3bc8d98e873dbef",
+      "gas_used": 117569
+    },
+    {
+      "batch_id": "batch-m1-compute",
+      "provider_id": "provider-compute",
+      "amount": 30,
+      "tx_hash": "0x7acdb9dcab424378d047d8557c7d2672b38dd47659fc33c88523b2be619f02b2",
+      "gas_used": 96135
+    }
+  ],
+  "signed_evidence": [
+    {
+      "intent_id": "intent-m1-1",
+      "intent": {
+        "signature": "8d4135425c2129edb5f25cd82e532ec242e6989e83b5f99b810eb87a36d1039d1b6d47f933627b743c4395155e7c9c7ae2102ec9f80fe826d1d56391eff7fba71c",
+        "record_type": "payment_intent",
+        "intent_id": "intent-m1-1",
+        "mandate_id": "mandate-v3-m1",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "nonce": "nonce-m1-1",
+        "idempotency_key": "idem-m1-1",
+        "quote_id": "quote-m1-1",
+        "param_hash": "0xb41e95c43f388d561b146326d84e3a6b9e31c4ef32ab97c04774c31aada3246a"
+      },
+      "quote": {
+        "signature": "d946cb0e750d41c7f8c35515c33526a01cdd84d92e0f2e78bd3d8b8794293bc95a9f495bbe8f315b60a38ba6d315da879b6fa63cdf4a74c8b9a98d4a3aca766f1b",
+        "record_type": "service_quote",
+        "quote_id": "quote-m1-1",
+        "provider_id": "provider-data",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "param_hash": "0xb41e95c43f388d561b146326d84e3a6b9e31c4ef32ab97c04774c31aada3246a",
+        "expires_at": 500
+      },
+      "acceptance": {
+        "signature": "3ac74d73b7b3dcc8deb022cbc1e13746e2dc43ed491cfa949cc5c38dcf9292662f35cd9a7b69628200914fe7d12bb53132a018ba5f69e0f529edf76d3e614cd91c",
+        "record_type": "gateway_acceptance",
+        "acceptance_id": "acceptance-m1-1",
+        "intent_id": "intent-m1-1",
+        "mandate_id": "mandate-v3-m1",
+        "provider_id": "provider-data",
+        "reserved_amount": 2,
+        "intent_digest": "0x0b5a2b7d73119eb9f4f8f42e9de2a660348af8d6d85f2f3ef02e1b0057137b7e",
+        "quote_digest": "0xeb489bdfb50be4de0ab40dc590b4c16e6a8777b65ab66c20c219d1c1add98005",
+        "issued_at": 111
+      },
+      "receipt": {
+        "signature": "6d45a1b5d96472e95239b503f0ed1b24f3ff90d51f6ab4aab1d5f052302a034075684eb5e8cde28a15c879bdd11b25e301343cd6399f38d959312abc91c62d1e1c",
+        "record_type": "service_receipt",
+        "receipt_id": "receipt-intent-m1-1",
+        "intent_id": "intent-m1-1",
+        "provider_id": "provider-data",
+        "intent_digest": "0x0b5a2b7d73119eb9f4f8f42e9de2a660348af8d6d85f2f3ef02e1b0057137b7e",
+        "quote_digest": "0xeb489bdfb50be4de0ab40dc590b4c16e6a8777b65ab66c20c219d1c1add98005",
+        "delivery_status": "DELIVERED",
+        "charged_amount": 2,
+        "result_hash": "0xdc05382da6db65ee8721fd5afec51572b79cdbbc201f4438e4a892e16c8d4905",
+        "completed_at": 121
+      },
+      "result": {
+        "endpoint": "data",
+        "intent_id": "intent-m1-1",
+        "mandate_id": "mandate-v3-m1",
+        "params": {
+          "seq": 1
+        },
+        "result": {
+          "rows": 25,
+          "source": "hk-fx-sample-feed",
+          "status": "delivered"
+        },
+        "service": "MockDataProvider",
+        "unit_price": 2
+      },
+      "result_digest": "0xdc05382da6db65ee8721fd5afec51572b79cdbbc201f4438e4a892e16c8d4905"
+    },
+    {
+      "intent_id": "intent-m1-2",
+      "intent": {
+        "signature": "685b18cdb456c0d05d3cf70848ff1fe9c79af725df039e1337d8530b821cf0af7a643d922520054f78e22faeba71bccdfb66e8646ef8d72f2f23652f8618ba861b",
+        "record_type": "payment_intent",
+        "intent_id": "intent-m1-2",
+        "mandate_id": "mandate-v3-m1",
+        "endpoint": "compute",
+        "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+        "amount": 15,
+        "nonce": "nonce-m1-2",
+        "idempotency_key": "idem-m1-2",
+        "quote_id": "quote-m1-2",
+        "param_hash": "0x5d5799fb7264dabb6fd150f58bb8bce13e51d23510bcc7206fcdceb4da2c364d"
+      },
+      "quote": {
+        "signature": "58f4693e7dcc17119bdfcef7ceae12a3dab1d65adc9c7456240ac10806bedb2268c91ca4897517395356fd7429b733a09c15887f47dfbd722835aee52d1bd29a1c",
+        "record_type": "service_quote",
+        "quote_id": "quote-m1-2",
+        "provider_id": "provider-compute",
+        "endpoint": "compute",
+        "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+        "amount": 15,
+        "param_hash": "0x5d5799fb7264dabb6fd150f58bb8bce13e51d23510bcc7206fcdceb4da2c364d",
+        "expires_at": 500
+      },
+      "acceptance": {
+        "signature": "cdf8ffb6e34e7882bd32de0512f751101311d26d2315854fd37af538995ff6a044bd4c68b1d524167f5d9f430ceba847d1211d9f0a2409745186d8951ea196e11b",
+        "record_type": "gateway_acceptance",
+        "acceptance_id": "acceptance-m1-2",
+        "intent_id": "intent-m1-2",
+        "mandate_id": "mandate-v3-m1",
+        "provider_id": "provider-compute",
+        "reserved_amount": 15,
+        "intent_digest": "0x5b0962f98c218f1d8e4889d0cafb3d3df6fbf78ff69144c2441652a6b6350257",
+        "quote_digest": "0xdb2bed2b4927f871bab5ab45f2a57f411a8b8c2b1d865f52ff30c792bb208f8d",
+        "issued_at": 112
+      },
+      "receipt": {
+        "signature": "58950d8a1648c6e0043e36207086b7d8bfd29bfded6390f4c7748c2214c6078f36ae89e7a9435b6536b016461e73ef6c077ecdfd2faf2eeb7a80cdd82354cf001b",
+        "record_type": "service_receipt",
+        "receipt_id": "receipt-intent-m1-2",
+        "intent_id": "intent-m1-2",
+        "provider_id": "provider-compute",
+        "intent_digest": "0x5b0962f98c218f1d8e4889d0cafb3d3df6fbf78ff69144c2441652a6b6350257",
+        "quote_digest": "0xdb2bed2b4927f871bab5ab45f2a57f411a8b8c2b1d865f52ff30c792bb208f8d",
+        "delivery_status": "DELIVERED",
+        "charged_amount": 15,
+        "result_hash": "0x8509a5b162844fc4e0c5133ab27306021de798513384d53ae9b4e70caf90b68d",
+        "completed_at": 122
+      },
+      "result": {
+        "endpoint": "compute",
+        "intent_id": "intent-m1-2",
+        "mandate_id": "mandate-v3-m1",
+        "params": {
+          "seq": 2
+        },
+        "result": {
+          "job_type": "batch-risk-inference",
+          "status": "completed",
+          "tokens_processed": 1200
+        },
+        "service": "MockComputeProvider",
+        "unit_price": 15
+      },
+      "result_digest": "0x8509a5b162844fc4e0c5133ab27306021de798513384d53ae9b4e70caf90b68d"
+    },
+    {
+      "intent_id": "intent-m1-3",
+      "intent": {
+        "signature": "27abd731f8afa24de876325e646867a7b02dc9949c036133250f26b4f663c08a4a7da08d39c7c2c195aa1c0256320845c8b41a1d3ae29ca6808e8540d1ddfe901b",
+        "record_type": "payment_intent",
+        "intent_id": "intent-m1-3",
+        "mandate_id": "mandate-v3-m1",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "nonce": "nonce-m1-3",
+        "idempotency_key": "idem-m1-3",
+        "quote_id": "quote-m1-3",
+        "param_hash": "0xe1f447ad2c2071e1f4f0a269e338e37c2949ec93962633710281e031a7015741"
+      },
+      "quote": {
+        "signature": "84e71ddde9bf7f981e3af6e58f81f51209676cc9152ab292faa36d35832d254136d58a9b2b2b3bd21c016458a3055247d0224fdc9307b0654ef3874d621aa2e01c",
+        "record_type": "service_quote",
+        "quote_id": "quote-m1-3",
+        "provider_id": "provider-data",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "param_hash": "0xe1f447ad2c2071e1f4f0a269e338e37c2949ec93962633710281e031a7015741",
+        "expires_at": 500
+      },
+      "acceptance": {
+        "signature": "86fef661300d3f3e1bd512e98192b9ba878193858bda78b07369f048298d63d671d1627067b4b2a6b1cadecf377c3e7dd88e5bddee7dcb47f1ca83422f4cb4d21c",
+        "record_type": "gateway_acceptance",
+        "acceptance_id": "acceptance-m1-3",
+        "intent_id": "intent-m1-3",
+        "mandate_id": "mandate-v3-m1",
+        "provider_id": "provider-data",
+        "reserved_amount": 2,
+        "intent_digest": "0x2de975af647adbed93a3c997bd40cec4fca54586098512e9214d0dc1e566cfa3",
+        "quote_digest": "0xf17a47107c00194b08b033706247ced01ed33018d67d37cf93a802391f846161",
+        "issued_at": 113
+      },
+      "receipt": {
+        "signature": "a50baa104c04c9882e454c5646b77d2917ea1164503ea0fcd5258e0e10bd0f3a6f33c90ea012f4fbe2da352209048a4cd993b82ec3ac5548ad27ae062d7e8d0e1b",
+        "record_type": "service_receipt",
+        "receipt_id": "receipt-intent-m1-3",
+        "intent_id": "intent-m1-3",
+        "provider_id": "provider-data",
+        "intent_digest": "0x2de975af647adbed93a3c997bd40cec4fca54586098512e9214d0dc1e566cfa3",
+        "quote_digest": "0xf17a47107c00194b08b033706247ced01ed33018d67d37cf93a802391f846161",
+        "delivery_status": "DELIVERED",
+        "charged_amount": 2,
+        "result_hash": "0x1cb51a6b87a5184932875e9858eb052afa88bfa769e765f3ab7ec7bf8e0d8d6d",
+        "completed_at": 123
+      },
+      "result": {
+        "endpoint": "data",
+        "intent_id": "intent-m1-3",
+        "mandate_id": "mandate-v3-m1",
+        "params": {
+          "seq": 3
+        },
+        "result": {
+          "rows": 25,
+          "source": "hk-fx-sample-feed",
+          "status": "delivered"
+        },
+        "service": "MockDataProvider",
+        "unit_price": 2
+      },
+      "result_digest": "0x1cb51a6b87a5184932875e9858eb052afa88bfa769e765f3ab7ec7bf8e0d8d6d"
+    },
+    {
+      "intent_id": "intent-m1-4",
+      "intent": {
+        "signature": "e5f68f9f1a45b56ee30e7c30afcb2e4744e046bc9b64e094d492de07246bad995081b7551f5e0a169cecc5cfe6d2983dcb72069ba1292fa2734700533d56dce71b",
+        "record_type": "payment_intent",
+        "intent_id": "intent-m1-4",
+        "mandate_id": "mandate-v3-m1",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "nonce": "nonce-m1-4",
+        "idempotency_key": "idem-m1-4",
+        "quote_id": "quote-m1-4",
+        "param_hash": "0xe79ea8a4811a0e02a6cf26209e9c7d4865b34c89959244110504ead2642a6a3b"
+      },
+      "quote": {
+        "signature": "6a2eb08fefce5b8f815cbf8d97b247df1ae71de20e5c5934de64004b7de5dae66f011e848a16762f7e287d21a17ff96c5e6f870f3c43c69e8b197f9d147057e51c",
+        "record_type": "service_quote",
+        "quote_id": "quote-m1-4",
+        "provider_id": "provider-data",
+        "endpoint": "data",
+        "payee": "0xCCB05027b9d5010DEa31A424de99Ac5800d5Aa80",
+        "amount": 2,
+        "param_hash": "0xe79ea8a4811a0e02a6cf26209e9c7d4865b34c89959244110504ead2642a6a3b",
+        "expires_at": 500
+      },
+      "acceptance": {
+        "signature": "1cbd32ac07f8f00396ce2a14956f43589bda794938648d6d0d54ed9c357e2bde53b2b5ab9a5a66cfa566505380e5078e25107e57611b7f1b592b0f55a48db6d91c",
+        "record_type": "gateway_acceptance",
+        "acceptance_id": "acceptance-m1-4",
+        "intent_id": "intent-m1-4",
+        "mandate_id": "mandate-v3-m1",
+        "provider_id": "provider-data",
+        "reserved_amount": 2,
+        "intent_digest": "0x5042c261b7099690cf8d9e79b03a436dd2c4c97b42d99d00f993f07898595a44",
+        "quote_digest": "0x80b29d17889f8f6f9eb8c7ddfbe9f31093f88130f2ec90510604ce5116235a47",
+        "issued_at": 114
+      },
+      "receipt": {
+        "signature": "f39597e5cf4c6a77d25bb888982e8c9b6c4d81c44d29d05631ec9e9f225411857cc0e08c48008be5ba22949cbe77916f728a0333903a37c5c03eab31f021a6e41b",
+        "record_type": "service_receipt",
+        "receipt_id": "receipt-intent-m1-4",
+        "intent_id": "intent-m1-4",
+        "provider_id": "provider-data",
+        "intent_digest": "0x5042c261b7099690cf8d9e79b03a436dd2c4c97b42d99d00f993f07898595a44",
+        "quote_digest": "0x80b29d17889f8f6f9eb8c7ddfbe9f31093f88130f2ec90510604ce5116235a47",
+        "delivery_status": "DELIVERED",
+        "charged_amount": 2,
+        "result_hash": "0x8dbb011248fe2999f65aeab19df5e57723c6a54a195610e9ef5263adbc165524",
+        "completed_at": 124
+      },
+      "result": {
+        "endpoint": "data",
+        "intent_id": "intent-m1-4",
+        "mandate_id": "mandate-v3-m1",
+        "params": {
+          "seq": 4
+        },
+        "result": {
+          "rows": 25,
+          "source": "hk-fx-sample-feed",
+          "status": "delivered"
+        },
+        "service": "MockDataProvider",
+        "unit_price": 2
+      },
+      "result_digest": "0x8dbb011248fe2999f65aeab19df5e57723c6a54a195610e9ef5263adbc165524"
+    },
+    {
+      "intent_id": "intent-m1-5",
+      "intent": {
+        "signature": "1ed8cf045c04403d550759e23d1f67d1b048aa434ee00cbb4afc29b26489e5e947a989d789cb0801943593e0d99900152c630d093b430a2b2d617e28b7c829061b",
+        "record_type": "payment_intent",
+        "intent_id": "intent-m1-5",
+        "mandate_id": "mandate-v3-m1",
+        "endpoint": "compute",
+        "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+        "amount": 15,
+        "nonce": "nonce-m1-5",
+        "idempotency_key": "idem-m1-5",
+        "quote_id": "quote-m1-5",
+        "param_hash": "0x9e14473ed72f1d3e818961c0acff500b0cbda372579a759c6961e93963e36ecb"
+      },
+      "quote": {
+        "signature": "e7f596fb40c1c32d02bff02ee84c11ab52d62cffc4a3b1df41b8578347017e0165b3a05c7b647c58cc8056e05d7b2bfc16d012fd4ae1697a47a7f8ffe26a686f1c",
+        "record_type": "service_quote",
+        "quote_id": "quote-m1-5",
+        "provider_id": "provider-compute",
+        "endpoint": "compute",
+        "payee": "0xFE56Ce4238DB02bb244ae64723Dd3bA982320f00",
+        "amount": 15,
+        "param_hash": "0x9e14473ed72f1d3e818961c0acff500b0cbda372579a759c6961e93963e36ecb",
+        "expires_at": 500
+      },
+      "acceptance": {
+        "signature": "a5b2f3e2f4d56e9208a7a7f4ecffba0fc80edd64b377dd2ebe19b181a669ceb774cf02b927a6680eda08696f03096a6fdcb5cd6aa2e2fa50eb30a014130b3e1c1b",
+        "record_type": "gateway_acceptance",
+        "acceptance_id": "acceptance-m1-5",
+        "intent_id": "intent-m1-5",
+        "mandate_id": "mandate-v3-m1",
+        "provider_id": "provider-compute",
+        "reserved_amount": 15,
+        "intent_digest": "0xe0efa33d716f13a3def6431d2864891e8b5b95bdbb0f810171078aff2a9d355d",
+        "quote_digest": "0x47dc3194ff8d09081073b2a6b9128b83b39f76f99d926f1464f49098e088933c",
+        "issued_at": 115
+      },
+      "receipt": {
+        "signature": "8c78c03c2e782fbb666f3bdfd92dff93586d625e44a1aadfd5e208c1ee76398e50b19fbc73582381591052bd831e7215df15261c74db22904825d498cfa49d231b",
+        "record_type": "service_receipt",
+        "receipt_id": "receipt-intent-m1-5",
+        "intent_id": "intent-m1-5",
+        "provider_id": "provider-compute",
+        "intent_digest": "0xe0efa33d716f13a3def6431d2864891e8b5b95bdbb0f810171078aff2a9d355d",
+        "quote_digest": "0x47dc3194ff8d09081073b2a6b9128b83b39f76f99d926f1464f49098e088933c",
+        "delivery_status": "DELIVERED",
+        "charged_amount": 15,
+        "result_hash": "0x8657d8de092d0a1cd5a7d78c09154bddcb997556e64bd445b65ec51571be6970",
+        "completed_at": 125
+      },
+      "result": {
+        "endpoint": "compute",
+        "intent_id": "intent-m1-5",
+        "mandate_id": "mandate-v3-m1",
+        "params": {
+          "seq": 5
+        },
+        "result": {
+          "job_type": "batch-risk-inference",
+          "status": "completed",
+          "tokens_processed": 1200
+        },
+        "service": "MockComputeProvider",
+        "unit_price": 15
+      },
+      "result_digest": "0x8657d8de092d0a1cd5a7d78c09154bddcb997556e64bd445b65ec51571be6970"
+    }
+  ]
+}

@@ -26,11 +26,11 @@ def recover_delivery(db: LedgerDB, provider: SignedMockServiceRegistry,
         return RecoveryResult(key, 'Claimed')
     try:
         payment = db.get_payment(intent_id)
-        if payment['state'] != 'DeliveryUncertain':
+        if payment['state'] not in {'Reserved', 'DeliveryUncertain'}:
             return RecoveryResult(key, payment['state'])
         terminal = provider.get_status(intent_id)
         if terminal is None:
-            result = RecoveryResult(key, 'DeliveryUncertain', 'Provider has no terminal result')
+            result = RecoveryResult(key, payment['state'], 'Provider has no terminal result')
         else:
             receipt, payload = terminal
             updated = db.record_verified_receipt(receipt, payload, now=current)

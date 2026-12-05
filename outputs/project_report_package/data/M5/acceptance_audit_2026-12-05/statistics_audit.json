@@ -1,0 +1,4 @@
+{
+  "independently_verified_metric_intervals": 1782,
+  "method": "stdlib statistics.mean/stdev; paired seed differences; Student t df29"
+}

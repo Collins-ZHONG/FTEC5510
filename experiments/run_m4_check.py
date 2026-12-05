@@ -17,6 +17,11 @@ CASES = {
     'F-05': 'gas_and_owner_balance_shortage',
     'F-06': 'duplicate_recovery_and_changed_window_id_limit',
 }
+REGRESSIONS = {
+    'reserved-crash': 'reserved_after_gateway_crash_recovers_from_persisted_provider_status',
+    'reserved-unknown': 'reserved_with_acceptance_keeps_budget_if_provider_has_no_status_or_errors',
+    'not-dispatched': 'reserved_without_acceptance_is_not_delivery_recovery_candidate',
+}
 
 
 def run_m4_check(output_dir: Path = ROOT / 'outputs' / 'v3_m4') -> dict:
@@ -43,16 +48,29 @@ def run_m4_check(output_dir: Path = ROOT / 'outputs' / 'v3_m4') -> dict:
         rows.append({'case': case_id, 'injection': name, 'passed': passed,
                      'accounting': evidence['accounting'] if evidence else None,
                      'evidence_file': f'cases/{case_id}.json' if passed else None})
+    regressions = []
+    for label, name in REGRESSIONS.items():
+        test = testcases.get(f'test_{name}')
+        evidence_path = output_dir / 'cases' / f'{label}.json'
+        passed = (test is not None and test.find('failure') is None
+                  and test.find('error') is None
+                  and (label == 'not-dispatched' or evidence_path.exists()))
+        regressions.append({'case': label, 'passed': passed,
+                            'evidence_file': f'cases/{label}.json'
+                            if evidence_path.exists() else None})
     summary = {
         'backend': 'EthereumTesterProvider/Py-EVM (chain kept in process across object restart)',
         'test_exit_code': process.returncode,
         'six_cases_passed': all(row['passed'] for row in rows),
         'cases': rows,
+        'reserved_crash_regressions_passed': all(row['passed'] for row in regressions),
+        'reserved_crash_regressions': regressions,
         'junit_file': 'faults.xml', 'log_file': 'test_run.log',
     }
     (output_dir / 'summary.json').write_text(json.dumps(summary, indent=2),
                                               encoding='utf-8')
-    if process.returncode or not summary['six_cases_passed']:
+    if (process.returncode or not summary['six_cases_passed']
+            or not summary['reserved_crash_regressions_passed']):
         raise RuntimeError(f'M4 check failed; see {output_dir / "test_run.log"}')
     return summary
 

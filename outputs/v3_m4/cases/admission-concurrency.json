@@ -20,8 +20,8 @@
   "outcomes": [
     "Reserved",
     "CapExceeded",
+    "Reserved",
     "CapExceeded",
-    "CapExceeded",
-    "Reserved"
+    "CapExceeded"
   ]
 }

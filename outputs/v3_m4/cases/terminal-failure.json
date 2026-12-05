@@ -32,10 +32,10 @@
         "intent_id": "i-1",
         "mandate_id": "m4-session",
         "idempotency_key": "key-1",
-        "request_payload": "{\"amount\":2,\"endpoint\":\"data\",\"idempotency_key\":\"key-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"nonce\":\"n-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"payee\":\"0x90288262254F9104F8EF692Be332Ac447f31714F\",\"quote_id\":\"q-1\",\"record_type\":\"payment_intent\"}",
+        "request_payload": "{\"amount\":2,\"endpoint\":\"data\",\"idempotency_key\":\"key-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"nonce\":\"n-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"quote_id\":\"q-1\",\"record_type\":\"payment_intent\"}",
         "protocol_version": "v3",
         "endpoint": "data",
-        "payee": "0x90288262254F9104F8EF692Be332Ac447f31714F",
+        "payee": "0xe4ba4549CbA0d605BD220101123fC5Da34c516D1",
         "amount": 2,
         "state": "Cancelled",
         "batch_id": null,
@@ -44,10 +44,10 @@
       },
       "evidence": {
         "intent_id": "i-1",
-        "intent_json": "{\"signature\":\"99012bea02cd755cc1bdcbd400daa0063f23483a1d83983f25e6bc2be235e63562f81b9578f2cc292c0c2174b0c91ce74bb75e31a82b054157d62040616bbd471c\",\"record_type\":\"payment_intent\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"endpoint\":\"data\",\"payee\":\"0x90288262254F9104F8EF692Be332Ac447f31714F\",\"amount\":2,\"nonce\":\"n-1\",\"idempotency_key\":\"key-1\",\"quote_id\":\"q-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\"}",
-        "quote_json": "{\"signature\":\"0087e3d1a0863fa54f2c37fd3b3d605ea4c29565ca2ae67d15ac6110be656ab53b057e6335255397314664dfd1a5170e89b52c3c2b1ca2b9bef0fb16489131801c\",\"record_type\":\"service_quote\",\"quote_id\":\"q-1\",\"provider_id\":\"provider-data\",\"endpoint\":\"data\",\"payee\":\"0x90288262254F9104F8EF692Be332Ac447f31714F\",\"amount\":2,\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"expires_at\":500}",
-        "acceptance_json": "{\"signature\":\"13901bf57a1be5b983caf5b062dac6d4b1c6b97c2beb62faccebb9bc32ac29bf30b50d0d6b46f064eb2a8185e834f0cb428fb118892277bc81ec18faab94b8b81c\",\"record_type\":\"gateway_acceptance\",\"acceptance_id\":\"a-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"provider_id\":\"provider-data\",\"reserved_amount\":2,\"intent_digest\":\"0xc35e833e4b0f73e97577d500353bb09e3b05902da710405b46834ebc500cd8b8\",\"quote_digest\":\"0x13b85150eae81a73b5215bff2cea6e90dee7106cf4a10562cb706b9d6000a354\",\"issued_at\":110}",
-        "receipt_json": "{\"signature\":\"0087b26d91b8b5703b8528a551d162205f58581743b58e8e179070ac4e0aee21052a0e7cf8b1d09d2f50456fd8f4deb6f17aed1d1a15545ce95116f9b4ccb2281b\",\"record_type\":\"service_receipt\",\"receipt_id\":\"receipt-i-1\",\"intent_id\":\"i-1\",\"provider_id\":\"provider-data\",\"intent_digest\":\"0xc35e833e4b0f73e97577d500353bb09e3b05902da710405b46834ebc500cd8b8\",\"quote_digest\":\"0x13b85150eae81a73b5215bff2cea6e90dee7106cf4a10562cb706b9d6000a354\",\"delivery_status\":\"FAILED\",\"charged_amount\":0,\"result_hash\":\"0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef\",\"completed_at\":120}",
+        "intent_json": "{\"signature\":\"6b4aac36eab8d3261be2cc7e3d7c4c53d011686e89efd6afb9bd836aaec5828028705f47cfd87136b17df1306b00a1c84c57638d7211c0827a4a9c44933d247a1c\",\"record_type\":\"payment_intent\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"endpoint\":\"data\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"amount\":2,\"nonce\":\"n-1\",\"idempotency_key\":\"key-1\",\"quote_id\":\"q-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\"}",
+        "quote_json": "{\"signature\":\"8e3e9b623ec09236f8c8834e7a9542adf24be0bc35efce32b01bba986b0d7f140412f73842024f96d07e00fdd33003028ad8592fa0412df952a262a5f0c6f21b1c\",\"record_type\":\"service_quote\",\"quote_id\":\"q-1\",\"provider_id\":\"provider-data\",\"endpoint\":\"data\",\"payee\":\"0xe4ba4549CbA0d605BD220101123fC5Da34c516D1\",\"amount\":2,\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"expires_at\":500}",
+        "acceptance_json": "{\"signature\":\"f60cfa1fb97d4836ff7ff64a18ddf8e93401865f79addf678c4525aab5fa935859d2141ef9716c9923b081eaf72cb5dde4b1555e2f3cad353bf128af9cd653e81b\",\"record_type\":\"gateway_acceptance\",\"acceptance_id\":\"a-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"provider_id\":\"provider-data\",\"reserved_amount\":2,\"intent_digest\":\"0x00b22de1b9fe1492a50bf63dd5fcb121a186257a6a6e004c36c8f78ba6f1a607\",\"quote_digest\":\"0xabc38027a49296ca170455c59702bdb4a57f1cb78d759eeb081f3af5d3ec7500\",\"issued_at\":110}",
+        "receipt_json": "{\"signature\":\"e921c8ec54122348eddcbabddbfb5bd7258617c3007ef1ad6decf7366e96dd254d1f727de3feaf8b134e6fe23bbbaea71de82ba14a0a02c841b550f6e4c8bd2f1c\",\"record_type\":\"service_receipt\",\"receipt_id\":\"receipt-i-1\",\"intent_id\":\"i-1\",\"provider_id\":\"provider-data\",\"intent_digest\":\"0x00b22de1b9fe1492a50bf63dd5fcb121a186257a6a6e004c36c8f78ba6f1a607\",\"quote_digest\":\"0xabc38027a49296ca170455c59702bdb4a57f1cb78d759eeb081f3af5d3ec7500\",\"delivery_status\":\"FAILED\",\"charged_amount\":0,\"result_hash\":\"0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef\",\"completed_at\":120}",
         "result_json": "{\"intent_id\":\"i-1\",\"reason\":\"Simulated terminal failure\",\"status\":\"failed\"}",
         "result_digest": "0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef"
       },
@@ -64,14 +64,6 @@
           "event_id": 2,
           "intent_id": "i-1",
           "from_state": "Reserved",
-          "to_state": "DeliveryUncertain",
-          "reason": "HTTP 500 after dispatch",
-          "created_at": 121
-        },
-        {
-          "event_id": 3,
-          "intent_id": "i-1",
-          "from_state": "DeliveryUncertain",
           "to_state": "Cancelled",
           "reason": "FAILED:0x3a5d0c81aa49db427e6d1571d9f459536cf8ce249cf8b54c4a1c0554b216adef",
           "created_at": 130

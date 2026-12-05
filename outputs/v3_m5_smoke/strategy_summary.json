@@ -1,0 +1,4421 @@
+{
+  "experiment": "M5 paired strategy evaluation",
+  "confidence_level": 0.95,
+  "paired_reference_policy": "lsm_adaptive",
+  "paired_difference_sign": "strategy metric minus LSM-Adaptive metric; negative is lower",
+  "interval_method": "two-sided Student t interval, df=29, critical value=2.045229642",
+  "metric_labels": {
+    "settlement_transaction_count": "Settlement transaction count",
+    "simulated_gas_total": "Simulated settlement Gas total",
+    "simulated_gas_per_purchase": "Simulated Gas per purchase",
+    "simulated_fee_index": "Simulated fee index (Gas \u00d7 multiplier)",
+    "p50_settlement_wait_seconds": "P50 settlement wait",
+    "p95_settlement_wait_seconds": "P95 settlement wait",
+    "peak_outstanding_amount": "Peak outstanding amount",
+    "completed_rate": "Completed rate",
+    "delayed_rate": "Delayed among completed rate",
+    "rejected_rate": "Rejected rate",
+    "reconciliation_difference": "Reconciliation difference"
+  },
+  "metric_units": {
+    "settlement_transaction_count": "transactions",
+    "simulated_gas_total": "simulated Gas units",
+    "simulated_gas_per_purchase": "simulated Gas units / request",
+    "simulated_fee_index": "simulated weighted Gas units",
+    "p50_settlement_wait_seconds": "seconds",
+    "p95_settlement_wait_seconds": "seconds",
+    "peak_outstanding_amount": "minor units",
+    "completed_rate": "percent",
+    "delayed_rate": "percent",
+    "rejected_rate": "percent",
+    "reconciliation_difference": "minor units"
+  },
+  "scenarios": {
+    "steady": {
+      "policies": {
+        "per_purchase": {
+          "label": "Per purchase",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 80.0,
+              "ci95_low": 80.0,
+              "ci95_high": 80.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 6023348.0,
+              "ci95_low": 6023348.0,
+              "ci95_high": 6023348.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 75291.85,
+              "ci95_low": 75291.85,
+              "ci95_high": 75291.85,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 6023348.0,
+              "ci95_low": 6023348.0,
+              "ci95_high": 6023348.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 2.0000000000000018,
+              "ci95_low": 2.0000000000000018,
+              "ci95_high": 2.0000000000000018,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 141.0,
+              "ci95_low": 141.0,
+              "ci95_high": 141.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 71.0,
+              "ci95_low": 71.0,
+              "ci95_high": 71.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 4876459.0,
+              "ci95_low": 4876459.0,
+              "ci95_high": 4876459.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 60955.7375,
+              "ci95_low": 60955.7375,
+              "ci95_high": 60955.7375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 4876459.0,
+              "ci95_low": 4876459.0,
+              "ci95_high": 4876459.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": -2.0164484508363802,
+              "ci95_low": -2.0164484508363802,
+              "ci95_high": -2.0164484508363802,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": -5.008614497184031,
+              "ci95_low": -5.008614497184031,
+              "ci95_high": -5.008614497184031,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": -36.0,
+              "ci95_low": -36.0,
+              "ci95_high": -36.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_count": {
+          "label": "Fixed count",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 10.0,
+              "ci95_low": 10.0,
+              "ci95_high": 10.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1345329.0,
+              "ci95_low": 1345329.0,
+              "ci95_high": 1345329.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 16816.6125,
+              "ci95_low": 16816.6125,
+              "ci95_high": 16816.6125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1345329.0,
+              "ci95_low": 1345329.0,
+              "ci95_high": 1345329.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 6.42866071458727,
+              "ci95_low": 6.42866071458727,
+              "ci95_high": 6.42866071458727,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 13.654024007421484,
+              "ci95_low": 13.654024007421484,
+              "ci95_high": 13.654024007421484,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 247.0,
+              "ci95_low": 247.0,
+              "ci95_high": 247.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 198440.0,
+              "ci95_low": 198440.0,
+              "ci95_high": 198440.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 2480.5,
+              "ci95_low": 2480.5,
+              "ci95_high": 2480.5,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 198440.0,
+              "ci95_low": 198440.0,
+              "ci95_high": 198440.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.41221226375089,
+              "ci95_low": 2.41221226375089,
+              "ci95_high": 2.41221226375089,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 6.64540951023745,
+              "ci95_low": 6.64540951023745,
+              "ci95_high": 6.64540951023745,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 70.0,
+              "ci95_low": 70.0,
+              "ci95_high": 70.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_interval": {
+          "label": "Fixed interval",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 14.0,
+              "ci95_low": 14.0,
+              "ci95_high": 14.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1744376.0,
+              "ci95_low": 1744376.0,
+              "ci95_high": 1744376.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 21804.7,
+              "ci95_low": 21804.7,
+              "ci95_high": 21804.7,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1744376.0,
+              "ci95_low": 1744376.0,
+              "ci95_high": 1744376.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 5.286912426371916,
+              "ci95_low": 5.286912426371916,
+              "ci95_high": 5.286912426371916,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.823879615274619,
+              "ci95_low": 7.823879615274619,
+              "ci95_high": 7.823879615274619,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 200.0,
+              "ci95_low": 200.0,
+              "ci95_high": 200.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 5.0,
+              "ci95_low": 5.0,
+              "ci95_high": 5.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 597487.0,
+              "ci95_low": 597487.0,
+              "ci95_high": 597487.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 7468.5875000000015,
+              "ci95_low": 7468.5875000000015,
+              "ci95_high": 7468.5875000000015,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 597487.0,
+              "ci95_low": 597487.0,
+              "ci95_high": 597487.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 1.2704639755355354,
+              "ci95_low": 1.2704639755355354,
+              "ci95_high": 1.2704639755355354,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.8152651180905854,
+              "ci95_low": 0.8152651180905854,
+              "ci95_high": 0.8152651180905854,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 23.0,
+              "ci95_low": 23.0,
+              "ci95_high": 23.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "original_adaptive": {
+          "label": "Original adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 14.0,
+              "ci95_low": 14.0,
+              "ci95_high": 14.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1744355.0,
+              "ci95_low": 1744355.0,
+              "ci95_high": 1744355.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 21804.4375,
+              "ci95_low": 21804.4375,
+              "ci95_high": 21804.4375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1744355.0,
+              "ci95_low": 1744355.0,
+              "ci95_high": 1744355.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.8854079860239645,
+              "ci95_low": 4.8854079860239645,
+              "ci95_high": 4.8854079860239645,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 10.707901610569703,
+              "ci95_low": 10.707901610569703,
+              "ci95_high": 10.707901610569703,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 217.0,
+              "ci95_low": 217.0,
+              "ci95_high": 217.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 5.0,
+              "ci95_low": 5.0,
+              "ci95_high": 5.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 597466.0,
+              "ci95_low": 597466.0,
+              "ci95_high": 597466.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 7468.325000000001,
+              "ci95_low": 7468.325000000001,
+              "ci95_high": 7468.325000000001,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 597466.0,
+              "ci95_low": 597466.0,
+              "ci95_high": 597466.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.8689595351875843,
+              "ci95_low": 0.8689595351875843,
+              "ci95_high": 0.8689595351875843,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 3.6992871133856697,
+              "ci95_low": 3.6992871133856697,
+              "ci95_high": 3.6992871133856697,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 40.0,
+              "ci95_low": 40.0,
+              "ci95_high": 40.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "gross_batch": {
+          "label": "Gross batch",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1420780.0,
+              "ci95_low": 1420780.0,
+              "ci95_high": 1420780.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 17759.75,
+              "ci95_low": 17759.75,
+              "ci95_high": 17759.75,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1420780.0,
+              "ci95_low": 1420780.0,
+              "ci95_high": 1420780.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.01644845083638,
+              "ci95_low": 4.01644845083638,
+              "ci95_high": 4.01644845083638,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.008614497184033,
+              "ci95_low": 7.008614497184033,
+              "ci95_high": 7.008614497184033,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 273891.0,
+              "ci95_low": 273891.0,
+              "ci95_high": 273891.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 3423.6375000000007,
+              "ci95_low": 3423.6375000000007,
+              "ci95_high": 3423.6375000000007,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 273891.0,
+              "ci95_low": 273891.0,
+              "ci95_high": 273891.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_adaptive": {
+          "label": "LSM adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 14336.1125,
+              "ci95_low": 14336.1125,
+              "ci95_high": 14336.1125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.01644845083638,
+              "ci95_low": 4.01644845083638,
+              "ci95_high": 4.01644845083638,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.008614497184033,
+              "ci95_low": 7.008614497184033,
+              "ci95_high": 7.008614497184033,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_prediction": {
+          "label": "LSM no prediction",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 8.0,
+              "ci95_low": 8.0,
+              "ci95_high": 8.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1042776.0,
+              "ci95_low": 1042776.0,
+              "ci95_high": 1042776.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 13034.7,
+              "ci95_low": 13034.7,
+              "ci95_high": 13034.7,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1042776.0,
+              "ci95_low": 1042776.0,
+              "ci95_high": 1042776.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.009727471883227,
+              "ci95_low": 4.009727471883227,
+              "ci95_high": 4.009727471883227,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.215993832092769,
+              "ci95_low": 7.215993832092769,
+              "ci95_high": 7.215993832092769,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -1.0,
+              "ci95_low": -1.0,
+              "ci95_high": -1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -104113.0,
+              "ci95_low": -104113.0,
+              "ci95_high": -104113.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -1301.4124999999985,
+              "ci95_low": -1301.4124999999985,
+              "ci95_high": -1301.4124999999985,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -104113.0,
+              "ci95_low": -104113.0,
+              "ci95_high": -104113.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": -0.006720978953152823,
+              "ci95_low": -0.006720978953152823,
+              "ci95_high": -0.006720978953152823,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.20737933490873584,
+              "ci95_low": 0.20737933490873584,
+              "ci95_high": 0.20737933490873584,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_liquidity": {
+          "label": "LSM no liquidity",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 14336.1125,
+              "ci95_low": 14336.1125,
+              "ci95_high": 14336.1125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.01644845083638,
+              "ci95_low": 4.01644845083638,
+              "ci95_high": 4.01644845083638,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.008614497184033,
+              "ci95_low": 7.008614497184033,
+              "ci95_high": 7.008614497184033,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_gas": {
+          "label": "LSM no Gas",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 14336.1125,
+              "ci95_low": 14336.1125,
+              "ci95_high": 14336.1125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.01644845083638,
+              "ci95_low": 4.01644845083638,
+              "ci95_high": 4.01644845083638,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.008614497184033,
+              "ci95_low": 7.008614497184033,
+              "ci95_high": 7.008614497184033,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "steady_dynamic_gas": {
+      "policies": {
+        "per_purchase": {
+          "label": "Per purchase",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 80.0,
+              "ci95_low": 80.0,
+              "ci95_high": 80.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 6023348.0,
+              "ci95_low": 6023348.0,
+              "ci95_high": 6023348.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 75291.85,
+              "ci95_low": 75291.85,
+              "ci95_high": 75291.85,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 12149618.0,
+              "ci95_low": 12149618.0,
+              "ci95_high": 12149618.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 2.0000000000000018,
+              "ci95_low": 2.0000000000000018,
+              "ci95_high": 2.0000000000000018,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 141.0,
+              "ci95_low": 141.0,
+              "ci95_high": 141.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 72.0,
+              "ci95_low": 72.0,
+              "ci95_high": 72.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 5006806.0,
+              "ci95_low": 5006806.0,
+              "ci95_high": 5006806.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 62585.075000000004,
+              "ci95_low": 62585.075000000004,
+              "ci95_high": 62585.075000000004,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 10611688.0,
+              "ci95_low": 10611688.0,
+              "ci95_high": 10611688.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": -2.6552653937220434,
+              "ci95_low": -2.6552653937220434,
+              "ci95_high": -2.6552653937220434,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": -8.394941572790698,
+              "ci95_low": -8.394941572790698,
+              "ci95_high": -8.394941572790698,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": -104.0,
+              "ci95_low": -104.0,
+              "ci95_high": -104.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_count": {
+          "label": "Fixed count",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 10.0,
+              "ci95_low": 10.0,
+              "ci95_high": 10.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1345329.0,
+              "ci95_low": 1345329.0,
+              "ci95_high": 1345329.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 16816.6125,
+              "ci95_low": 16816.6125,
+              "ci95_high": 16816.6125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2465069.0,
+              "ci95_low": 2465069.0,
+              "ci95_high": 2465069.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 6.42866071458727,
+              "ci95_low": 6.42866071458727,
+              "ci95_high": 6.42866071458727,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 13.654024007421484,
+              "ci95_low": 13.654024007421484,
+              "ci95_high": 13.654024007421484,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 247.0,
+              "ci95_low": 247.0,
+              "ci95_high": 247.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 328787.0,
+              "ci95_low": 328787.0,
+              "ci95_high": 328787.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 4109.8375,
+              "ci95_low": 4109.8375,
+              "ci95_high": 4109.8375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 927139.0,
+              "ci95_low": 927139.0,
+              "ci95_high": 927139.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 1.7733953208652267,
+              "ci95_low": 1.7733953208652267,
+              "ci95_high": 1.7733953208652267,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 3.259082434630784,
+              "ci95_low": 3.259082434630784,
+              "ci95_high": 3.259082434630784,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_interval": {
+          "label": "Fixed interval",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 14.0,
+              "ci95_low": 14.0,
+              "ci95_high": 14.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1744376.0,
+              "ci95_low": 1744376.0,
+              "ci95_high": 1744376.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 21804.7,
+              "ci95_low": 21804.7,
+              "ci95_high": 21804.7,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 3263166.0,
+              "ci95_low": 3263166.0,
+              "ci95_high": 3263166.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 5.286912426371916,
+              "ci95_low": 5.286912426371916,
+              "ci95_high": 5.286912426371916,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.823879615274619,
+              "ci95_low": 7.823879615274619,
+              "ci95_high": 7.823879615274619,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 200.0,
+              "ci95_low": 200.0,
+              "ci95_high": 200.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 6.0,
+              "ci95_low": 6.0,
+              "ci95_high": 6.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 727834.0,
+              "ci95_low": 727834.0,
+              "ci95_high": 727834.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 9097.925000000001,
+              "ci95_low": 9097.925000000001,
+              "ci95_high": 9097.925000000001,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1725236.0,
+              "ci95_low": 1725236.0,
+              "ci95_high": 1725236.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.6316470326498722,
+              "ci95_low": 0.6316470326498722,
+              "ci95_high": 0.6316470326498722,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": -2.571061957516081,
+              "ci95_low": -2.571061957516081,
+              "ci95_high": -2.571061957516081,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": -45.0,
+              "ci95_low": -45.0,
+              "ci95_high": -45.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "original_adaptive": {
+          "label": "Original adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 14.0,
+              "ci95_low": 14.0,
+              "ci95_high": 14.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1744355.0,
+              "ci95_low": 1744355.0,
+              "ci95_high": 1744355.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 21804.4375,
+              "ci95_low": 21804.4375,
+              "ci95_high": 21804.4375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 3514801.0,
+              "ci95_low": 3514801.0,
+              "ci95_high": 3514801.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.8854079860239645,
+              "ci95_low": 4.8854079860239645,
+              "ci95_high": 4.8854079860239645,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 10.707901610569703,
+              "ci95_low": 10.707901610569703,
+              "ci95_high": 10.707901610569703,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 217.0,
+              "ci95_low": 217.0,
+              "ci95_high": 217.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 6.0,
+              "ci95_low": 6.0,
+              "ci95_high": 6.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 727813.0,
+              "ci95_low": 727813.0,
+              "ci95_high": 727813.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 9097.6625,
+              "ci95_low": 9097.6625,
+              "ci95_high": 9097.6625,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1976871.0,
+              "ci95_low": 1976871.0,
+              "ci95_high": 1976871.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.23014259230192113,
+              "ci95_low": 0.23014259230192113,
+              "ci95_high": 0.23014259230192113,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.3129600377790034,
+              "ci95_low": 0.3129600377790034,
+              "ci95_high": 0.3129600377790034,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": -28.0,
+              "ci95_low": -28.0,
+              "ci95_high": -28.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "gross_batch": {
+          "label": "Gross batch",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 8.0,
+              "ci95_low": 8.0,
+              "ci95_high": 8.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1299104.0,
+              "ci95_low": 1299104.0,
+              "ci95_high": 1299104.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 16238.8,
+              "ci95_low": 16238.8,
+              "ci95_high": 16238.8,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2124760.0,
+              "ci95_low": 2124760.0,
+              "ci95_high": 2124760.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.655265393722043,
+              "ci95_low": 4.655265393722043,
+              "ci95_high": 4.655265393722043,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 10.3949415727907,
+              "ci95_low": 10.3949415727907,
+              "ci95_high": 10.3949415727907,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 245.0,
+              "ci95_low": 245.0,
+              "ci95_high": 245.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 282562.0,
+              "ci95_low": 282562.0,
+              "ci95_high": 282562.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 3532.0249999999996,
+              "ci95_low": 3532.0249999999996,
+              "ci95_high": 3532.0249999999996,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 586830.0,
+              "ci95_low": 586830.0,
+              "ci95_high": 586830.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_adaptive": {
+          "label": "LSM adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 8.0,
+              "ci95_low": 8.0,
+              "ci95_high": 8.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1016542.0,
+              "ci95_low": 1016542.0,
+              "ci95_high": 1016542.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 12706.775,
+              "ci95_low": 12706.775,
+              "ci95_high": 12706.775,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1537930.0,
+              "ci95_low": 1537930.0,
+              "ci95_high": 1537930.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.655265393722043,
+              "ci95_low": 4.655265393722043,
+              "ci95_high": 4.655265393722043,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 10.3949415727907,
+              "ci95_low": 10.3949415727907,
+              "ci95_high": 10.3949415727907,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 245.0,
+              "ci95_low": 245.0,
+              "ci95_high": 245.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_prediction": {
+          "label": "LSM no prediction",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 7.0,
+              "ci95_low": 7.0,
+              "ci95_high": 7.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 912429.0,
+              "ci95_low": 912429.0,
+              "ci95_high": 912429.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 11405.3625,
+              "ci95_low": 11405.3625,
+              "ci95_high": 11405.3625,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1433817.0,
+              "ci95_low": 1433817.0,
+              "ci95_high": 1433817.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.782877264753367,
+              "ci95_low": 4.782877264753367,
+              "ci95_high": 4.782877264753367,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 12.39741629894345,
+              "ci95_low": 12.39741629894345,
+              "ci95_high": 12.39741629894345,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 245.0,
+              "ci95_low": 245.0,
+              "ci95_high": 245.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -1.0,
+              "ci95_low": -1.0,
+              "ci95_high": -1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -104113.0,
+              "ci95_low": -104113.0,
+              "ci95_high": -104113.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -1301.4125000000004,
+              "ci95_low": -1301.4125000000004,
+              "ci95_high": -1301.4125000000004,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -104113.0,
+              "ci95_low": -104113.0,
+              "ci95_high": -104113.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.12761187103132343,
+              "ci95_low": 0.12761187103132343,
+              "ci95_high": 0.12761187103132343,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 2.00247472615275,
+              "ci95_low": 2.00247472615275,
+              "ci95_high": 2.00247472615275,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_liquidity": {
+          "label": "LSM no liquidity",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 7.0,
+              "ci95_low": 7.0,
+              "ci95_high": 7.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 886195.0,
+              "ci95_low": 886195.0,
+              "ci95_high": 886195.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 11077.4375,
+              "ci95_low": 11077.4375,
+              "ci95_high": 11077.4375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1407583.0,
+              "ci95_low": 1407583.0,
+              "ci95_high": 1407583.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.7165326176745825,
+              "ci95_low": 4.7165326176745825,
+              "ci95_high": 4.7165326176745825,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 10.3949415727907,
+              "ci95_low": 10.3949415727907,
+              "ci95_high": 10.3949415727907,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 245.0,
+              "ci95_low": 245.0,
+              "ci95_high": 245.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -1.0,
+              "ci95_low": -1.0,
+              "ci95_high": -1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -130347.0,
+              "ci95_low": -130347.0,
+              "ci95_high": -130347.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -1629.3374999999996,
+              "ci95_low": -1629.3374999999996,
+              "ci95_high": -1629.3374999999996,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -130347.0,
+              "ci95_low": -130347.0,
+              "ci95_high": -130347.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.06126722395253914,
+              "ci95_low": 0.06126722395253914,
+              "ci95_high": 0.06126722395253914,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_gas": {
+          "label": "LSM no Gas",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1146889.0,
+              "ci95_low": 1146889.0,
+              "ci95_high": 1146889.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 14336.1125,
+              "ci95_low": 14336.1125,
+              "ci95_high": 14336.1125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2189665.0,
+              "ci95_low": 2189665.0,
+              "ci95_high": 2189665.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 4.01644845083638,
+              "ci95_low": 4.01644845083638,
+              "ci95_high": 4.01644845083638,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 7.008614497184033,
+              "ci95_low": 7.008614497184033,
+              "ci95_high": 7.008614497184033,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 177.0,
+              "ci95_low": 177.0,
+              "ci95_high": 177.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 130347.0,
+              "ci95_low": 130347.0,
+              "ci95_high": 130347.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 1629.3374999999996,
+              "ci95_low": 1629.3374999999996,
+              "ci95_high": 1629.3374999999996,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 651735.0,
+              "ci95_low": 651735.0,
+              "ci95_high": 651735.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": -0.6388169428856632,
+              "ci95_low": -0.6388169428856632,
+              "ci95_high": -0.6388169428856632,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": -3.3863270756066663,
+              "ci95_low": -3.3863270756066663,
+              "ci95_high": -3.3863270756066663,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": -68.0,
+              "ci95_low": -68.0,
+              "ci95_high": -68.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    },
+    "steady_tight_cap": {
+      "policies": {
+        "per_purchase": {
+          "label": "Per purchase",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 80.0,
+              "ci95_low": 80.0,
+              "ci95_high": 80.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 6023348.0,
+              "ci95_low": 6023348.0,
+              "ci95_high": 6023348.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 75291.85,
+              "ci95_low": 75291.85,
+              "ci95_high": 75291.85,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 6023348.0,
+              "ci95_low": 6023348.0,
+              "ci95_high": 6023348.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 2.0,
+              "ci95_low": 2.0,
+              "ci95_high": 2.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.3,
+              "ci95_low": 0.3,
+              "ci95_high": 0.3,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 58.0,
+              "ci95_low": 58.0,
+              "ci95_high": 58.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 3444288.0,
+              "ci95_low": 3444288.0,
+              "ci95_high": 3444288.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 43053.600000000006,
+              "ci95_low": 43053.600000000006,
+              "ci95_high": 43053.600000000006,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 3444288.0,
+              "ci95_low": 3444288.0,
+              "ci95_high": 3444288.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": -0.06448452799705962,
+              "ci95_low": -0.06448452799705962,
+              "ci95_high": -0.06448452799705962,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": -3.5966619656370185,
+              "ci95_low": -3.5966619656370185,
+              "ci95_high": -3.5966619656370185,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": -0.21249999999999997,
+              "ci95_low": -0.21249999999999997,
+              "ci95_high": -0.21249999999999997,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_count": {
+          "label": "Fixed count",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 8.0,
+              "ci95_low": 8.0,
+              "ci95_high": 8.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 989339.0,
+              "ci95_low": 989339.0,
+              "ci95_high": 989339.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 12366.7375,
+              "ci95_low": 12366.7375,
+              "ci95_high": 12366.7375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 989339.0,
+              "ci95_low": 989339.0,
+              "ci95_high": 989339.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 11.502854567144166,
+              "ci95_low": 11.502854567144166,
+              "ci95_high": 11.502854567144166,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 15.0,
+              "ci95_low": 15.0,
+              "ci95_high": 15.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.55,
+              "ci95_low": 0.55,
+              "ci95_high": 0.55,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.7727272727272727,
+              "ci95_low": 0.7727272727272727,
+              "ci95_high": 0.7727272727272727,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.45,
+              "ci95_low": 0.45,
+              "ci95_high": 0.45,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -14.0,
+              "ci95_low": -14.0,
+              "ci95_high": -14.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -1589721.0,
+              "ci95_low": -1589721.0,
+              "ci95_high": -1589721.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -19871.5125,
+              "ci95_low": -19871.5125,
+              "ci95_high": -19871.5125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -1589721.0,
+              "ci95_low": -1589721.0,
+              "ci95_high": -1589721.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 9.438370039147106,
+              "ci95_low": 9.438370039147106,
+              "ci95_high": 9.438370039147106,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 9.403338034362982,
+              "ci95_low": 9.403338034362982,
+              "ci95_high": 9.403338034362982,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": -0.44999999999999996,
+              "ci95_low": -0.44999999999999996,
+              "ci95_high": -0.44999999999999996,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.26022727272727275,
+              "ci95_low": 0.26022727272727275,
+              "ci95_high": 0.26022727272727275,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.45,
+              "ci95_low": 0.45,
+              "ci95_high": 0.45,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "fixed_interval": {
+          "label": "Fixed interval",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 16.0,
+              "ci95_low": 16.0,
+              "ci95_high": 16.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1861297.0,
+              "ci95_low": 1861297.0,
+              "ci95_high": 1861297.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 23266.2125,
+              "ci95_low": 23266.2125,
+              "ci95_high": 23266.2125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1861297.0,
+              "ci95_low": 1861297.0,
+              "ci95_high": 1861297.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 6.0,
+              "ci95_low": 6.0,
+              "ci95_high": 6.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 6.11906001411447,
+              "ci95_low": 6.11906001411447,
+              "ci95_high": 6.11906001411447,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.7625,
+              "ci95_low": 0.7625,
+              "ci95_high": 0.7625,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.7377049180327869,
+              "ci95_low": 0.7377049180327869,
+              "ci95_high": 0.7377049180327869,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.2375,
+              "ci95_low": 0.2375,
+              "ci95_high": 0.2375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -6.0,
+              "ci95_low": -6.0,
+              "ci95_high": -6.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -717763.0,
+              "ci95_low": -717763.0,
+              "ci95_high": -717763.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -8972.037499999999,
+              "ci95_low": -8972.037499999999,
+              "ci95_high": -8972.037499999999,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -717763.0,
+              "ci95_low": -717763.0,
+              "ci95_high": -717763.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 3.9355154720029404,
+              "ci95_low": 3.9355154720029404,
+              "ci95_high": 3.9355154720029404,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.5223980484774513,
+              "ci95_low": 0.5223980484774513,
+              "ci95_high": 0.5223980484774513,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": -0.23750000000000004,
+              "ci95_low": -0.23750000000000004,
+              "ci95_high": -0.23750000000000004,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.22520491803278697,
+              "ci95_low": 0.22520491803278697,
+              "ci95_high": 0.22520491803278697,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.2375,
+              "ci95_low": 0.2375,
+              "ci95_high": 0.2375,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "original_adaptive": {
+          "label": "Original adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 9.0,
+              "ci95_low": 9.0,
+              "ci95_high": 9.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1102138.0,
+              "ci95_low": 1102138.0,
+              "ci95_high": 1102138.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 13776.725,
+              "ci95_low": 13776.725,
+              "ci95_high": 13776.725,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1102138.0,
+              "ci95_low": 1102138.0,
+              "ci95_high": 1102138.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 9.27683027205412,
+              "ci95_low": 9.27683027205412,
+              "ci95_high": 9.27683027205412,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 15.0,
+              "ci95_low": 15.0,
+              "ci95_high": 15.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.5875,
+              "ci95_low": 0.5875,
+              "ci95_high": 0.5875,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.7872340425531915,
+              "ci95_low": 0.7872340425531915,
+              "ci95_high": 0.7872340425531915,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.4125,
+              "ci95_low": 0.4125,
+              "ci95_high": 0.4125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -13.0,
+              "ci95_low": -13.0,
+              "ci95_high": -13.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -1476922.0,
+              "ci95_low": -1476922.0,
+              "ci95_high": -1476922.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -18461.525,
+              "ci95_low": -18461.525,
+              "ci95_high": -18461.525,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -1476922.0,
+              "ci95_low": -1476922.0,
+              "ci95_high": -1476922.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 7.21234574405706,
+              "ci95_low": 7.21234574405706,
+              "ci95_high": 7.21234574405706,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 9.403338034362982,
+              "ci95_low": 9.403338034362982,
+              "ci95_high": 9.403338034362982,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": -0.4125,
+              "ci95_low": -0.4125,
+              "ci95_high": -0.4125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.27473404255319156,
+              "ci95_low": 0.27473404255319156,
+              "ci95_high": 0.27473404255319156,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.4125,
+              "ci95_low": 0.4125,
+              "ci95_high": 0.4125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "gross_batch": {
+          "label": "Gross batch",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 22.0,
+              "ci95_low": 22.0,
+              "ci95_high": 22.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 2783352.0,
+              "ci95_low": 2783352.0,
+              "ci95_high": 2783352.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 34791.9,
+              "ci95_low": 34791.9,
+              "ci95_high": 34791.9,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2783352.0,
+              "ci95_low": 2783352.0,
+              "ci95_high": 2783352.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0644845279970596,
+              "ci95_low": 2.0644845279970596,
+              "ci95_high": 2.0644845279970596,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 5.5966619656370185,
+              "ci95_low": 5.5966619656370185,
+              "ci95_high": 5.5966619656370185,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.5125,
+              "ci95_low": 0.5125,
+              "ci95_high": 0.5125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 204292.0,
+              "ci95_low": 204292.0,
+              "ci95_high": 204292.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 2553.6500000000015,
+              "ci95_low": 2553.6500000000015,
+              "ci95_high": 2553.6500000000015,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 204292.0,
+              "ci95_low": 204292.0,
+              "ci95_high": 204292.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_adaptive": {
+          "label": "LSM adaptive",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 22.0,
+              "ci95_low": 22.0,
+              "ci95_high": 22.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 32238.25,
+              "ci95_low": 32238.25,
+              "ci95_high": 32238.25,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0644845279970596,
+              "ci95_low": 2.0644845279970596,
+              "ci95_high": 2.0644845279970596,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 5.5966619656370185,
+              "ci95_low": 5.5966619656370185,
+              "ci95_high": 5.5966619656370185,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.5125,
+              "ci95_low": 0.5125,
+              "ci95_high": 0.5125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_prediction": {
+          "label": "LSM no prediction",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 22.0,
+              "ci95_low": 22.0,
+              "ci95_high": 22.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 32238.25,
+              "ci95_low": 32238.25,
+              "ci95_high": 32238.25,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0644845279970596,
+              "ci95_low": 2.0644845279970596,
+              "ci95_high": 2.0644845279970596,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 5.5966619656370185,
+              "ci95_low": 5.5966619656370185,
+              "ci95_high": 5.5966619656370185,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.5125,
+              "ci95_low": 0.5125,
+              "ci95_high": 0.5125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_liquidity": {
+          "label": "LSM no liquidity",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 10.0,
+              "ci95_low": 10.0,
+              "ci95_high": 10.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 1277236.0,
+              "ci95_low": 1277236.0,
+              "ci95_high": 1277236.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 15965.45,
+              "ci95_low": 15965.45,
+              "ci95_high": 15965.45,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 1277236.0,
+              "ci95_low": 1277236.0,
+              "ci95_high": 1277236.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 5.39901647225749,
+              "ci95_low": 5.39901647225749,
+              "ci95_high": 5.39901647225749,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 9.600983527742507,
+              "ci95_low": 9.600983527742507,
+              "ci95_high": 9.600983527742507,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.85,
+              "ci95_low": 0.85,
+              "ci95_high": 0.85,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.6911764705882353,
+              "ci95_low": 0.6911764705882353,
+              "ci95_high": 0.6911764705882353,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.15,
+              "ci95_low": 0.15,
+              "ci95_high": 0.15,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": -12.0,
+              "ci95_low": -12.0,
+              "ci95_high": -12.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": -1301824.0,
+              "ci95_low": -1301824.0,
+              "ci95_high": -1301824.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": -16272.8,
+              "ci95_low": -16272.8,
+              "ci95_high": -16272.8,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": -1301824.0,
+              "ci95_low": -1301824.0,
+              "ci95_high": -1301824.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 3.33453194426043,
+              "ci95_low": 3.33453194426043,
+              "ci95_high": 3.33453194426043,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 4.004321562105488,
+              "ci95_low": 4.004321562105488,
+              "ci95_high": 4.004321562105488,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": -0.15000000000000002,
+              "ci95_low": -0.15000000000000002,
+              "ci95_high": -0.15000000000000002,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.17867647058823533,
+              "ci95_low": 0.17867647058823533,
+              "ci95_high": 0.17867647058823533,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.15,
+              "ci95_low": 0.15,
+              "ci95_high": 0.15,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        },
+        "lsm_no_gas": {
+          "label": "LSM no Gas",
+          "seed_count": 1,
+          "metrics": {
+            "settlement_transaction_count": {
+              "mean": 22.0,
+              "ci95_low": 22.0,
+              "ci95_high": 22.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 32238.25,
+              "ci95_low": 32238.25,
+              "ci95_high": 32238.25,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 2579060.0,
+              "ci95_low": 2579060.0,
+              "ci95_high": 2579060.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 2.0644845279970596,
+              "ci95_low": 2.0644845279970596,
+              "ci95_high": 2.0644845279970596,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 5.5966619656370185,
+              "ci95_low": 5.5966619656370185,
+              "ci95_high": 5.5966619656370185,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 60.0,
+              "ci95_low": 60.0,
+              "ci95_high": 60.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 1.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.5125,
+              "ci95_low": 0.5125,
+              "ci95_high": 0.5125,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          },
+          "paired_difference_vs_lsm_adaptive": {
+            "settlement_transaction_count": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_total": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_gas_per_purchase": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "simulated_fee_index": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p50_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "p95_settlement_wait_seconds": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "peak_outstanding_amount": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "completed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "delayed_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "rejected_rate": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            },
+            "reconciliation_difference": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "standard_error": 0.0,
+              "n": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

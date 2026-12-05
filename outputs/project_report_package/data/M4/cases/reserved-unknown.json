@@ -1,0 +1,77 @@
+{
+  "case": "reserved-unknown",
+  "expected": "Accepted Reserved payment remains budget locked while status is unknown",
+  "chain_id": 131277322940537,
+  "contract_address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "accounting": {
+    "settled": 0,
+    "cancelled": 0,
+    "result_unknown": 0,
+    "outstanding": 2,
+    "admission_cap": 4,
+    "owner_debit": 0,
+    "onchain_spent": 0,
+    "provider_credit": 0,
+    "four_party_difference": 0
+  },
+  "recovery_events": [
+    {
+      "event_id": 1,
+      "record_key": "delivery:i-1",
+      "action": "query_provider",
+      "outcome": "Error",
+      "created_at": 130,
+      "detail": {
+        "error": "HTTP 500"
+      }
+    },
+    {
+      "event_id": 2,
+      "record_key": "delivery:i-1",
+      "action": "query_provider",
+      "outcome": "Reserved",
+      "created_at": 131,
+      "detail": {
+        "detail": "Provider has no terminal result"
+      }
+    }
+  ],
+  "payments": [
+    {
+      "payment": {
+        "intent_id": "i-1",
+        "mandate_id": "m4-session",
+        "idempotency_key": "key-1",
+        "request_payload": "{\"amount\":2,\"endpoint\":\"data\",\"idempotency_key\":\"key-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"nonce\":\"n-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"payee\":\"0x502Ea02CA935b399e279C7a63f8D29B7e2c6B0Bb\",\"quote_id\":\"q-1\",\"record_type\":\"payment_intent\"}",
+        "protocol_version": "v3",
+        "endpoint": "data",
+        "payee": "0x502Ea02CA935b399e279C7a63f8D29B7e2c6B0Bb",
+        "amount": 2,
+        "state": "Reserved",
+        "batch_id": null,
+        "created_at": 100,
+        "payable_at": null
+      },
+      "evidence": {
+        "intent_id": "i-1",
+        "intent_json": "{\"signature\":\"56f5d100c55b5e1f62d1463e16346ba49d5d456965d5dc5931b72eb841d388cb6204b50506221b248130915de7f7698038031db6d8c234306aa1292c59f8665a1c\",\"record_type\":\"payment_intent\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"endpoint\":\"data\",\"payee\":\"0x502Ea02CA935b399e279C7a63f8D29B7e2c6B0Bb\",\"amount\":2,\"nonce\":\"n-1\",\"idempotency_key\":\"key-1\",\"quote_id\":\"q-1\",\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\"}",
+        "quote_json": "{\"signature\":\"42af1fcf270466130e023b8e1c40d510a4fc7c2f1ce783cf0775e99f04d9df1b18bb7c2e96df8a2c9f18f8ad0866519f701d9fdc0eb3904320b6bd0f2c3544f21b\",\"record_type\":\"service_quote\",\"quote_id\":\"q-1\",\"provider_id\":\"provider-data\",\"endpoint\":\"data\",\"payee\":\"0x502Ea02CA935b399e279C7a63f8D29B7e2c6B0Bb\",\"amount\":2,\"param_hash\":\"0x29219e41f7d3be520df73c53a60c5b096e3984e06f48d6048c5cd44077c27380\",\"expires_at\":500}",
+        "acceptance_json": "{\"signature\":\"d6cd55bd87a5ba572c7aa11c3d55ef42bfb81657ad96e40a0c315876ffc0266260bc959b6b45f5fe538a52296759c5910142e35909bc82064f196affd044f5d81c\",\"record_type\":\"gateway_acceptance\",\"acceptance_id\":\"a-1\",\"intent_id\":\"i-1\",\"mandate_id\":\"m4-session\",\"provider_id\":\"provider-data\",\"reserved_amount\":2,\"intent_digest\":\"0x645ea42966766d95079e65c0a0200ed942daec08e756721c71bc96b1d73320da\",\"quote_digest\":\"0x00a90d1cc503e39a62d480f48f48e03533b1580776977f0a687b78b7ca0a8865\",\"issued_at\":110}",
+        "receipt_json": null,
+        "result_json": null,
+        "result_digest": null
+      },
+      "events": [
+        {
+          "event_id": 1,
+          "intent_id": "i-1",
+          "from_state": null,
+          "to_state": "Reserved",
+          "reason": "Admitted",
+          "created_at": 100
+        }
+      ]
+    }
+  ],
+  "windows": []
+}
