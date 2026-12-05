@@ -4,7 +4,14 @@ import pytest
 
 from core.crypto import sign_record, verify_record
 from core.models import AuthorizationMandate, PaymentIntent
-from core.policy_guard import DecisionCode, check_payment
+from core.policy_guard import (
+    DecisionCode,
+    check_payment,
+    verify_acceptance_binding,
+    verify_quote_binding,
+    verify_service_receipt,
+)
+from core.models import GatewayAcceptance, ServiceQuote, ServiceReceipt
 
 
 @pytest.fixture
@@ -109,3 +116,48 @@ def test_invalid_amount_rejected(scenario, amount):
     payload["amount"] = amount
     with pytest.raises(ValidationError):
         PaymentIntent.model_validate(payload)
+
+
+def test_signed_quote_is_bound_to_intent_and_trusted_provider(scenario):
+    _, agent, provider, other, mandate, intent = scenario
+    quote = ServiceQuote(
+        quote_id="quote-1", provider_id="provider-data", endpoint="data",
+        payee=provider.address, amount=2, param_hash="params-hash", expires_at=150,
+    )
+    quote = quote.model_copy(update={"signature": sign_record(quote, provider.key)})
+    intent = intent.model_copy(update={"quote_id": quote.quote_id, "param_hash": quote.param_hash})
+    intent = intent.model_copy(update={"signature": sign_record(intent, agent.key)})
+
+    assert verify_quote_binding(quote, intent, trusted_payee=provider.address, now=149)
+    assert not verify_quote_binding(quote, intent, trusted_payee=provider.address, now=150)
+    assert not verify_quote_binding(
+        quote, intent.model_copy(update={"amount": 3}), trusted_payee=provider.address, now=149
+    )
+    assert not verify_quote_binding(quote, intent, trusted_payee=mandate.owner, now=149)
+
+
+def test_acceptance_and_receipt_bind_provider_delivery(scenario):
+    _, agent, provider, other, mandate, intent = scenario
+    acceptance = GatewayAcceptance(
+        acceptance_id="acceptance-1", intent_id=intent.intent_id,
+        mandate_id=mandate.mandate_id, provider_id="provider-data",
+        reserved_amount=intent.amount, issued_at=110,
+    )
+    acceptance = acceptance.model_copy(update={"signature": sign_record(acceptance, other.key)})
+    assert not verify_acceptance_binding(
+        acceptance, intent, provider_id="provider-data", trusted_gateway=agent.address
+    )
+    acceptance = acceptance.model_copy(update={"signature": sign_record(acceptance, agent.key)})
+    assert verify_acceptance_binding(
+        acceptance, intent, provider_id="provider-data", trusted_gateway=agent.address
+    )
+
+    receipt = ServiceReceipt(
+        receipt_id="receipt-1", intent_id=intent.intent_id, provider_id="provider-data",
+        delivery_status="DELIVERED", charged_amount=intent.amount,
+        result_hash="0x" + "ab" * 32, completed_at=120,
+    )
+    receipt = receipt.model_copy(update={"signature": sign_record(receipt, provider.key)})
+    assert verify_service_receipt(receipt, acceptance, trusted_provider=provider.address)
+    altered_amount = receipt.model_copy(update={"charged_amount": 0})
+    assert not verify_service_receipt(altered_amount, acceptance, trusted_provider=provider.address)

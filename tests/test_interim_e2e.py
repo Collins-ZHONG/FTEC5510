@@ -195,6 +195,33 @@ def test_batch_integrity_and_replay_guard(tmp_path, compiled_contract):
     assert contract.functions.balances(chain_owner).call() == 8
 
 
+def test_provider_batch_rejects_multiple_payees(tmp_path):
+    owner, agent, data_payee, compute_payee = (Account.create() for _ in range(4))
+    db = LedgerDB(tmp_path / "provider_batch.db")
+    db.initialize()
+    mandate = _make_signed_mandate(owner, agent, cap=50, max_tx=15)
+    db.register_mandate(
+        mandate,
+        trusted_owner=owner.address,
+        endpoint_payees={"data": data_payee.address, "compute": compute_payee.address},
+    )
+    data_intent = _make_signed_intent(agent, mandate.mandate_id, "data", data_payee.address, 2, 1)
+    compute_intent = _make_signed_intent(agent, mandate.mandate_id, "compute", compute_payee.address, 15, 2)
+    for intent in (data_intent, compute_intent):
+        db.admit_and_reserve(intent, now=100)
+        db.mark_payable(intent.intent_id, "0x" + "11" * 32, now=101)
+
+    with pytest.raises(PolicyRejected, match="MIXED_PROVIDER_BATCH"):
+        db.create_batch(
+            mandate.mandate_id,
+            "mixed-provider-batch",
+            [data_intent.intent_id, compute_intent.intent_id],
+            "0x" + "22" * 32,
+            provider_id="provider-data",
+            now=102,
+        )
+
+
 def test_mock_service_rejects_price_tampering():
     agent, data_payee, compute_payee = (Account.create() for _ in range(3))
     registry = MockServiceRegistry.default(

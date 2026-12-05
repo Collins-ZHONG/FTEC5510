@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS mandates (
     trusted_owner TEXT NOT NULL,
     endpoint_payees_json TEXT NOT NULL,
     session_cap INTEGER NOT NULL CHECK (session_cap > 0),
+    admission_cap INTEGER NOT NULL CHECK (admission_cap > 0 AND admission_cap <= session_cap),
     expires_at INTEGER NOT NULL,
     revoked INTEGER NOT NULL DEFAULT 0 CHECK (revoked IN (0, 1))
 );
@@ -14,6 +15,8 @@ CREATE TABLE IF NOT EXISTS batches (
     total_amount INTEGER NOT NULL CHECK (total_amount > 0),
     status TEXT NOT NULL CHECK (status IN ('Batched', 'Submitted', 'Settled', 'Failed')),
     records_digest TEXT NOT NULL,
+    provider_id TEXT,
+    provider_payee TEXT,
     tx_hash TEXT
 );
 

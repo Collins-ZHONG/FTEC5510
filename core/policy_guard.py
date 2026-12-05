@@ -7,7 +7,13 @@ from enum import Enum
 from eth_utils import is_address, is_same_address
 
 from core.crypto import verify_record
-from core.models import AuthorizationMandate, PaymentIntent
+from core.models import (
+    AuthorizationMandate,
+    GatewayAcceptance,
+    PaymentIntent,
+    ServiceQuote,
+    ServiceReceipt,
+)
 
 
 class DecisionCode(str, Enum):
@@ -62,3 +68,58 @@ def check_payment(
     if intent.amount > mandate.max_per_tx:
         return PolicyDecision(DecisionCode.PRICE_LIMIT)
     return PolicyDecision(DecisionCode.ALLOWED)
+
+
+def verify_quote_binding(
+    quote: ServiceQuote,
+    intent: PaymentIntent,
+    *,
+    trusted_payee: str,
+    now: int,
+) -> bool:
+    """Verify provider signature, expiry, and every quote field bound to the intent."""
+    return (
+        is_address(trusted_payee)
+        and now < quote.expires_at
+        and intent.quote_id == quote.quote_id
+        and intent.endpoint == quote.endpoint
+        and intent.amount == quote.amount
+        and intent.param_hash == quote.param_hash
+        and is_same_address(intent.payee, quote.payee)
+        and is_same_address(quote.payee, trusted_payee)
+        and verify_record(quote, trusted_payee)
+    )
+
+
+def verify_acceptance_binding(
+    acceptance: GatewayAcceptance,
+    intent: PaymentIntent,
+    *,
+    provider_id: str,
+    trusted_gateway: str,
+) -> bool:
+    return (
+        is_address(trusted_gateway)
+        and acceptance.intent_id == intent.intent_id
+        and acceptance.mandate_id == intent.mandate_id
+        and acceptance.provider_id == provider_id
+        and acceptance.reserved_amount == intent.amount
+        and verify_record(acceptance, trusted_gateway)
+    )
+
+
+def verify_service_receipt(
+    receipt: ServiceReceipt,
+    acceptance: GatewayAcceptance,
+    *,
+    trusted_provider: str,
+) -> bool:
+    if not is_address(trusted_provider):
+        return False
+    if (receipt.intent_id != acceptance.intent_id
+            or receipt.provider_id != acceptance.provider_id
+            or not verify_record(receipt, trusted_provider)):
+        return False
+    if receipt.delivery_status == "DELIVERED":
+        return receipt.charged_amount == acceptance.reserved_amount
+    return receipt.charged_amount == 0

@@ -5,7 +5,14 @@ from eth_account import Account
 import pytest
 
 from core.crypto import sign_record
-from core.ledger_db import BudgetExceeded, DuplicateIntent, IdempotencyConflict, LedgerDB, PolicyRejected
+from core.ledger_db import (
+    BudgetExceeded,
+    DuplicateIntent,
+    IdempotencyConflict,
+    LedgerDB,
+    OutstandingCapExceeded,
+    PolicyRejected,
+)
 from core.models import AuthorizationMandate, PaymentIntent
 
 
@@ -114,3 +121,42 @@ def test_registration_checks_trusted_owner_and_signature(ledger, tmp_path):
     forged = mandate.model_copy(update={'session_cap': 100})
     with pytest.raises(PolicyRejected):
         db.register_mandate(forged, trusted_owner=owner.address, endpoint_payees={'data': provider.address})
+
+
+def test_outstanding_cap_releases_after_settlement_but_committed_budget_does_not(ledger):
+    db, owner, agent, provider, _, _ = ledger
+    mandate = AuthorizationMandate(
+        mandate_id='cap-mandate', owner=owner.address, agent=agent.address,
+        session_cap=10, max_per_tx=5, allowed_endpoints=('data',), expires_at=200,
+    )
+    mandate = mandate.model_copy(update={'signature': sign_record(mandate, owner.key)})
+    db.register_mandate(
+        mandate, trusted_owner=owner.address, endpoint_payees={'data': provider.address},
+        admission_cap=5,
+    )
+
+    def intent(number):
+        row = PaymentIntent(
+            intent_id=f'cap-intent-{number}', mandate_id=mandate.mandate_id,
+            endpoint='data', payee=provider.address, amount=5, nonce=f'cap-nonce-{number}',
+            idempotency_key=f'cap-key-{number}',
+        )
+        return row.model_copy(update={'signature': sign_record(row, agent.key)})
+
+    first, second = intent(1), intent(2)
+    db.admit_and_reserve(first, now=100)
+    with pytest.raises(OutstandingCapExceeded):
+        db.admit_and_reserve(second, now=100)
+
+    db.mark_payable(first.intent_id, '0x' + '11' * 32, now=101)
+    db.create_batch(mandate.mandate_id, 'cap-batch', [first.intent_id], '0x' + '22' * 32, now=102)
+    tx_hash = '0x' + '33' * 32
+    db.mark_batch_submitted('cap-batch', tx_hash, now=103)
+    db.mark_batch_settled('cap-batch', tx_hash, now=104)
+
+    db.admit_and_reserve(second, now=105)
+    summary = db.get_mandate_summary(mandate.mandate_id)
+    assert summary['used_budget'] == 10
+    assert summary['remaining_budget'] == 0
+    assert summary['outstanding_amount'] == 5
+    assert summary['outstanding_capacity'] == 0

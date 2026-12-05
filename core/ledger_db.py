@@ -26,6 +26,10 @@ class BudgetExceeded(LedgerError):
     pass
 
 
+class OutstandingCapExceeded(LedgerError):
+    pass
+
+
 class IdempotencyConflict(LedgerError):
     pass
 
@@ -75,23 +79,38 @@ class LedgerDB:
             if mode.lower() != 'wal':
                 raise RuntimeError('SQLite WAL mode could not be enabled')
             conn.executescript(Path(__file__).with_name('schema.sql').read_text(encoding='utf-8'))
+            mandate_columns = {row['name'] for row in conn.execute('PRAGMA table_info(mandates)')}
+            if 'admission_cap' not in mandate_columns:
+                conn.execute('ALTER TABLE mandates ADD COLUMN admission_cap INTEGER NOT NULL DEFAULT 0')
+                conn.execute('UPDATE mandates SET admission_cap = session_cap')
+            batch_columns = {row['name'] for row in conn.execute('PRAGMA table_info(batches)')}
+            if 'provider_id' not in batch_columns:
+                conn.execute('ALTER TABLE batches ADD COLUMN provider_id TEXT')
+            if 'provider_payee' not in batch_columns:
+                conn.execute('ALTER TABLE batches ADD COLUMN provider_payee TEXT')
 
     def register_mandate(self, mandate: AuthorizationMandate, *, trusted_owner: str,
-                         endpoint_payees: Mapping[str, str]):
+                         endpoint_payees: Mapping[str, str], admission_cap: int | None = None):
         # model_copy(update=...) can bypass Pydantic validation.
         mandate = AuthorizationMandate.model_validate(mandate.model_dump())
         if (not is_address(trusted_owner) or not is_same_address(mandate.owner, trusted_owner)
                 or not verify_record(mandate, trusted_owner)):
             raise PolicyRejected('INVALID_AUTHORIZATION')
         payees = dict(endpoint_payees)
+        effective_admission_cap = mandate.session_cap if admission_cap is None else admission_cap
+        if (type(effective_admission_cap) is not int or effective_admission_cap <= 0
+                or effective_admission_cap > mandate.session_cap):
+            raise ValueError('admission_cap must be a positive integer no greater than session_cap')
         if (set(payees) != set(mandate.allowed_endpoints)
                 or any(not isinstance(address, str) or not is_address(address) for address in payees.values())):
             raise ValueError('Each allowed endpoint must have a trusted payee')
         with self._connection() as conn:
             conn.execute('INSERT INTO mandates (mandate_id, mandate_json, trusted_owner, '
-                         'endpoint_payees_json, session_cap, expires_at) VALUES (?, ?, ?, ?, ?, ?)',
+                         'endpoint_payees_json, session_cap, admission_cap, expires_at) '
+                         'VALUES (?, ?, ?, ?, ?, ?, ?)',
                          (mandate.mandate_id, mandate.model_dump_json(), trusted_owner,
-                          json.dumps(payees, sort_keys=True), mandate.session_cap, mandate.expires_at))
+                          json.dumps(payees, sort_keys=True), mandate.session_cap,
+                          effective_admission_cap, mandate.expires_at))
 
     def revoke_mandate(self, mandate_id: str):
         with self._connection() as conn:
@@ -136,6 +155,14 @@ class LedgerDB:
                                     (intent.mandate_id,)).fetchone()[0]
                 if used + intent.amount > row['session_cap']:
                     raise BudgetExceeded('Session budget exceeded')
+                outstanding = conn.execute(
+                    "SELECT COALESCE(SUM(amount), 0) FROM payments "
+                    "WHERE mandate_id = ? AND state IN "
+                    "('Reserved', 'DeliveryUncertain', 'Payable', 'Batched', 'Submitted')",
+                    (intent.mandate_id,),
+                ).fetchone()[0]
+                if outstanding + intent.amount > row['admission_cap']:
+                    raise OutstandingCapExceeded('Outstanding admission cap exceeded')
                 conn.execute('INSERT INTO payments (intent_id, mandate_id, idempotency_key, request_payload, '
                              'endpoint, payee, amount, state, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
                              (intent.intent_id, intent.mandate_id, intent.idempotency_key, payload,
@@ -269,6 +296,7 @@ class LedgerDB:
         intent_ids: Sequence[str],
         records_digest: str,
         *,
+        provider_id: str | None = None,
         now: int | None = None,
     ) -> dict:
         """Group Payable payments under one mandate into a settlement batch."""
@@ -301,10 +329,19 @@ class LedgerDB:
                         )
                     rows.append(row)
                 total_amount = sum(int(row['amount']) for row in rows)
+                endpoints = {row['endpoint'] for row in rows}
+                payees = {row['payee'].lower() for row in rows}
+                if provider_id is not None and len(payees) != 1:
+                    raise PolicyRejected('MIXED_PROVIDER_BATCH')
+                resolved_provider_id = provider_id or (
+                    next(iter(endpoints)) if len(endpoints) == 1 and len(payees) == 1 else None
+                )
+                resolved_provider_payee = rows[0]['payee'] if len(payees) == 1 else None
                 conn.execute(
-                    'INSERT INTO batches (batch_id, mandate_id, total_amount, status, records_digest, tx_hash) '
-                    'VALUES (?, ?, ?, ?, ?, NULL)',
-                    (batch_id, mandate_id, total_amount, 'Batched', records_digest.strip()),
+                    'INSERT INTO batches (batch_id, mandate_id, total_amount, status, records_digest, '
+                    'provider_id, provider_payee, tx_hash) VALUES (?, ?, ?, ?, ?, ?, ?, NULL)',
+                    (batch_id, mandate_id, total_amount, 'Batched', records_digest.strip(),
+                     resolved_provider_id, resolved_provider_payee),
                 )
                 for intent_id in intent_ids:
                     self._transition_payment(
@@ -469,6 +506,11 @@ class LedgerDB:
             )
             settled_amount = state_amounts.get('Settled', 0)
             session_cap = int(mandate['session_cap'])
+            admission_cap = int(mandate['admission_cap'])
+            outstanding_amount = sum(
+                amount for state, amount in state_amounts.items()
+                if state in {'Reserved', 'DeliveryUncertain', 'Payable', 'Batched', 'Submitted'}
+            )
             payee_rows = conn.execute(
                 "SELECT payee, COALESCE(SUM(amount), 0) AS total "
                 "FROM payments WHERE mandate_id = ? AND state = 'Settled' GROUP BY payee",
@@ -478,8 +520,11 @@ class LedgerDB:
             return {
                 'mandate_id': mandate_id,
                 'session_cap': session_cap,
+                'admission_cap': admission_cap,
                 'used_budget': used_budget,
                 'remaining_budget': session_cap - used_budget,
+                'outstanding_amount': outstanding_amount,
+                'outstanding_capacity': admission_cap - outstanding_amount,
                 'settled_amount': settled_amount,
                 'state_counts': state_counts,
                 'state_amounts': state_amounts,
