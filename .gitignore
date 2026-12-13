@@ -50,3 +50,7 @@ __pycache__/
 /scripts/build_project_report_package.py
 /outputs/project_report_package.zip
 /presentation_overleaf.zip
+
+# Local presentation sources and document render checks.
+/presentation_overleaf/
+/docx_render_check/
