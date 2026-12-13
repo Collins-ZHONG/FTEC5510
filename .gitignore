@@ -34,3 +34,19 @@ __pycache__/
 /outputs/v3_baseline/m0-2026-12-05/
 /outputs/v3_baseline/m0-2026-12-05-r2/
 /outputs/v3_baseline/m0-acceptance-2026-12-05/
+
+# Local development notes that are not part of the final report or presentation.
+/中期开发任务流程.md
+/中期开发第0与第1步架构说明.md
+/中期开发第2步架构与测试说明.md
+/中期开发第3步架构与测试说明.md
+/中期开发验收证据.md
+/demo/DEMO_IMPLEMENTATION_PLAN.md
+
+# Local project documentation.
+/docs/
+
+# Local report-generation helper and exported archives.
+/scripts/build_project_report_package.py
+/outputs/project_report_package.zip
+/presentation_overleaf.zip
