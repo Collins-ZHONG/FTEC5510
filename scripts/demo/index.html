@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One agent. Ten purchases. One settlement. — FTEC5510 Group 18</title>
+<style>
+:root{
+  --bg:#070D17; --panel:#0D1728; --panel2:#111F33;
+  --line:rgba(147,178,214,.16); --line2:rgba(147,178,214,.28);
+  --text:#E9F0F8; --muted:#8CA0B8; --dim:#5F7288;
+  --cyan:#4FD1C5; --blue:#5AA9FF; --amber:#F6C453; --red:#FF6B6B; --green:#58D68D; --violet:#B794F4;
+  --mono:"JetBrains Mono","SF Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Inter","Helvetica Neue",-apple-system,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;}
+#app{display:grid;grid-template-rows:58px 1fr 60px;height:100vh;background:
+  radial-gradient(900px 500px at 18% -10%,rgba(79,209,197,.10),transparent 60%),
+  radial-gradient(800px 480px at 100% 110%,rgba(90,169,255,.10),transparent 60%),var(--bg);}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);}
+.brand{display:flex;align-items:center;gap:12px;min-width:250px;}
+.logo{width:26px;height:26px;border-radius:7px;border:1px solid rgba(79,209,197,.6);position:relative;background:rgba(79,209,197,.08);}
+.logo:before,.logo:after{content:"";position:absolute;background:var(--cyan);border-radius:50%;}
+.logo:before{width:6px;height:6px;left:4px;top:5px;}
+.logo:after{width:6px;height:6px;right:4px;bottom:5px;}
+.brand .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.25;}
+.brand .t b{display:block;color:var(--text);letter-spacing:.1em;font-weight:600;}
+.headline{font-size:13px;letter-spacing:.02em;color:var(--muted);font-weight:500;}
+.headline b{color:var(--text);font-weight:600;}
+.controls{display:flex;align-items:center;gap:12px;min-width:250px;justify-content:flex-end;}
+.clock{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em;}
+.clock b{color:var(--text);font-weight:600;}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);
+  font-size:12px;font-weight:600;letter-spacing:.03em;padding:8px 14px;border-radius:8px;cursor:pointer;transition:.18s;}
+.btn:hover{border-color:rgba(79,209,197,.65);background:rgba(79,209,197,.08);}
+.btn:disabled{opacity:.38;cursor:default;}
+.btn.primary{background:linear-gradient(180deg,rgba(79,209,197,.22),rgba(79,209,197,.10));border-color:rgba(79,209,197,.65);color:#D9FBF7;}
+.btn.primary:hover{background:linear-gradient(180deg,rgba(79,209,197,.32),rgba(79,209,197,.14));}
+.btn.small{padding:6px 11px;font-size:11px;}
+.btn.danger{border-color:rgba(255,107,107,.6);color:#FFD9D9;background:rgba(255,107,107,.08);}
+.btn.ghost{background:transparent;}
+
+/* ---------- main ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;padding:14px 26px 12px;min-height:0;}
+
+/* stage */
+#stage{display:flex;flex-direction:column;min-height:0;min-width:0;}
+.rail{display:flex;gap:6px;height:42px;flex:0 0 42px;}
+.rail .step{flex:1;display:flex;align-items:center;gap:8px;padding:0 2px;border-bottom:2px solid var(--line);color:var(--dim);
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:.25s;}
+.rail .step .n{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.rail .step.on{color:var(--text);border-bottom-color:var(--cyan);}
+.rail .step.on .n{color:var(--cyan);}
+.rail .step.done{color:var(--muted);border-bottom-color:rgba(79,209,197,.35);}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;height:88px;flex:0 0 88px;margin-top:10px;}
+.tile{border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.018);padding:7px 7px 6px;display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0;transition:border-color .3s,background .3s,opacity .3s,transform .3s;}
+.tile .tid{font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tile .amt{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;}
+.tile .st{font-size:9px;letter-spacing:.04em;color:var(--dim);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tile.draft{opacity:.42;}
+.tile.reserved{border-color:rgba(90,169,255,.55);background:rgba(90,169,255,.09);}
+.tile.reserved .st{color:#A9D1FF;}
+.tile.payable{border-color:rgba(246,196,83,.6);background:rgba(246,196,83,.09);}
+.tile.payable .st{color:var(--amber);}
+.tile.settled{border-color:rgba(88,214,141,.62);background:rgba(88,214,141,.10);}
+.tile.settled .st{color:var(--green);}
+.tile.flash{transform:translateY(-3px);}
+.tile .dot{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;margin-right:4px;vertical-align:1px;}
+
+/* panels */
+.panelwrap{position:relative;flex:1;min-height:0;margin-top:12px;}
+.panel{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s ease;display:flex;flex-direction:column;gap:11px;min-height:0;}
+.panel.active{opacity:1;pointer-events:auto;}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0;}
+.card.flat{background:var(--panel);}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;}
+.cardhead .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;padding:3px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.badge.ok{border-color:rgba(88,214,141,.55);color:var(--green);background:rgba(88,214,141,.08);}
+.badge.warn{border-color:rgba(246,196,83,.6);color:var(--amber);background:rgba(246,196,83,.08);}
+.badge.bad{border-color:rgba(255,107,107,.6);color:var(--red);background:rgba(255,107,107,.08);}
+.badge.info{border-color:rgba(90,169,255,.55);color:#A9D1FF;background:rgba(90,169,255,.08);}
+
+.mono{font-family:var(--mono);}
+.muted{color:var(--muted);}
+.small{font-size:11px;}
+.tiny{font-size:10px;}
+
+.panel[data-p="0"] .card,.panel[data-p="1"] .card,.panel[data-p="2"] .card{display:flex;flex-direction:column;justify-content:center;}
+/* scene 0 */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;min-height:0;flex:1;align-content:stretch;}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:7px 10px;font-size:13px;align-items:center;}
+.kv dt{color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase;}
+.kv dd{margin:0;font-family:var(--mono);font-size:13px;color:var(--text);}
+.caprow{display:flex;align-items:baseline;gap:10px;margin-top:2px;}
+.capnum{font-family:var(--mono);font-size:36px;font-weight:700;letter-spacing:-.02em;color:var(--amber);line-height:1;}
+input[type=range]{width:100%;accent-color:#F6C453;height:18px;}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:6px;}
+.bar > i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F6C453,#FFE08A);border-radius:4px;transition:width .35s ease;}
+.sigbox{font-family:var(--mono);font-size:9.5px;color:#9FE8E0;word-break:break-all;line-height:1.5;min-height:30px;margin-top:8px;}
+.checks{display:flex;flex-direction:column;gap:5px;font-size:11px;}
+.check{display:flex;align-items:center;gap:8px;color:var(--dim);transition:.25s;}
+.check .bx{width:13px;height:13px;border-radius:4px;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:transparent;flex:0 0 13px;}
+.check.on{color:var(--text);}
+.check.on .bx{border-color:rgba(88,214,141,.7);background:rgba(88,214,141,.18);color:var(--green);}
+
+/* scene 1 */
+.split{display:grid;grid-template-columns:1fr .9fr;gap:14px;min-height:0;flex:1;}
+.statrow{display:flex;gap:10px;}
+.stat{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:rgba(255,255,255,.018);}
+.stat .lb{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.stat .vl{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:3px;letter-spacing:-.01em;}
+.stat.blue .vl{color:#A9D1FF;}
+.stat.amber .vl{color:var(--amber);}
+.stat.green .vl{color:var(--green);}
+.stat.red .vl{color:var(--red);}
+
+/* scene 2 */
+.rule{font-size:11px;color:var(--muted);line-height:1.5;}
+.rcpt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:10.5px;font-family:var(--mono);line-height:1.75;}
+.rcpt .row{display:flex;justify-content:space-between;gap:10px;}
+.rcpt .row span:first-child{color:var(--muted);}
+.rcpt.bad{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.06);animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* scene 3 */
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;}
+.seg button{background:transparent;border:0;color:var(--muted);font-size:11px;font-weight:600;padding:8px 14px;cursor:pointer;letter-spacing:.02em;}
+.seg button.on{background:rgba(79,209,197,.16);color:#D9FBF7;}
+.bars{display:flex;flex-direction:column;gap:12px;}
+.barline .top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);margin-bottom:5px;}
+.barline .top b{font-family:var(--mono);font-size:14px;color:var(--text);}
+.track{height:30px;border-radius:7px;background:rgba(255,255,255,.04);overflow:hidden;position:relative;}
+.track > i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .7s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;padding-left:10px;font-family:var(--mono);font-size:11px;color:#06131A;font-weight:700;white-space:nowrap;overflow:hidden;}
+.track.ind > i{background:linear-gradient(90deg,#5AA9FF,#8CC6FF);}
+.track.agg > i{background:linear-gradient(90deg,#4FD1C5,#9AF0E7);}
+.bigdelta{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--green);letter-spacing:-.02em;line-height:1;}
+.bigdelta small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.06em;display:block;margin-top:4px;}
+
+/* scene 4 */
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;}
+.sw{width:40px;height:22px;border-radius:11px;background:rgba(255,255,255,.1);position:relative;transition:.25s;border:1px solid var(--line2);}
+.sw:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#8CA0B8;top:2px;left:2px;transition:.25s;}
+.switch.on .sw{background:rgba(79,209,197,.35);border-color:rgba(79,209,197,.7);}
+.switch.on .sw:after{left:20px;background:#D9FBF7;}
+.metrics4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.metrics4 .stat{padding:16px 14px;}
+.metrics4 .stat .vl{font-size:27px;}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:7px;}
+.meter > i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .6s ease;}
+
+/* scene 5 */
+.flowline{display:flex;align-items:stretch;gap:0;}
+.fstep{flex:1;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:11px 11px;background:rgba(255,255,255,.02);min-width:0;transition:.3s;}
+.fstep + .fstep{margin-left:16px;position:relative;}
+.fstep + .fstep:before{content:"›";position:absolute;left:-13px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:18px;}
+.fstep .fn{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.fstep .ft{font-size:11.5px;font-weight:600;margin-top:3px;line-height:1.3;}
+.fstep .fs{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--mono);}
+.fstep.on{border-color:rgba(90,169,255,.6);background:rgba(90,169,255,.08);}
+.fstep.warn{border-color:rgba(246,196,83,.65);background:rgba(246,196,83,.09);}
+.fstep.ok{border-color:rgba(88,214,141,.6);background:rgba(88,214,141,.09);}
+.fstep.bad{border-color:rgba(255,107,107,.65);background:rgba(255,107,107,.09);}
+.log{border:1px solid var(--line);border-radius:10px;background:#081120;padding:9px 11px;font-family:var(--mono);font-size:10px;line-height:1.75;color:#9FB4CC;min-height:86px;}
+.log .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.log .t{color:var(--dim);}
+.log .g{color:#8FE3B0;}
+.log .a{color:var(--amber);}
+.log .r{color:var(--red);}
+
+/* scene 6 */
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.eqcell{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:rgba(255,255,255,.022);}
+.eqcell .lb{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.35;}
+.eqcell .vl{font-family:var(--mono);font-size:26px;font-weight:700;margin-top:6px;letter-spacing:-.02em;}
+.eqcell .sub{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:3px;}
+.eqcell.green .vl{color:var(--green);}
+.diff{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid rgba(88,214,141,.45);border-radius:12px;padding:12px 16px;background:rgba(88,214,141,.06);}
+.diff .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.diff .num{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--green);letter-spacing:-.02em;}
+.stamp{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);border:1px solid rgba(88,214,141,.6);border-radius:8px;padding:8px 13px;transform:rotate(-2deg);opacity:0;transition:.3s;}
+.stamp.on{opacity:1;}
+
+/* side */
+aside{border-left:1px solid var(--line);padding-left:20px;display:flex;flex-direction:column;min-height:0;}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;}
+aside h1{font-size:30px;line-height:1.14;letter-spacing:-.02em;margin:10px 0 10px;font-weight:700;color:var(--text);}
+aside .line{font-size:15.5px;line-height:1.68;color:#C9D6E6;margin:0 0 14px;}
+.adv{border:1px solid rgba(246,196,83,.35);background:rgba(246,196,83,.06);border-radius:10px;padding:10px 12px;margin-bottom:12px;}
+.adv .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;}
+.adv .v{font-size:13px;line-height:1.45;color:#F3E3BF;margin-top:3px;}
+.hint{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:11px;}
+.hint .dot2{width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-top:5px;flex:0 0 6px;box-shadow:0 0 0 3px rgba(79,209,197,.15);}
+.hint b{color:var(--text);font-weight:600;}
+.sidefoot{margin-top:auto;padding-top:10px;font-size:9.5px;color:var(--dim);line-height:1.5;font-family:var(--mono);border-top:1px solid var(--line);}
+
+/* footer */
+footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px solid var(--line);}
+.steps{display:flex;gap:6px;}
+.sbtn{border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10px;font-family:var(--mono);padding:6px 9px;border-radius:6px;cursor:pointer;letter-spacing:.02em;white-space:nowrap;}
+.sbtn.on{border-color:rgba(79,209,197,.6);color:#D9FBF7;background:rgba(79,209,197,.1);}
+.sbtn.done{color:var(--muted);}
+.progress{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:2px;position:relative;overflow:hidden;}
+.progress > i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#4FD1C5,#5AA9FF);}
+.kbd{font-size:9.5px;color:var(--dim);letter-spacing:.04em;white-space:nowrap;}
+
+/* toast */
+#toast{position:fixed;right:26px;bottom:74px;left:auto;transform:translateY(10px);background:#0B1829;border:1px solid rgba(79,209,197,.5);color:#D9FBF7;
+  font-size:12px;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:640px;text-align:center;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+#toast.on{opacity:1;transform:translateY(0);}
+#toast.bad{border-color:rgba(255,107,107,.6);color:#FFD9D9;}
+
+@media (max-width:1100px){
+  main{grid-template-columns:1fr;}
+  aside{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="t"><b>FTEC5510 · Group 18</b>Agent payment rails</div>
+    </div>
+    <div class="headline">One agent. <b>Ten purchases.</b> One settlement.</div>
+    <div class="controls">
+      <div class="clock"><b id="clockNow">00:00</b> / 01:30</div>
+      <button class="btn primary" id="btnPlay">Play 90s</button>
+      <button class="btn ghost small" id="btnReset">Restart</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div class="rail" id="rail">
+        <div class="step"><span class="n">01</span>Mandate</div>
+        <div class="step"><span class="n">02</span>Authorize</div>
+        <div class="step"><span class="n">03</span>Prove</div>
+        <div class="step"><span class="n">04</span>Net &amp; schedule</div>
+        <div class="step"><span class="n">05</span>Settle &amp; reconcile</div>
+      </div>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="panelwrap">
+        <!-- SCENE 0 -->
+        <div class="panel" data-p="0">
+          <div class="two">
+            <div class="card">
+              <div class="cardhead">
+                <span class="k">Owner mandate · mandate-harbour-01</span>
+                <span class="badge" id="mBadge">Unsigned</span>
+              </div>
+              <div class="kv">
+                <dt>Owner</dt><dd>0xFab8…dD9</dd>
+                <dt>Agent</dt><dd>Maya · 0xCc58…C94E</dd>
+                <dt>Endpoints</dt><dd>data · compute</dd>
+                <dt>Max / purchase</dt><dd>15.00</dd>
+                <dt>Expires</dt><dd>24h</dd>
+              </div>
+              <div style="margin-top:10px;">
+                <div class="kv" style="grid-template-columns:104px 1fr;">
+                  <dt>Session cap</dt>
+                  <dd><span class="capnum" id="capNum">100.00</span></dd>
+                </div>
+                <input type="range" id="capSlider" min="40" max="120" step="5" value="100">
+                <div class="bar"><i id="capBar"></i></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cardhead"><span class="k">Signed, scoped, revocable</span></div>
+              <ul style="margin:0 0 10px;padding-left:16px;font-size:11px;line-height:1.75;color:#C9D6E6;">
+                <li>Owner signs an <b>EIP-191</b> message — no card, no password, no API key.</li>
+                <li>Cap, per-tx limit and allow-list are bound to <b>one agent</b>.</li>
+                <li>Revocation is a single state change; every intent re-checks it.</li>
+              </ul>
+              <button class="btn primary" id="btnSign">Sign mandate</button>
+              <div class="sigbox" id="sigBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 1 -->
+        <div class="panel" data-p="1">
+          <div class="split">
+            <div class="card">
+              <div class="cardhead"><span class="k">Policy guard · checked on every intent</span><span class="badge" id="guardBadge">Waiting</span></div>
+              <div class="checks" id="guardChecks">
+                <div class="check"><span class="bx">✓</span>Signature recovers to the owner (EIP-191)</div>
+                <div class="check"><span class="bx">✓</span>Amount ≤ per-tx limit 15.00</div>
+                <div class="check"><span class="bx">✓</span>Endpoint in allow-list · payee trusted</div>
+                <div class="check"><span class="bx">✓</span>Unexpired · not revoked</div>
+                <div class="check"><span class="bx">✓</span>Idempotency key is new</div>
+              </div>
+              <div class="bar" style="margin-top:14px;"><i id="budgetBar" style="width:100%;background:linear-gradient(90deg,#5AA9FF,#A9D1FF);"></i></div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:5px;">
+                <span>remaining <b id="remainTxt" style="color:#E9F0F8;">100.00</b></span>
+                <span>reserved <b id="reservedTxt" style="color:#A9D1FF;">0.00</b></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cardhead"><span class="k">Admission · one SQLite write transaction</span></div>
+              <div class="statrow">
+                <div class="stat blue"><div class="lb">Admitted</div><div class="vl" id="admittedNum">0/10</div></div>
+                <div class="stat amber"><div class="lb">Reserved</div><div class="vl" id="reservedNum">0.00</div></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn primary" id="btnRelease">Release 10 intents</button>
+                <button class="btn" id="btnReplay" disabled>Replay intent-m2-04</button>
+              </div>
+              <div class="rule" style="margin-top:11px;">Same key, same payload → the <b>existing record</b> is returned. Different payload, same key → rejected.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 2 -->
+        <div class="panel" data-p="2">
+          <div class="split">
+            <div class="card">
+              <div class="cardhead"><span class="k">Delivery evidence · provider-signed</span><span class="badge ok" id="evBadge">0 / 10 verified</span></div>
+              <div class="rcpt" id="goodRcpt">
+                <div class="row"><span>receipt</span><span>intent-m2-03 · provider-data</span></div>
+                <div class="row"><span>intent digest</span><span>0x9f2c…a71e</span></div>
+                <div class="row"><span>result</span><span style="color:var(--green);">DELIVERED · hash 0x8ca0…a616</span></div>
+                <div class="row"><span>signer</span><span>0x823A…ba35 ✓ trusted</span></div>
+              </div>
+              <div class="rcpt bad" id="badRcpt" style="display:none;margin-top:10px;">
+                <div class="row"><span>receipt</span><span>intent-m2-05 · unknown signer</span></div>
+                <div class="row"><span>payee</span><span style="color:var(--red);">0x0000…0000 ≠ 0x823A…ba35</span></div>
+                <div class="row"><span>verdict</span><span style="color:var(--red);">REJECTED · stays Reserved</span></div>
+              </div>
+              <div class="rule" style="margin-top:10px;">Only a signed <b>DELIVERED</b> receipt whose intent, payee and digest all match may move <span class="mono">Reserved → Payable</span>.</div>
+            </div>
+            <div class="card">
+              <div class="cardhead"><span class="k">The gate that stops bad money</span></div>
+              <div class="statrow">
+                <div class="stat amber"><div class="lb">Payable</div><div class="vl" id="payableNum">0.00</div></div>
+                <div class="stat red"><div class="lb">Forged blocked</div><div class="vl" id="forgedNum">0</div></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn" id="btnForge">Forge a receipt</button>
+                <button class="btn primary" id="btnDeliver">Let providers deliver</button>
+              </div>
+              <div class="rule" style="margin-top:11px;">A timeout never cancels or pays: it stays <b>DeliveryUncertain</b> and keeps the budget reserved.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 3 -->
+        <div class="panel" data-p="3">
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="k" style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;">Same 10 purchases · same 2 payees · same 59.00</div>
+              <div style="font-size:12px;color:#C9D6E6;margin-top:4px;">How many on-chain transactions does it take?</div>
+            </div>
+            <div class="seg" id="segNet">
+              <button data-m="ind" class="on">Individual · 10 tx</button>
+              <button data-m="agg">Aggregate by payee · 1 tx</button>
+            </div>
+          </div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;">
+            <div class="bars">
+              <div class="barline">
+                <div class="top"><span>Individual settlement</span><b id="gasInd">793,606 gas</b></div>
+                <div class="track ind"><i id="barInd" style="width:100%;">10 tx</i></div>
+              </div>
+              <div class="barline">
+                <div class="top"><span>Payee-aggregated settlement</span><b id="gasAgg">130,347 gas</b></div>
+                <div class="track agg"><i id="barAgg" style="width:16.4%;">1 tx</i></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;">
+              <div class="bigdelta" id="deltaBox">−83.6%<small>gas saved on the same workload</small></div>
+              <div style="display:flex;gap:8px;">
+                <span class="badge info">data · 14.00 × 7 → 14.00</span>
+                <span class="badge info">compute · 45.00 × 3 → 45.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 4 -->
+        <div class="panel" data-p="4">
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="k" style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;">Bursty load · tight budget cap · gas spikes 3.0×</div>
+              <div style="font-size:12px;color:#C9D6E6;margin-top:4px;">Should the scheduler keep batching, or submit before the budget runs out?</div>
+            </div>
+            <div class="switch on" id="swLiquidity"><div class="sw"></div><span style="font-size:11.5px;font-weight:600;">Liquidity-aware</span></div>
+          </div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+            <div class="metrics4">
+              <div class="stat green" id="mCompleted"><div class="lb">Completed</div><div class="vl" id="vCompleted">92.4%</div><div class="meter"><i id="bCompleted" style="width:92.4%"></i></div></div>
+              <div class="stat"><div class="lb">P95 wait</div><div class="vl" id="vWait">4.9s</div></div>
+              <div class="stat"><div class="lb">Gas / purchase</div><div class="vl" id="vGas">39,683</div></div>
+              <div class="stat"><div class="lb">Peak outstanding</div><div class="vl" id="vPeak">60.0</div></div>
+            </div>
+            <div class="rule" id="schedNote">Liquidity pressure overrides the gas trade-off: the 60-unit cap is the constraint, not the fee.</div>
+          </div>
+        </div>
+
+        <!-- SCENE 5 -->
+        <div class="panel" data-p="5">
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="k" style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;">Fault injection · gateway dies after delivery, before the chain write</div>
+              <div style="font-size:12px;color:#C9D6E6;margin-top:4px;">The hardest moment in agent payments: did we pay, or not?</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn danger" id="btnCut">Cut the gateway</button>
+              <button class="btn primary" id="btnRestart" disabled>Restart &amp; recover</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="flowline">
+              <div class="fstep" id="fs1"><div class="fn">01</div><div class="ft">Signed tx persisted</div><div class="fs">before broadcast</div></div>
+              <div class="fstep" id="fs2"><div class="fn">02</div><div class="ft">Provider delivered</div><div class="fs">signed receipt</div></div>
+              <div class="fstep" id="fs3"><div class="fn">03</div><div class="ft">Gateway dies</div><div class="fs">budget held · uncertain</div></div>
+              <div class="fstep" id="fs4"><div class="fn">04</div><div class="ft">Restart · recover_all()</div><div class="fs">same tx replayed</div></div>
+              <div class="fstep" id="fs5"><div class="fn">05</div><div class="ft">Settled</div><div class="fs">diff = 0</div></div>
+            </div>
+          </div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge warn" id="stateBadge">State · Payable</span>
+              <span class="badge" id="budgetBadge">Budget reserved · 59.00</span>
+              <span class="badge" id="doubleBadge">Double-charge risk · 0</span>
+            </div>
+            <div class="log" id="faultLog">
+              <div class="l"><span class="t">[00:00]</span> signed tx stored in SQLite · tx 0xacc7…b222</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 6 -->
+        <div class="panel" data-p="6">
+          <div class="eq">
+            <div class="eqcell green"><div class="lb">Owner debit (on-chain)</div><div class="vl">59.00</div><div class="sub">session spent</div></div>
+            <div class="eqcell green"><div class="lb">Ledger settled (DB)</div><div class="vl">59.00</div><div class="sub">10 intents</div></div>
+            <div class="eqcell green"><div class="lb">Chain events</div><div class="vl">59.00</div><div class="sub">1 batch · 2 groups</div></div>
+            <div class="eqcell green"><div class="lb">Provider credits</div><div class="vl">59.00</div><div class="sub">data 14 + compute 45</div></div>
+          </div>
+          <div class="diff">
+            <div>
+              <div class="lbl">Four-party reconciliation</div>
+              <div style="font-size:12px;color:#C9D6E6;margin-top:4px;">Owner · ledger · chain · providers — every book says the same number.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="num">Δ 0.00</div>
+              <div class="stamp" id="stamp">RECONCILED</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge ok">10 intents → 1 tx</span>
+            <span class="badge ok">−83.6% gas</span>
+            <span class="badge ok">6 / 6 fault cases recovered</span>
+              <span class="badge ok">0 reconciliation difference</span>
+            </div>
+            <button class="btn primary" id="btnVerify">Verify reconciliation</button>
+          </div>
+          <div style="font-size:12px;color:#8CA0B8;letter-spacing:.02em;">Same 59. The owner signed it, Maya spent it, the chain settled it — and four books agree.</div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="kicker" id="kicker">Scene 01 · Mandate</div>
+      <h1 id="title">A budget Maya can’t break.</h1>
+      <p class="line" id="line"></p>
+      <div class="adv">
+        <div class="k">Advantage</div>
+        <div class="v" id="advText"></div>
+      </div>
+      <div class="hint"><span class="dot2"></span><span id="hintText"></span></div>
+      <div class="sidefoot" id="sideFoot"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="steps" id="steps"></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="kbd">SPACE play/pause · ← → scene</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var NS = 90; // total seconds
+  var scenes = [
+    {t:0, dur:10, kicker:'Scene 01 · Mandate', title:'A budget Maya can’t break.',
+     line:'Maya is an AI research agent. Her owner signs a mandate: spend up to 100, at most 15 per purchase, only at two approved providers. An EIP-191 signature — not a stored credential.',
+     adv:'Signed, scoped and revocable authority — the agent can spend, but only inside the box the owner drew.',
+     hint:'<b>Drag the cap</b>, then <b>Sign mandate</b>. Watch the owner’s signature lock the budget to Maya.',
+     foot:'core/models.py · core/crypto.py · EIP-191',
+     auto:[{at:2.2, run:signMandate}]},
+    {t:10, dur:16, kicker:'Scene 02 · Authorize', title:'Ten purchases, one policy gate.',
+     line:'Maya buys as she works: seven data calls at 2, three compute calls at 15 — 59 in total. Each intent is verified against the mandate, then admitted with an idempotency key in one SQLite write transaction.',
+     adv:'Idempotent admission: a retried request returns the existing record, never a second charge.',
+     hint:'<b>Release 10 intents</b>, then <b>Replay intent-m2-04</b> — the budget does not move twice.',
+     foot:'core/ledger_db.py · SQLite WAL · tests/test_ledger.py',
+     auto:[{at:2.2, run:releaseIntents},{at:9.2, run:replayIntent}]},
+    {t:26, dur:16, kicker:'Scene 03 · Prove', title:'Proof, not promises.',
+     line:'Before executing, the gateway checks the provider’s signed quote. After executing, the provider signs a receipt bound to the exact intent digest. Only a matching DELIVERED receipt turns a reservation into a payable.',
+     adv:'A forged or mismatched receipt cannot move money — and a timeout stays reserved instead of guessing.',
+     hint:'<b>Forge a receipt</b> — it is rejected. Then <b>Let providers deliver</b> — only signed receipts advance.',
+     foot:'v3 M1 trusted payment evidence chain · outputs/v3_m1_summary.json',
+     auto:[{at:3.2, run:forgeReceipt},{at:7.6, run:deliverReceipts}]},
+    {t:42, dur:16, kicker:'Scene 04 · Net', title:'Ten payments. One transaction.',
+     line:'Pay each purchase separately: 793,606 gas across ten transactions. Aggregate by payee: one transaction for the same 59 units. 130,347 gas — 83.6% saved, same payees, same money.',
+     adv:'Payee aggregation turns settlement cost from linear in purchases into linear in payees.',
+     hint:'Toggle <b>Individual</b> ↔ <b>Aggregate by payee</b>. Same workload, 6× less gas.',
+     foot:'Py-EVM · Solidity 0.8.20 · outputs/v3_m2/gas/gas_comparison.json',
+     auto:[{at:4.0, run:function(){setNetting('agg');}}]},
+    {t:58, dur:14, kicker:'Scene 05 · Schedule', title:'Cheap gas means nothing if payments fail.',
+     line:'The scheduler weighs gas price, arrival rate and outstanding budget together. Under a 60-unit cap, liquidity-aware waiting completes 92.4% of purchases. Switch that awareness off: completion collapses to 53.5%.',
+     adv:'Three signals — gas, arrivals, liquidity — in one decision. Batching never starves the budget.',
+     hint:'Toggle <b>Liquidity-aware</b> off and on. Watch completion, not just the fee.',
+     foot:'v3 M5 · 30 paired seeds · bursty_tight_cap · outputs/strategy_summary.json',
+     auto:[{at:4.2, run:function(){setLiquidity(false);}},{at:9.4, run:function(){setLiquidity(true);}}]},
+    {t:72, dur:11, kicker:'Scene 06 · Recover', title:'The failure that usually costs you money.',
+     line:'Cut the gateway after the provider delivered, before the chain write. The payment stays DeliveryUncertain and the budget stays reserved. On restart the same signed transaction is replayed — once.',
+     adv:'Crash-safe by construction: persisted intent, signed evidence, idempotent replay. Zero double-charge.',
+     hint:'<b>Cut the gateway</b>, then <b>Restart &amp; recover</b>. Follow the four-party numbers.',
+     foot:'v3 M4 · six fault cases · outputs/v3_m4/summary.json',
+     auto:[{at:2.6, run:cutPower},{at:6.6, run:restartGateway}]},
+    {t:83, dur:7, kicker:'Scene 07 · Reconcile', title:'Close the books. Then prove it.',
+     line:'Ten purchases, two providers, one on-chain transaction. Owner debit, ledger, chain events and provider credits all read 59. Difference: zero.',
+     adv:'Auditable by construction — the same number in four independent books.',
+     hint:'<b>Verify reconciliation</b> — the four books close at Δ 0.00.',
+     foot:'outputs/interim_summary.json · outputs/v3_m2/ten_purchase.json',
+     auto:[{at:2.0, run:verify}]}
+  ];
+  var starts = scenes.map(function(s){return s.t;});
+  var elapsed = 0, playing = false, sceneIdx = -1, ticker = null;
+
+  // ---------- helpers
+  function $(id){return document.getElementById(id);}
+  function qsa(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+  function fmt(sec){sec=Math.max(0,Math.floor(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+  var toastTimer=null;
+  function toast(msg,bad){
+    var el=$('toast'); el.textContent=msg; el.className='on'+(bad?' bad':'');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.className='';},2600);
+  }
+
+  // ---------- tiles
+  var tileState=[];
+  var TILES=[
+    {id:'m2-01',type:'data',amt:'2.00'},{id:'m2-02',type:'data',amt:'2.00'},{id:'m2-03',type:'data',amt:'2.00'},
+    {id:'m2-04',type:'data',amt:'2.00'},{id:'m2-05',type:'data',amt:'2.00'},{id:'m2-06',type:'data',amt:'2.00'},
+    {id:'m2-07',type:'data',amt:'2.00'},
+    {id:'m2-08',type:'compute',amt:'15.00'},{id:'m2-09',type:'compute',amt:'15.00'},{id:'m2-10',type:'compute',amt:'15.00'}
+  ];
+  function buildTiles(){
+    var host=$('tiles'); host.innerHTML=''; tileState=[];
+    TILES.forEach(function(t,i){
+      var d=document.createElement('div');
+      d.className='tile draft';
+      d.innerHTML='<div class="tid">'+t.id+'</div><div class="amt">'+t.amt+'</div><div class="st">draft</div>';
+      host.appendChild(d); tileState.push({el:d,state:'draft',label:'draft'});
+    });
+  }
+  function setTile(i,state){
+    var map={draft:'draft',reserved:'reserved',payable:'payable',settled:'settled'};
+    var label={draft:'draft',reserved:'reserved',payable:'payable',settled:'settled'};
+    var t=tileState[i]; if(!t)return;
+    t.state=state;
+    t.el.className='tile '+map[state];
+    t.el.querySelector('.st').textContent=label[state];
+    t.el.classList.add('flash'); setTimeout(function(){t.el.classList.remove('flash');},260);
+  }
+  function setAllTiles(state){ for(var i=0;i<tileState.length;i++){ var t=tileState[i]; t.state=state; t.el.className='tile '+(state==='draft'?'draft':state); t.el.querySelector('.st').textContent=(state==='draft'?'draft':state);} }
+
+  // ---------- flags
+  var F={signed:false,released:false,replayed:false,forged:false,delivered:false,cut:false,restarted:false,verified:false};
+
+  function resetSceneDom(i){
+    if(i===0){
+      F.signed=false;
+      $('mBadge').textContent='Unsigned'; $('mBadge').className='badge';
+      $('sigBox').textContent=''; $('btnSign').disabled=false;
+      $('capSlider').value=100; $('capSlider').disabled=false;
+      $('capNum').textContent='100.00'; $('capBar').style.width='100%';
+    }
+    if(i===1){
+      F.released=false; F.replayed=false;
+      $('guardBadge').textContent='Waiting'; $('guardBadge').className='badge';
+      qsa('#guardChecks .check').forEach(function(c){c.classList.remove('on');});
+      $('budgetBar').style.width='100%';
+      $('remainTxt').textContent='100.00'; $('reservedTxt').textContent='0.00';
+      $('admittedNum').textContent='0/10'; $('reservedNum').textContent='0.00';
+      $('btnRelease').disabled=false; $('btnReplay').disabled=true;
+      for(var i2=0;i2<10;i2++){setAllTiles('draft');}
+      setAllTiles('draft');
+    }
+    if(i===2){
+      F.forged=false; F.delivered=false;
+      $('evBadge').textContent='0 / 10 verified';
+      $('badRcpt').style.display='none';
+      $('payableNum').textContent='0.00'; $('forgedNum').textContent='0';
+      $('btnForge').disabled=false; $('btnDeliver').disabled=false;
+      setAllTiles('reserved');
+    }
+    if(i===3){ setNetting('ind',true); }
+    if(i===4){ $('swLiquidity').classList.add('on'); setLiquidity(true,true); }
+    if(i===5){
+      F.cut=false; F.restarted=false;
+      $('btnCut').disabled=false; $('btnRestart').disabled=true;
+      ['fs1','fs2'].forEach(function(id){$(id).className='fstep';});
+      ['fs3','fs4','fs5'].forEach(function(id){$(id).className='fstep';});
+      $('fs1').className='fstep ok'; $('fs2').className='fstep ok';
+      $('stateBadge').textContent='State · Payable'; $('stateBadge').className='badge warn';
+      $('budgetBadge').textContent='Budget reserved · 59.00'; $('budgetBadge').className='badge info';
+      $('doubleBadge').textContent='Double-charge risk · 0'; $('doubleBadge').className='badge';
+      $('faultLog').innerHTML='<div class="l"><span class="t">[00:00]</span> signed tx stored in SQLite · tx 0xacc7…b222</div>';
+    }
+    if(i===6){ F.verified=false; $('stamp').classList.remove('on'); setAllTiles('settled'); }
+  }
+
+  // ---------- actions
+  function signMandate(){
+    if(F.signed) return; F.signed=true;
+    $('btnSign').disabled=true;
+    $('mBadge').textContent='Signed'; $('mBadge').className='badge ok';
+    $('capSlider').disabled=true;
+    var hex='0x'+'7c3e9a1f4b2d8e6a05c1f7b3d9e2a64801c5b7f3a9d2e6c4'+'b81f0a3d5e7c9b2a4f6d8e0c1a3b5f7d9e1c3a5b7f9d1e3c5a7b9d';
+    var el=$('sigBox'), k=0;
+    var iv=setInterval(function(){
+      k+=4; el.textContent=hex.slice(0,k)+(k<hex.length?'▌':'');
+      if(k>=hex.length){clearInterval(iv); el.innerHTML=hex+'<br><span style="color:#58D68D;">✓ recovered owner 0xFab8…dD9 · valid until +24h</span>';}
+    },40);
+  }
+  function releaseIntents(){
+    if(F.released) return; F.released=true;
+    $('btnRelease').disabled=true; $('guardBadge').textContent='Verifying'; $('guardBadge').className='badge info';
+    var checks=qsa('#guardChecks .check');
+    var i=0;
+    var iv=setInterval(function(){
+      if(i<checks.length){ checks[i].classList.add('on'); i++; return; }
+      clearInterval(iv);
+      $('guardBadge').textContent='10 / 10 admitted'; $('guardBadge').className='badge ok';
+      var n=0;
+      var rel=setInterval(function(){
+        if(n<10){
+          setTile(n,'reserved'); n++;
+          var admitted=parseFloat($('admittedNum').textContent)||0;
+          $('admittedNum').textContent=n+'/10';
+          $('reservedNum').textContent=(n===7?'14.00':(n===10?'59.00':$('reservedNum').textContent));
+          $('reservedTxt').textContent=(n===7?'14.00':(n===10?'59.00':$('reservedTxt').textContent));
+          if(n===10){
+            $('remainTxt').textContent='41.00';
+            $('budgetBar').style.width='41%';
+            $('btnReplay').disabled=false;
+            toast('10 intents admitted · 59.00 reserved atomically');
+          }
+        } else { clearInterval(rel); }
+      },110);
+    },180);
+  }
+  function replayIntent(){
+    if(F.replayed||!F.released) return; F.replayed=true;
+    var t=tileState[3]; if(t){ t.el.classList.add('flash'); setTimeout(function(){t.el.classList.remove('flash');},900); }
+    toast('Idempotency hit · existing record for intent-m2-04 returned — charged once');
+  }
+  function forgeReceipt(){
+    if(F.forged) return; F.forged=true;
+    $('badRcpt').style.display='block';
+    $('forgedNum').textContent='1';
+    toast('Forged receipt rejected: payee mismatch. Payment stays Reserved.',true);
+  }
+  function deliverReceipts(){
+    if(F.delivered) return; F.delivered=true;
+    $('btnDeliver').disabled=true; $('btnForge').disabled=true;
+    var n=0;
+    var iv=setInterval(function(){
+      if(n<10){ setTile(n,'payable'); n++;
+        $('evBadge').textContent=n+' / 10 verified';
+        $('payableNum').textContent=(n===7?'14.00':(n===10?'59.00':$('payableNum').textContent));
+      } else { clearInterval(iv); toast('All 10 receipts verified · 59.00 payable'); }
+    },90);
+  }
+  function setNetting(mode, silent){
+    var btns=qsa('#segNet button');
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m')===mode); });
+    var ind=$('barInd'), agg=$('barAgg');
+    if(mode==='ind'){
+      $('gasInd').textContent='793,606 gas'; $('gasAgg').textContent='130,347 gas';
+      ind.style.width='100%'; ind.textContent='10 tx · 793,606';
+      agg.style.width='16.4%'; agg.style.opacity='.35';
+      $('deltaBox').style.opacity='.35';
+      $('deltaBox').innerHTML='−83.6%<small>gas saved on the same workload</small>';
+    } else {
+      $('gasInd').textContent='793,606 gas'; $('gasAgg').textContent='130,347 gas';
+      ind.style.width='100%'; ind.textContent='10 tx · 793,606';
+      agg.style.width='16.4%'; agg.style.opacity='1';
+      $('deltaBox').style.opacity='1';
+      $('deltaBox').innerHTML='−83.6%<small>gas saved on the same workload</small>';
+      if(!silent) toast('1 batch · 2 payee groups · 130,347 gas');
+    }
+  }
+  function setLiquidity(on, silent){
+    var sw=$('swLiquidity'); sw.classList.toggle('on',on);
+    if(on){
+      $('vCompleted').textContent='92.4%'; $('bCompleted').style.width='92.4%'; $('mCompleted').className='stat green';
+      $('vWait').textContent='4.9s'; $('vGas').textContent='39,683'; $('vPeak').textContent='60.0';
+      $('schedNote').textContent='Liquidity pressure overrides the gas trade-off: the 60-unit cap is the constraint, not the fee.';
+    } else {
+      $('vCompleted').textContent='53.5%'; $('bCompleted').style.width='53.5%'; $('mCompleted').className='stat red';
+      $('vWait').textContent='13.3s'; $('vGas').textContent='9,502'; $('vPeak').textContent='60.0';
+      $('schedNote').textContent='Without liquidity awareness the scheduler keeps waiting for cheap gas — and 46.5% of purchases never complete.';
+      if(!silent) toast('Ablation: liquidity-awareness off → completion 53.5%',true);
+    }
+  }
+  function cutPower(){
+    if(F.cut) return; F.cut=true;
+    $('btnCut').disabled=true; $('btnRestart').disabled=false;
+    $('fs3').className='fstep bad';
+    $('stateBadge').textContent='State · DeliveryUncertain'; $('stateBadge').className='badge warn';
+    addLog('<span class="t">[00:05]</span> <span class="r">gateway killed</span> · no chain write · state kept DeliveryUncertain');
+    addLog('<span class="t">[00:05]</span> budget still reserved 59.00 — <span class="a">not released, not paid twice</span>');
+  }
+  function restartGateway(){
+    if(F.restarted||!F.cut) return; F.restarted=true;
+    $('btnRestart').disabled=true;
+    $('fs4').className='fstep on';
+    addLog('<span class="t">[00:09]</span> recover_all() scans DeliveryUncertain + persisted txs');
+    setTimeout(function(){
+      $('fs4').className='fstep ok';
+      addLog('<span class="t">[00:09]</span> signed receipt found · <span class="g">replaying same tx 0xacc7…b222</span>');
+    },500);
+    setTimeout(function(){
+      $('fs5').className='fstep ok';
+      $('stateBadge').textContent='State · Settled'; $('stateBadge').className='badge ok';
+      $('doubleBadge').textContent='Double-charge risk · 0'; $('doubleBadge').className='badge ok';
+      addLog('<span class="t">[00:09]</span> <span class="g">Settled</span> · owner debit = provider credit = 59.00 · diff 0');
+      setAllTiles('settled');
+      toast('Recovered on the same transaction — no double charge');
+    },1200);
+  }
+  function addLog(html){
+    var el=$('faultLog'); var d=document.createElement('div'); d.className='l'; d.innerHTML=html; el.appendChild(d);
+    while(el.children.length>5){ el.removeChild(el.firstChild); }
+  }
+  function verify(){
+    if(F.verified) return; F.verified=true;
+    $('stamp').classList.add('on');
+    toast('Four-party reconciliation passed · Δ 0.00');
+  }
+
+  // ---------- rendering
+  function enterScene(i, fromScrub){
+    sceneIdx=i;
+    qsa('.panel').forEach(function(p){ p.classList.toggle('active', +p.getAttribute('data-p')===i); });
+    qsa('#rail .step').forEach(function(s,k){
+      s.classList.toggle('on', k===(i<=0?0:(i===1?1:(i===2?2:(i<=4?3:4)))));
+      s.classList.toggle('done', k < (i<=0?0:(i===1?1:(i===2?2:(i<=4?3:4)))));
+    });
+    var sc=scenes[i];
+    $('kicker').textContent=sc.kicker;
+    $('title').textContent=sc.title;
+    $('line').textContent=sc.line;
+    $('advText').textContent=sc.adv;
+    $('hintText').innerHTML=sc.hint;
+    $('sideFoot').textContent=sc.foot;
+    // reset this scene's interactive state
+    resetSceneDom(i);
+    // if jumping straight to a later scene, apply the precondition look
+    if(fromScrub && i>=1){ setAllTiles('draft'); }
+    if(fromScrub && i>=2){ setAllTiles('reserved'); }
+    if(fromScrub && i>=3){ setAllTiles('payable'); }
+    if(fromScrub && i>=6){ setAllTiles('settled'); }
+    // mark steps as done for completed scenes
+    sc.auto.forEach(function(a){ a.done=false; });
+    markDoneBefore(i);
+    // scene 4 default visual
+    if(i===4){ $('swLiquidity').classList.add('on'); }
+    if(i===5 && fromScrub){
+      $('fs1').className='fstep ok'; $('fs2').className='fstep ok';
+      $('stateBadge').textContent='State · Payable'; $('stateBadge').className='badge warn';
+    }
+  }
+  function markDoneBefore(i){
+    // when scrubbing forward, previous scenes' auto steps count as done (visual only)
+    for(var k=0;k<i;k++){ scenes[k].auto.forEach(function(a){a.done=true;}); }
+  }
+  function syncSteps(){
+    qsa('#steps .sbtn').forEach(function(b,k){
+      b.classList.toggle('on', k===sceneIdx);
+      b.classList.toggle('done', k<sceneIdx);
+    });
+  }
+  function updateClock(){
+    $('clockNow').textContent=fmt(elapsed);
+    $('prog').style.width=(Math.min(1,elapsed/NS)*100)+'%';
+  }
+
+  function tick(){
+    if(playing){
+      elapsed=Math.min(NS,elapsed+0.1);
+      var idx=0;
+      for(var i=0;i<scenes.length;i++){ if(elapsed>=scenes[i].t) idx=i; }
+      if(elapsed>=NS) idx=scenes.length-1;
+      if(idx!==sceneIdx){ enterScene(idx,false); syncSteps(); }
+      var sc=scenes[idx];
+      for(var j=0;j<sc.auto.length;j++){
+        var a=sc.auto[j];
+        if(!a.done && elapsed>=sc.t+a.at){ a.done=true; try{a.run();}catch(e){} }
+      }
+      updateClock();
+      if(elapsed>=NS){ playing=false; $('btnPlay').textContent='Replay 90s'; }
+    }
+  }
+
+  // ---------- controls
+  function setPlay(){
+    if(elapsed>=NS){ elapsed=0; sceneIdx=-1; }
+    playing=!playing;
+    $('btnPlay').textContent=playing?'Pause':'Play 90s';
+    if(playing && sceneIdx<0){ elapsed=0; }
+    if(!playing){ /* keep */ }
+  }
+  $('btnPlay').addEventListener('click',setPlay);
+  $('btnReset').addEventListener('click',function(){
+    playing=false; elapsed=0; sceneIdx=-1; $('btnPlay').textContent='Play 90s';
+    buildTiles(); allResets(); enterScene(0,true); syncSteps(); updateClock();
+  });
+  $('capSlider').addEventListener('input',function(){
+    var v=parseFloat(this.value).toFixed(2);
+    $('capNum').textContent=v; $('capBar').style.width=((this.value-20)/(120-20)*100)+'%';
+  });
+  $('btnSign').addEventListener('click',signMandate);
+  $('btnRelease').addEventListener('click',releaseIntents);
+  $('btnReplay').addEventListener('click',replayIntent);
+  $('btnForge').addEventListener('click',forgeReceipt);
+  $('btnDeliver').addEventListener('click',deliverReceipts);
+  qsa('#segNet button').forEach(function(b){ b.addEventListener('click',function(){ setNetting(this.getAttribute('data-m')); }); });
+  $('swLiquidity').addEventListener('click',function(){ setLiquidity(!this.classList.contains('on')); });
+  $('btnCut').addEventListener('click',cutPower);
+  $('btnRestart').addEventListener('click',restartGateway);
+  $('btnVerify').addEventListener('click',verify);
+
+  // steps footer
+  (function(){
+    var host=$('steps');
+    scenes.forEach(function(s,i){
+      var b=document.createElement('button'); b.className='sbtn'; b.textContent=fmt(s.t)+' · '+s.kicker.split('· ')[1];
+      b.addEventListener('click',function(){ playing=false; $('btnPlay').textContent='Play 90s'; elapsed=s.t; enterScene(i,true); syncSteps(); updateClock(); });
+      host.appendChild(b);
+    });
+  })();
+
+  document.addEventListener('keydown',function(e){
+    if(e.code==='Space'){ e.preventDefault(); setPlay(); }
+    if(e.code==='ArrowRight'){ var n=Math.min(scenes.length-1,(sceneIdx<0?0:sceneIdx)+1); elapsed=scenes[n].t; playing=false; $('btnPlay').textContent='Play 90s'; enterScene(n,true); syncSteps(); updateClock(); }
+    if(e.code==='ArrowLeft'){ var n2=Math.max(0,(sceneIdx<0?0:sceneIdx)-1); elapsed=scenes[n2].t; playing=false; $('btnPlay').textContent='Play 90s'; enterScene(n2,true); syncSteps(); updateClock(); }
+  });
+
+  function allResets(){
+    for(var i=0;i<scenes.length;i++){ resetSceneDom(i); }
+    $('badRcpt').style.display='none';
+  }
+
+  // boot
+  buildTiles();
+  enterScene(0,true);
+  syncSteps();
+  updateClock();
+  ticker=setInterval(tick,100);
+})();
+</script>
+</body>
+</html>
