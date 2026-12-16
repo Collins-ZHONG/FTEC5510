@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75-second video walkthrough — Agent Payment Rails</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap in">
+    <a class="brand" href="index.html">
+      <span class="logo"></span>
+      <span class="t"><b>Agent Payment Rails</b>FTEC5510 · Group 18</span>
+    </a>
+    <nav class="links">
+      <a href="index.html#guarantees">Guarantees</a>
+      <a href="index.html#architecture">Architecture</a>
+      <a href="index.html#demo">Live demo</a>
+      <a href="video.html">Video</a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="index.html#evidence">Evidence</a>
+    </nav>
+    <a class="gh" href="https://github.com/Collins-ZHONG/FTEC5510" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<section class="video-sec">
+  <div class="wrap">
+    <div class="videohead">
+      <div class="kick">Video walkthrough · 75 seconds</div>
+      <h1>The seven-scene demo, recorded end to end.</h1>
+      <p class="lead">This is the <b>interactive demo recorded while it runs against the real backend</b> — not slides. In 75 seconds it executes a signed EIP-191 mandate, ten policy-checked intents reserved in SQLite, forged-receipt rejection, an in-process Py-EVM settlement, a 30-seed scheduler simulation, a real gateway crash and a four-book reconciliation. English captions are burned in; the same timeline is live and clickable at <a href="demo.html" style="color:#9FE8E0;border-bottom:1px solid rgba(79,209,197,.4);">demo.html</a>.</p>
+    </div>
+
+    <div class="vplayer">
+      <video id="vid" controls preload="none" poster="assets/demo-75s-poster.jpg" playsinline>
+        <source src="assets/demo-75s-subtitled.mp4" type="video/mp4">
+        Your browser does not support HTML video. <a href="assets/demo-75s-subtitled.mp4">Download the MP4</a>.
+      </video>
+      <div class="vmeta">
+        <span>1280×720 · 25 fps · 75.0 s · H.264 + AAC · burned-in English captions</span>
+        <span class="tags"><span class="badge info">live code</span><span class="badge ok">live backend</span><span class="badge">Δ 0.00</span></span>
+      </div>
+    </div>
+
+    <div class="chapters" id="chapters">
+      <button class="chap" data-t="0"><span class="ct">00:00</span><span class="cn">01 · Mandate</span><span class="cd">Owner signs EIP-191 mandate</span></button>
+      <button class="chap" data-t="8"><span class="ct">00:08</span><span class="cn">02 · Authorize</span><span class="cd">10 intents · atomic reserve</span></button>
+      <button class="chap" data-t="18"><span class="ct">00:18</span><span class="cn">03 · Prove</span><span class="cd">Forged receipt rejected</span></button>
+      <button class="chap" data-t="30"><span class="ct">00:30</span><span class="cn">04 · Net</span><span class="cd">793,606 → 130,359 gas</span></button>
+      <button class="chap" data-t="42"><span class="ct">00:42</span><span class="cn">05 · Schedule</span><span class="cd">92.4% vs 53.5%</span></button>
+      <button class="chap" data-t="54"><span class="ct">00:54</span><span class="cn">06 · Recover</span><span class="cd">Crash · replay once</span></button>
+      <button class="chap" data-t="66"><span class="ct">01:06</span><span class="cn">07 · Reconcile</span><span class="cd">Four books · Δ 0.00</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:24px;">
+  <div class="wrap">
+    <div class="vgrid">
+      <div class="vcard">
+        <h3>What is actually happening on screen</h3>
+        <p>Every scene in the recording is a request to the same Flask backend that powers the live page (<span class="mono" style="color:#9FE8E0;">scripts/live_server.py</span>). Nothing is pre-rendered or hard-coded: the page shows the values the backend returns for that run.</p>
+        <ul>
+          <li><b>Real signature</b> — the owner key signs an EIP-191 mandate (cap, per-purchase limit, allow-list, expiry) and it is persisted with <span class="mono">LedgerDB.register_mandate</span>.</li>
+          <li><b>Real ledger</b> — ten intents pass the policy guard and are reserved atomically in SQLite WAL; replaying one returns the existing record, never a second charge.</li>
+          <li><b>Real EVM</b> — <span class="mono">SettlementLedger.sol</span> (Solidity 0.8.20) runs on an in-process Py-EVM; individual and aggregated modes are measured on fresh identical chains.</li>
+          <li><b>Real failure</b> — the gateway is cut after provider delivery and before the chain write; a fresh process recovers from persisted evidence and replays the same transaction exactly once.</li>
+          <li><b>Real reconciliation</b> — owner debit, ledger total, chain events and provider credits are compared from four independent sources.</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <h3>Numbers in the video</h3>
+        <div class="vfacts">
+          <div class="vfact"><div class="fv cy">−83.6%</div><div class="fl">gas saved · 10 purchases · 2 payees</div></div>
+          <div class="vfact"><div class="fv">130,359</div><div class="fl">aggregated gas (vs 793,606 individual)</div></div>
+          <div class="vfact"><div class="fv am">92.4% vs 53.5%</div><div class="fl">completion with / without liquidity awareness</div></div>
+          <div class="vfact"><div class="fv gr">Δ 0.00</div><div class="fl">four-party reconciliation · no double charge</div></div>
+        </div>
+        <p style="margin-top:16px;">The live run measures <b>130,359 gas</b> versus the frozen benchmark <b>130,347</b> in the evidence table — the 12-gas difference is calldata length for the session’s contract address. The video shows the measured value, not the frozen one.</p>
+      </div>
+    </div>
+
+    <table class="vtable">
+      <thead>
+        <tr><th>Time</th><th>Scene</th><th>What the recording shows</th><th>Backend call · artefact</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t">00:00</td><td><b>01 · Mandate</b></td><td>Owner signs a mandate with a 100-unit session cap, 15 per purchase, two approved providers, bound to one agent. Signature recovers to the owner address.</td><td class="path">POST /api/mandate<br>core/crypto.py · core/ledger_db.py</td></tr>
+        <tr><td class="t">00:08</td><td><b>02 · Authorize</b></td><td>Ten signed intents pass the policy gate and reserve 59.00 in one write transaction; a replayed intent returns the existing record.</td><td class="path">POST /api/authorize<br>POST /api/authorize/replay<br>core/policy_guard.py · SQLite WAL</td></tr>
+        <tr><td class="t">00:18</td><td><b>03 · Prove</b></td><td>A forged receipt with a wrong signer is rejected on the spot; only signed DELIVERED receipts advance to Payable.</td><td class="path">POST /api/prove/forge<br>POST /api/prove/deliver<br>services/mock_services.py</td></tr>
+        <tr><td class="t">00:30</td><td><b>04 · Net</b></td><td>Ten individual settlements cost 793,606 gas. One payee-aggregated batch settles the same 59 for 130,359 gas — 83.6% saved, 1 tx instead of 10.</td><td class="path">POST /api/net<br>contracts/SettlementLedger.sol · Py-EVM<br>outputs/v3_m2/gas/gas_comparison.json</td></tr>
+        <tr><td class="t">00:42</td><td><b>05 · Schedule</b></td><td>30 paired bursty traces are simulated live. Liquidity-aware scheduling completes 92.4% under a 60-unit cap; switching liquidity awareness off drops it to 53.5%.</td><td class="path">POST /api/schedule<br>experiments/m5_strategy.py<br>outputs/strategy_summary.json</td></tr>
+        <tr><td class="t">00:54</td><td><b>06 · Recover</b></td><td>The gateway is killed after delivery and before the chain write. Restart recovers from persisted evidence and replays the same transaction — no double charge.</td><td class="path">POST /api/recover/cut<br>POST /api/recover/restart<br>core/recovery.py · outputs/v3_m4/summary.json</td></tr>
+        <tr><td class="t">01:06</td><td><b>07 · Reconcile</b></td><td>Owner, ledger, chain events and provider credits all read 59.00. Difference: zero.</td><td class="path">POST /api/reconcile<br>outputs/interim_summary.json</td></tr>
+      </tbody>
+    </table>
+
+    <div class="vactions">
+      <a class="btn primary" href="demo.html">Run the live demo →</a>
+      <a class="btn" href="sandbox.html">Settle a transaction yourself</a>
+      <a class="btn" href="assets/demo-75s-en.srt" download>Download captions (.srt)</a>
+      <a class="btn small" href="assets/demo-75s.mp4" download>MP4 without captions</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap in">
+    <div>
+      <div class="brand" style="margin-bottom:12px;"><span class="logo"></span><span class="t"><b>Agent Payment Rails</b>FTEC5510 · Group 18</span></div>
+      <p>Signed mandates · evidence-gated authorization · payee-aggregated settlement · liquidity-aware scheduling · crash-safe reconciliation.</p>
+    </div>
+    <div style="text-align:right;">
+      <p><a href="https://github.com/Collins-ZHONG/FTEC5510" target="_blank" rel="noopener">github.com/Collins-ZHONG/FTEC5510</a><br>
+      <a href="index.html">Home</a> · <a href="demo.html">Live demo</a> · <a href="sandbox.html">Sandbox</a> · <a href="SPEAKER_SCRIPT.md">Speaker script</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('vid');
+  var chaps=[].slice.call(document.querySelectorAll('#chapters .chap'));
+  var starts=chaps.map(function(c){return parseFloat(c.getAttribute('data-t'));});
+  function setActive(i){
+    chaps.forEach(function(c,k){c.classList.toggle('on',k===i);});
+  }
+  chaps.forEach(function(c,i){
+    c.addEventListener('click',function(){
+      v.currentTime=starts[i]+0.02;
+      v.play().catch(function(){});
+      setActive(i);
+      document.querySelector('.vplayer').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+  v.addEventListener('timeupdate',function(){
+    var t=v.currentTime, idx=0;
+    for(var i=0;i<starts.length;i++){ if(t>=starts[i]-0.05) idx=i; }
+    setActive(idx);
+  });
+  setActive(0);
+})();
+</script>
+</body>
+</html>

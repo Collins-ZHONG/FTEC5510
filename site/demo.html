@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One agent. Ten purchases. One settlement. — 90-second demo</title>
+<title>One agent. Ten purchases. One settlement. — 75-second demo</title>
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -235,9 +235,10 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
     </a>
     <div class="headline">One agent. <b>Ten purchases.</b> One settlement.</div>
     <div class="controls">
-      <div class="clock"><b id="clockNow">00:00</b> / 01:30</div>
+      <span class="badge" id="liveBadge" title="Live backend" style="margin-right:4px;">Connecting…</span>
+      <div class="clock"><b id="clockNow">00:00</b> / 01:15</div>
       <button class="btn ghost small" id="btnVoice" title="Toggle English voiceover">Voice: On</button>
-      <button class="btn primary" id="btnPlay">Play 90s</button>
+      <button class="btn primary" id="btnPlay">Play 75s</button>
       <button class="btn ghost small" id="btnReset">Restart</button>
     </div>
   </header>
@@ -497,52 +498,52 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
 </div>
 
 <div id="toast"></div>
-<audio id="vo" src="assets/narration-90s.mp3" preload="auto"></audio>
+<audio id="vo" src="assets/narration-75s.mp3" preload="auto"></audio>
 
 <script>
 (function(){
   'use strict';
 
-  var NS = 90; // total seconds
+  var NS = 75; // total seconds
   var scenes = [
-    {t:0, dur:10, kicker:'Scene 01 · Mandate', title:'A budget Maya can’t break.',
-     line:'Maya is an AI research agent. Her owner signs a mandate: spend up to 100, at most 15 per purchase, only at two approved providers. An EIP-191 signature — not a stored credential.',
+    {t:0, dur:8, kicker:'Scene 01 · Mandate', title:'A budget Maya can’t break.',
+     line:'Running live, not mocked: the owner signs a real EIP-191 mandate with a 100 cap, a 15 per-purchase limit and two approved providers, bound to one agent.',
      adv:'Signed, scoped and revocable authority — the agent can spend, but only inside the box the owner drew.',
      hint:'<b>Drag the cap</b>, then <b>Sign mandate</b>. Watch the owner’s signature lock the budget to Maya.',
      foot:'core/models.py · core/crypto.py · EIP-191',
-     auto:[{at:2.2, run:signMandate}]},
-    {t:10, dur:16, kicker:'Scene 02 · Authorize', title:'Ten purchases, one policy gate.',
-     line:'Maya buys as she works: seven data calls at 2, three compute calls at 15 — 59 in total. Each intent is verified against the mandate, then admitted with an idempotency key in one SQLite write transaction.',
+     auto:[{at:2.0, run:signMandate}]},
+    {t:8, dur:10, kicker:'Scene 02 · Authorize', title:'Ten purchases, one policy gate.',
+     line:'The Python gateway admits ten signed intents through the real policy guard and reserves 59 in one SQLite write transaction. Replaying intent-m2-04 returns the existing record — no second charge.',
      adv:'Idempotent admission: a retried request returns the existing record, never a second charge.',
      hint:'<b>Release 10 intents</b>, then <b>Replay intent-m2-04</b> — the budget does not move twice.',
      foot:'core/ledger_db.py · SQLite WAL · tests/test_ledger.py',
-     auto:[{at:2.2, run:releaseIntents},{at:9.2, run:replayIntent}]},
-    {t:26, dur:16, kicker:'Scene 03 · Prove', title:'Proof, not promises.',
-     line:'Before executing, the gateway checks the provider’s signed quote. After executing, the provider signs a receipt bound to the exact intent digest. Only a matching DELIVERED receipt turns a reservation into a payable.',
+     auto:[{at:2.0, run:releaseIntents},{at:7.6, run:replayIntent}]},
+    {t:18, dur:12, kicker:'Scene 03 · Prove', title:'Proof, not promises.',
+     line:'Signed mock providers return receipts bound to each intent digest. The verifier rejects a forged receipt on the spot; only verified DELIVERED receipts become Payable.',
      adv:'A forged or mismatched receipt cannot move money — and a timeout stays reserved instead of guessing.',
      hint:'<b>Forge a receipt</b> — it is rejected. Then <b>Let providers deliver</b> — only signed receipts advance.',
      foot:'v3 M1 trusted payment evidence chain · outputs/v3_m1_summary.json',
-     auto:[{at:3.2, run:forgeReceipt},{at:7.6, run:deliverReceipts}]},
-    {t:42, dur:16, kicker:'Scene 04 · Net', title:'Ten payments. One transaction.',
-     line:'Pay each purchase separately: 793,606 gas across ten transactions. Aggregate by payee: one transaction for the same 59 units. 130,347 gas — 83.6% saved, same payees, same money.',
+     auto:[{at:2.2, run:forgeReceipt},{at:6.4, run:deliverReceipts}]},
+    {t:30, dur:12, kicker:'Scene 04 · Net', title:'Ten payments. One transaction.',
+     line:'Measured on an in-process Py-EVM: ten individual settlements cost 793,606 gas. One payee-aggregated batch settles the same 59 for 130,359 gas — 83.6% saved.',
      adv:'Payee aggregation turns settlement cost from linear in purchases into linear in payees.',
      hint:'Toggle <b>Individual</b> ↔ <b>Aggregate by payee</b>. Same workload, 6× less gas.',
      foot:'Py-EVM · Solidity 0.8.20 · outputs/v3_m2/gas/gas_comparison.json',
-     auto:[{at:4.0, run:function(){setNetting('agg');}}]},
-    {t:58, dur:14, kicker:'Scene 05 · Schedule', title:'Cheap gas means nothing if payments fail.',
-     line:'The scheduler weighs gas price, arrival rate and outstanding budget together. Under a 60-unit cap, liquidity-aware waiting completes 92.4% of purchases. Switch that awareness off: completion collapses to 53.5%.',
+     auto:[{at:3.4, run:function(){setNetting('agg');}}]},
+    {t:42, dur:12, kicker:'Scene 05 · Schedule', title:'Cheap gas means nothing if payments fail.',
+     line:'Live simulation over 30 paired bursty traces: liquidity-aware scheduling completes 92.4% of purchases under a 60-unit cap; switching it off drops completion to 53.5%.',
      adv:'Three signals — gas, arrivals, liquidity — in one decision. Batching never starves the budget.',
      hint:'Toggle <b>Liquidity-aware</b> off and on. Watch completion, not just the fee.',
      foot:'v3 M5 · 30 paired seeds · bursty_tight_cap · outputs/strategy_summary.json',
-     auto:[{at:4.2, run:function(){setLiquidity(false);}},{at:9.4, run:function(){setLiquidity(true);}}]},
-    {t:72, dur:11, kicker:'Scene 06 · Recover', title:'The failure that usually costs you money.',
-     line:'Cut the gateway after the provider delivered, before the chain write. The payment stays DeliveryUncertain and the budget stays reserved. On restart the same signed transaction is replayed — once.',
+     auto:[{at:3.2, run:function(){setLiquidity(false);}},{at:7.4, run:function(){setLiquidity(true);}}]},
+    {t:54, dur:12, kicker:'Scene 06 · Recover', title:'The failure that usually costs you money.',
+     line:'We actually cut the gateway after provider delivery, before the chain write. A fresh process recovers from persisted SQLite evidence and replays the settlement once.',
      adv:'Crash-safe by construction: persisted intent, signed evidence, idempotent replay. Zero double-charge.',
      hint:'<b>Cut the gateway</b>, then <b>Restart &amp; recover</b>. Follow the four-party numbers.',
      foot:'v3 M4 · six fault cases · outputs/v3_m4/summary.json',
-     auto:[{at:2.6, run:cutPower},{at:6.6, run:restartGateway}]},
-    {t:83, dur:7, kicker:'Scene 07 · Reconcile', title:'Close the books. Then prove it.',
-     line:'Ten purchases, two providers, one on-chain transaction. Owner debit, ledger, chain events and provider credits all read 59. Difference: zero.',
+     auto:[{at:1.8, run:cutPower},{at:5.8, run:restartGateway}]},
+    {t:66, dur:9, kicker:'Scene 07 · Reconcile', title:'Close the books. Then prove it.',
+     line:'Owner, ledger, chain events and provider credits all read 59. Difference: zero. Every number on this screen comes from code in this repository.',
      adv:'Auditable by construction — the same number in four independent books.',
      hint:'<b>Verify reconciliation</b> — the four books close at Δ 0.00.',
      foot:'outputs/interim_summary.json · outputs/v3_m2/ten_purchase.json',
@@ -595,6 +596,7 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
 
   // ---------- flags
   var F={signed:false,released:false,replayed:false,forged:false,delivered:false,cut:false,restarted:false,verified:false};
+  var suppressLive=false;
 
   function resetSceneDom(i){
     if(i===0){
@@ -639,19 +641,58 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
     if(i===6){ F.verified=false; $('stamp').classList.remove('on'); setAllTiles('settled'); }
   }
 
-  // ---------- actions
+  // ---------- live backend (real SQLite + Py-EVM via scripts/live_server.py)
+  var liveReady = null, liveNet = null, liveNetPromise = null;
+  var liveSched = null, liveSchedPromise = null;
+  function api(path){
+    return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){
+        return r.json().catch(function(){return {ok:false,error:'HTTP '+r.status};}).then(function(j){
+          if(!r.ok || !j.ok) throw new Error(j.error || ('HTTP '+r.status));
+          return j.data;
+        });
+      });
+  }
+  function startLiveSession(){
+    liveNet=null; liveNetPromise=null; liveSched=null; liveSchedPromise=null;
+    var badge=$('liveBadge');
+    if(badge){ badge.textContent='Connecting…'; badge.className='badge'; }
+    liveReady = api('/api/session/start').then(function(d){
+      if(badge){ badge.textContent='LIVE · Py-EVM'; badge.className='badge ok'; badge.title='contract '+d.contract+' · session '+d.session; }
+      return d;
+    }).catch(function(e){
+      if(badge){ badge.textContent='LIVE error'; badge.className='badge bad'; }
+      toast('Live backend: '+e.message,true);
+      throw e;
+    });
+    liveReady.catch(function(){});
+    return liveReady;
+  }
+  function fmtInt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function shortHash(h){ return h ? h.slice(0,10)+'…'+h.slice(-6) : ''; }
+
   function signMandate(){
     if(F.signed) return; F.signed=true;
     $('btnSign').disabled=true;
-    $('mBadge').textContent='Signed'; $('mBadge').className='badge ok';
-    $('capSlider').disabled=true;
-    var hex='0x'+'7c3e9a1f4b2d8e6a05c1f7b3d9e2a64801c5b7f3a9d2e6c4'+'b81f0a3d5e7c9b2a4f6d8e0c1a3b5f7d9e1c3a5b7f9d1e3c5a7b9d';
-    var el=$('sigBox'), k=0;
-    var iv=setInterval(function(){
-      k+=4; el.textContent=hex.slice(0,k)+(k<hex.length?'▌':'');
-      if(k>=hex.length){clearInterval(iv); el.innerHTML=hex+'<br><span style="color:#58D68D;">✓ recovered owner 0xFab8…dD9 · valid until +24h</span>';}
-    },40);
+    $('mBadge').textContent='Signing…'; $('mBadge').className='badge info';
+    liveReady.then(function(){ return api('/api/mandate'); }).then(function(d){
+      $('mBadge').textContent='Signed'; $('mBadge').className='badge ok';
+      $('capSlider').disabled=true;
+      var hex=(d.signature.indexOf('0x')===0?d.signature:'0x'+d.signature);
+      var el=$('sigBox'), k=0;
+      var iv=setInterval(function(){
+        k+=4; el.textContent=hex.slice(0,k)+(k<hex.length?'▌':'');
+        if(k>=hex.length){
+          clearInterval(iv);
+          el.innerHTML=hex+'<br><span style="color:#58D68D;">✓ recovered owner '+d.owner_short+' · valid until +24h</span>';
+        }
+      },40);
+    }).catch(function(e){
+      F.signed=false; $('btnSign').disabled=false; $('mBadge').textContent='Error'; $('mBadge').className='badge bad';
+      toast('Sign failed: '+e.message,true);
+    });
   }
+
   function releaseIntents(){
     if(F.released) return; F.released=true;
     $('btnRelease').disabled=true; $('guardBadge').textContent='Verifying'; $('guardBadge').className='badge info';
@@ -660,113 +701,198 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
     var iv=setInterval(function(){
       if(i<checks.length){ checks[i].classList.add('on'); i++; return; }
       clearInterval(iv);
-      $('guardBadge').textContent='10 / 10 admitted'; $('guardBadge').className='badge ok';
-      var n=0;
-      var rel=setInterval(function(){
-        if(n<10){
-          setTile(n,'reserved'); n++;
-          var admitted=parseFloat($('admittedNum').textContent)||0;
-          $('admittedNum').textContent=n+'/10';
-          $('reservedNum').textContent=(n===7?'14.00':(n===10?'59.00':$('reservedNum').textContent));
-          $('reservedTxt').textContent=(n===7?'14.00':(n===10?'59.00':$('reservedTxt').textContent));
-          if(n===10){
-            $('remainTxt').textContent='41.00';
-            $('budgetBar').style.width='41%';
-            $('btnReplay').disabled=false;
-            toast('10 intents admitted · 59.00 reserved atomically');
-          }
-        } else { clearInterval(rel); }
-      },110);
+      liveReady.then(function(){ return api('/api/authorize'); }).then(function(d){
+        $('guardBadge').textContent=d.admitted+' / 10 admitted'; $('guardBadge').className='badge ok';
+        var pay=d.payments, n=0, cum=0;
+        var rel=setInterval(function(){
+          if(n<pay.length){
+            var p=pay[n]; cum+=p.amount; setTile(n,String(p.state).toLowerCase());
+            n++; $('admittedNum').textContent=n+'/10';
+            $('reservedNum').textContent=cum.toFixed(2);
+            $('reservedTxt').textContent=cum.toFixed(2);
+            if(n===pay.length){
+              $('remainTxt').textContent=d.remaining.toFixed(2);
+              $('budgetBar').style.width=((d.remaining/d.session_cap)*100).toFixed(1)+'%';
+              $('btnReplay').disabled=false;
+              toast('10 intents admitted · '+cum.toFixed(2)+' reserved atomically');
+            }
+          } else { clearInterval(rel); }
+        },110);
+      }).catch(function(e){
+        F.released=false; $('btnRelease').disabled=false; $('guardBadge').textContent='Error'; $('guardBadge').className='badge bad';
+        toast('Authorize failed: '+e.message,true);
+      });
     },180);
   }
+
   function replayIntent(){
     if(F.replayed||!F.released) return; F.replayed=true;
-    var t=tileState[3]; if(t){ t.el.classList.add('flash'); setTimeout(function(){t.el.classList.remove('flash');},900); }
-    toast('Idempotency hit · existing record for intent-m2-04 returned — charged once');
+    liveReady.then(function(){ return api('/api/authorize/replay'); }).then(function(d){
+      var want=d.intent_id.replace(/^intent-/,'');
+      for(var i=0;i<TILES.length;i++){
+        if(TILES[i].id===want && tileState[i]){
+          tileState[i].el.classList.add('flash'); (function(el){setTimeout(function(){el.classList.remove('flash');},900);})(tileState[i].el);
+        }
+      }
+      if(d.idempotent_hit) toast('Idempotency hit · existing record for '+d.intent_id+' returned — charged once · remaining '+d.remaining.toFixed(2));
+      else toast('New record created for '+d.intent_id,true);
+    }).catch(function(e){ F.replayed=false; toast('Replay failed: '+e.message,true); });
   }
+
   function forgeReceipt(){
-    if(F.forged) return; F.forged=true;
-    $('badRcpt').style.display='block';
-    $('forgedNum').textContent='1';
-    toast('Forged receipt rejected: payee mismatch. Payment stays Reserved.',true);
+    if(F.forged) return; F.forged=true; $('btnForge').disabled=true;
+    liveReady.then(function(){ return api('/api/prove/forge'); }).then(function(d){
+      if(d.rejected){
+        $('badRcpt').style.display='block'; $('forgedNum').textContent='1';
+        toast('Forged receipt rejected: '+d.reason+'. Payment stays '+d.payment_state+'.',true);
+      } else { toast('WARNING: forged receipt accepted',true); }
+    }).catch(function(e){ F.forged=false; $('btnForge').disabled=false; toast('Forge test failed: '+e.message,true); });
   }
+
   function deliverReceipts(){
     if(F.delivered) return; F.delivered=true;
     $('btnDeliver').disabled=true; $('btnForge').disabled=true;
-    var n=0;
-    var iv=setInterval(function(){
-      if(n<10){ setTile(n,'payable'); n++;
-        $('evBadge').textContent=n+' / 10 verified';
-        $('payableNum').textContent=(n===7?'14.00':(n===10?'59.00':$('payableNum').textContent));
-      } else { clearInterval(iv); toast('All 10 receipts verified · 59.00 payable'); }
-    },90);
+    liveReady.then(function(){ return api('/api/prove/deliver'); }).then(function(d){
+      var rows=d.results, n=0, cum=0;
+      var iv=setInterval(function(){
+        if(n<rows.length){
+          var r=rows[n];
+          if(r.created){ setTile(n,'payable'); cum+=r.amount; $('payableNum').textContent=cum.toFixed(2); }
+          n++; $('evBadge').textContent=n+' / '+rows.length+' verified';
+        } else {
+          clearInterval(iv);
+          toast('All '+d.verified+' receipts verified · '+d.payable_total.toFixed(2)+' payable');
+        }
+      },90);
+    }).catch(function(e){ F.delivered=false; $('btnDeliver').disabled=false; $('btnForge').disabled=false; toast('Delivery failed: '+e.message,true); });
+  }
+
+  function ensureNet(){
+    if(liveNet) return Promise.resolve(liveNet);
+    if(!liveNetPromise){
+      liveNetPromise = liveReady.then(function(){ return api('/api/net'); }).then(function(d){
+        liveNet=d; return d;
+      }).catch(function(e){ liveNetPromise=null; throw e; });
+    }
+    return liveNetPromise;
+  }
+  function applyNetData(d, mode, silent){
+    $('gasInd').textContent=fmtInt(d.individual_gas)+' gas';
+    $('gasAgg').textContent=fmtInt(d.aggregate_gas)+' gas';
+    var ratio=d.aggregate_gas/d.individual_gas*100;
+    $('barInd').style.width='100%'; $('barInd').textContent=d.individual_tx+' tx · '+fmtInt(d.individual_gas);
+    $('barAgg').style.width=ratio.toFixed(1)+'%'; $('barAgg').textContent=d.aggregate_tx+' tx · '+fmtInt(d.aggregate_gas);
+    $('deltaBox').innerHTML='−'+d.saved_pct.toFixed(1)+'%<small>gas saved on the same workload</small>';
+    scenes[3].line='Measured on an in-process Py-EVM: ten individual settlements cost '+fmtInt(d.individual_gas)+' gas. One payee-aggregated batch settles the same 59 for '+fmtInt(d.aggregate_gas)+' gas — '+d.saved_pct.toFixed(1)+'% saved.';
+    if(sceneIdx===3){ $('line').textContent=scenes[3].line; }
+    if(mode==='agg' && !silent){ toast('1 batch · '+d.groups.length+' payee groups · '+fmtInt(d.aggregate_gas)+' gas · tx '+shortHash(d.aggregate_tx_hash)); }
   }
   function setNetting(mode, silent){
     var btns=qsa('#segNet button');
     btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m')===mode); });
-    var ind=$('barInd'), agg=$('barAgg');
+    var agg=$('barAgg');
     if(mode==='ind'){
-      $('gasInd').textContent='793,606 gas'; $('gasAgg').textContent='130,347 gas';
-      ind.style.width='100%'; ind.textContent='10 tx · 793,606';
-      agg.style.width='16.4%'; agg.style.opacity='.35';
-      $('deltaBox').style.opacity='.35';
-      $('deltaBox').innerHTML='−83.6%<small>gas saved on the same workload</small>';
+      agg.style.opacity='.35'; $('deltaBox').style.opacity='.35';
     } else {
-      $('gasInd').textContent='793,606 gas'; $('gasAgg').textContent='130,347 gas';
-      ind.style.width='100%'; ind.textContent='10 tx · 793,606';
-      agg.style.width='16.4%'; agg.style.opacity='1';
-      $('deltaBox').style.opacity='1';
-      $('deltaBox').innerHTML='−83.6%<small>gas saved on the same workload</small>';
-      if(!silent) toast('1 batch · 2 payee groups · 130,347 gas');
+      agg.style.opacity='1'; $('deltaBox').style.opacity='1';
     }
+    if(suppressLive) return;
+    ensureNet().then(function(d){ applyNetData(d, mode, silent); }).catch(function(e){
+      toast('Netting backend error: '+e.message,true);
+    });
+  }
+
+  function ensureSched(){
+    if(liveSched) return Promise.resolve(liveSched);
+    if(!liveSchedPromise){
+      liveSchedPromise = liveReady.then(function(){ return api('/api/schedule'); }).then(function(d){
+        liveSched=d; return d;
+      }).catch(function(e){ liveSchedPromise=null; throw e; });
+    }
+    return liveSchedPromise;
   }
   function setLiquidity(on, silent){
     var sw=$('swLiquidity'); sw.classList.toggle('on',on);
-    if(on){
-      $('vCompleted').textContent='92.4%'; $('bCompleted').style.width='92.4%'; $('mCompleted').className='stat green';
-      $('vWait').textContent='4.9s'; $('vGas').textContent='39,683'; $('vPeak').textContent='60.0';
-      $('schedNote').textContent='Liquidity pressure overrides the gas trade-off: the 60-unit cap is the constraint, not the fee.';
-    } else {
-      $('vCompleted').textContent='53.5%'; $('bCompleted').style.width='53.5%'; $('mCompleted').className='stat red';
-      $('vWait').textContent='13.3s'; $('vGas').textContent='9,502'; $('vPeak').textContent='60.0';
-      $('schedNote').textContent='Without liquidity awareness the scheduler keeps waiting for cheap gas — and 46.5% of purchases never complete.';
-      if(!silent) toast('Ablation: liquidity-awareness off → completion 53.5%',true);
-    }
+    if(suppressLive) return;
+    ensureSched().then(function(d){
+      var x = on ? d.with_liquidity : d.without_liquidity;
+      $('vCompleted').textContent=x.completed.toFixed(1)+'%';
+      $('bCompleted').style.width=x.completed.toFixed(1)+'%';
+      $('mCompleted').className='stat '+(on?'green':'red');
+      $('vWait').textContent=x.p95_wait.toFixed(1)+'s';
+      $('vGas').textContent=fmtInt(x.gas_per_purchase);
+      $('vPeak').textContent=x.peak_outstanding.toFixed(1);
+      $('schedNote').textContent=on
+        ? 'Liquidity pressure overrides the gas trade-off: the 60-unit cap is the constraint, not the fee.'
+        : 'Without liquidity awareness the scheduler keeps waiting for cheap gas — and '+(100-x.completed).toFixed(1)+'% of purchases never complete.';
+      scenes[4].line='Live simulation over 30 paired bursty traces: liquidity-aware scheduling completes '+d.with_liquidity.completed.toFixed(1)+'% of purchases under a 60-unit cap; switching it off drops completion to '+d.without_liquidity.completed.toFixed(1)+'%.';
+      if(sceneIdx===4){ $('line').textContent=scenes[4].line; }
+      if(!silent){
+        if(on) toast('Liquidity-aware on · completion '+x.completed.toFixed(1)+'%');
+        else toast('Ablation: liquidity-awareness off → completion '+x.completed.toFixed(1)+'%',true);
+      }
+    }).catch(function(e){ toast('Scheduler backend error: '+e.message,true); });
   }
+
   function cutPower(){
     if(F.cut) return; F.cut=true;
     $('btnCut').disabled=true; $('btnRestart').disabled=false;
     $('fs3').className='fstep bad';
-    $('stateBadge').textContent='State · DeliveryUncertain'; $('stateBadge').className='badge warn';
-    addLog('<span class="t">[00:05]</span> <span class="r">gateway killed</span> · no chain write · state kept DeliveryUncertain');
-    addLog('<span class="t">[00:05]</span> budget still reserved 59.00 — <span class="a">not released, not paid twice</span>');
+    liveReady.then(function(){ return api('/api/recover/cut'); }).then(function(d){
+      $('stateBadge').textContent='State · '+d.state; $('stateBadge').className='badge warn';
+      $('budgetBadge').textContent='Budget reserved · '+d.reserved.toFixed(2); $('budgetBadge').className='badge info';
+      $('doubleBadge').textContent='Double-charge risk · '+d.double_charge_risk; $('doubleBadge').className='badge';
+      $('faultLog').innerHTML='<div class="l"><span class="t">[00:00]</span> '+d.tx_note+'</div>';
+      addLog('<span class="t">[00:05]</span> <span class="r">gateway killed</span> · no chain write · state kept '+d.state);
+      addLog('<span class="t">[00:05]</span> budget still reserved '+d.reserved.toFixed(2)+' — <span class="a">not released, not paid twice</span>');
+    }).catch(function(e){
+      F.cut=false; $('btnCut').disabled=false; $('btnRestart').disabled=true; $('fs3').className='fstep';
+      toast('Fault injection failed: '+e.message,true);
+    });
   }
+
   function restartGateway(){
     if(F.restarted||!F.cut) return; F.restarted=true;
     $('btnRestart').disabled=true;
     $('fs4').className='fstep on';
     addLog('<span class="t">[00:09]</span> recover_all() scans DeliveryUncertain + persisted txs');
-    setTimeout(function(){
+    liveReady.then(function(){ return api('/api/recover/restart'); }).then(function(d){
       $('fs4').className='fstep ok';
-      addLog('<span class="t">[00:09]</span> signed receipt found · <span class="g">replaying same tx 0xacc7…b222</span>');
-    },500);
-    setTimeout(function(){
+      addLog('<span class="t">[00:09]</span> signed receipt found · <span class="g">replaying same tx '+shortHash(d.tx_hash)+'</span>');
       $('fs5').className='fstep ok';
-      $('stateBadge').textContent='State · Settled'; $('stateBadge').className='badge ok';
-      $('doubleBadge').textContent='Double-charge risk · 0'; $('doubleBadge').className='badge ok';
-      addLog('<span class="t">[00:09]</span> <span class="g">Settled</span> · owner debit = provider credit = 59.00 · diff 0');
+      $('stateBadge').textContent='State · '+d.state; $('stateBadge').className='badge ok';
+      $('doubleBadge').textContent='Double-charge risk · '+d.double_charge; $('doubleBadge').className='badge ok';
+      addLog('<span class="t">[00:09]</span> <span class="g">Settled</span> · owner debit = provider credit = '+d.ledger_settled.toFixed(2)+' · diff '+d.four_party_difference);
       setAllTiles('settled');
       toast('Recovered on the same transaction — no double charge');
-    },1200);
+    }).catch(function(e){
+      F.restarted=false; $('btnRestart').disabled=false; $('fs4').className='fstep';
+      toast('Recovery failed: '+e.message,true);
+    });
   }
+
   function addLog(html){
     var el=$('faultLog'); var d=document.createElement('div'); d.className='l'; d.innerHTML=html; el.appendChild(d);
     while(el.children.length>5){ el.removeChild(el.firstChild); }
   }
+
   function verify(){
-    if(F.verified) return; F.verified=true;
-    $('stamp').classList.add('on');
-    toast('Four-party reconciliation passed · Δ 0.00');
+    if(F.verified) return; F.verified=true; $('btnVerify').disabled=true;
+    liveReady.then(function(){ return api('/api/reconcile'); }).then(function(d){
+      var ok=d.four_party_difference === 0;
+      var num=document.querySelector('.diff .num');
+      if(num) num.textContent='Δ '+d.four_party_difference.toFixed(2);
+      if(ok){
+        $('stamp').classList.add('on');
+        toast('Four-party reconciliation passed · Δ '+d.four_party_difference.toFixed(2));
+      } else {
+        toast('Reconciliation mismatch: Δ '+d.four_party_difference.toFixed(2),true);
+      }
+      $('btnVerify').disabled=false;
+    }).catch(function(e){
+      F.verified=false; $('btnVerify').disabled=false;
+      toast('Reconcile failed: '+e.message,true);
+    });
   }
 
   // ---------- rendering
@@ -830,15 +956,15 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
       }
       updateClock();
       if(playing && voiceOn && Math.abs(vo.currentTime-elapsed)>0.4){ seekVoice(elapsed); if(playing) playVoice(); }
-      if(elapsed>=NS){ playing=false; $('btnPlay').textContent='Replay 90s'; pauseVoice(); seekVoice(0); }
+      if(elapsed>=NS){ playing=false; $('btnPlay').textContent='Replay 75s'; pauseVoice(); seekVoice(0); }
     }
   }
 
   // ---------- controls
   function setPlay(){
-    if(elapsed>=NS){ elapsed=0; sceneIdx=-1; }
+    if(elapsed>=NS){ elapsed=0; sceneIdx=-1; startLiveSession(); }
     playing=!playing;
-    $('btnPlay').textContent=playing?'Pause':'Play 90s';
+    $('btnPlay').textContent=playing?'Pause':'Play 75s';
     if(playing && sceneIdx<0){ elapsed=0; }
     if(playing){ playVoice(); } else { pauseVoice(); }
   }
@@ -850,8 +976,9 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
   });
   $('btnPlay').addEventListener('click',setPlay);
   $('btnReset').addEventListener('click',function(){
-    playing=false; elapsed=0; sceneIdx=-1; $('btnPlay').textContent='Play 90s';
+    playing=false; elapsed=0; sceneIdx=-1; $('btnPlay').textContent='Play 75s';
     pauseVoice(); seekVoice(0);
+    startLiveSession();
     buildTiles(); allResets(); enterScene(0,true); syncSteps(); updateClock();
   });
   $('capSlider').addEventListener('input',function(){
@@ -874,23 +1001,26 @@ footer{display:flex;align-items:center;gap:16px;padding:0 26px;border-top:1px so
     var host=$('steps');
     scenes.forEach(function(s,i){
       var b=document.createElement('button'); b.className='sbtn'; b.textContent=fmt(s.t)+' · '+s.kicker.split('· ')[1];
-      b.addEventListener('click',function(){ playing=false; $('btnPlay').textContent='Play 90s'; pauseVoice(); seekVoice(s.t); elapsed=s.t; enterScene(i,true); syncSteps(); updateClock(); });
+      b.addEventListener('click',function(){ playing=false; $('btnPlay').textContent='Play 75s'; pauseVoice(); seekVoice(s.t); elapsed=s.t; enterScene(i,true); syncSteps(); updateClock(); });
       host.appendChild(b);
     });
   })();
 
   document.addEventListener('keydown',function(e){
     if(e.code==='Space'){ e.preventDefault(); setPlay(); }
-    if(e.code==='ArrowRight'){ var n=Math.min(scenes.length-1,(sceneIdx<0?0:sceneIdx)+1); elapsed=scenes[n].t; playing=false; $('btnPlay').textContent='Play 90s'; pauseVoice(); seekVoice(elapsed); enterScene(n,true); syncSteps(); updateClock(); }
-    if(e.code==='ArrowLeft'){ var n2=Math.max(0,(sceneIdx<0?0:sceneIdx)-1); elapsed=scenes[n2].t; playing=false; $('btnPlay').textContent='Play 90s'; pauseVoice(); seekVoice(elapsed); enterScene(n2,true); syncSteps(); updateClock(); }
+    if(e.code==='ArrowRight'){ var n=Math.min(scenes.length-1,(sceneIdx<0?0:sceneIdx)+1); elapsed=scenes[n].t; playing=false; $('btnPlay').textContent='Play 75s'; pauseVoice(); seekVoice(elapsed); enterScene(n,true); syncSteps(); updateClock(); }
+    if(e.code==='ArrowLeft'){ var n2=Math.max(0,(sceneIdx<0?0:sceneIdx)-1); elapsed=scenes[n2].t; playing=false; $('btnPlay').textContent='Play 75s'; pauseVoice(); seekVoice(elapsed); enterScene(n2,true); syncSteps(); updateClock(); }
   });
 
   function allResets(){
+    suppressLive=true;
     for(var i=0;i<scenes.length;i++){ resetSceneDom(i); }
+    suppressLive=false;
     $('badRcpt').style.display='none';
   }
 
   // boot
+  startLiveSession();
   buildTiles();
   enterScene(0,true);
   syncSteps();

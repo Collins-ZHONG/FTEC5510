@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:02,016
+This is live code, not a slide:
+
+2
+00:00:02,056 --> 00:00:05,995
+the owner signs a real EIP-191 mandate, scoped to one agent,
+
+3
+00:00:06,035 --> 00:00:07,520
+one cap, two providers.
+
+4
+00:00:08,000 --> 00:00:11,279
+Ten signed intents hit the real gateway: policy-checked,
+
+5
+00:00:11,319 --> 00:00:13,353
+then reserved atomically in SQLite.
+
+6
+00:00:13,393 --> 00:00:15,841
+Replaying one returns the existing record,
+
+7
+00:00:15,881 --> 00:00:17,560
+so there is no second charge.
+
+8
+00:00:18,000 --> 00:00:21,815
+Providers return receipts signed over each intent digest.
+
+9
+00:00:21,855 --> 00:00:25,671
+A forged receipt is rejected by the verifier on the spot;
+
+10
+00:00:25,711 --> 00:00:28,376
+only verified deliveries become payable.
+
+11
+00:00:30,000 --> 00:00:39,661
+On a real EVM: ten settlements cost 793,606 gas.
+
+12
+00:00:39,701 --> 00:00:41,480
+6% saved.
+
+13
+00:00:42,000 --> 00:00:53,456
+5% without liquidity awareness.
+
+14
+00:00:54,000 --> 00:00:56,861
+We actually kill the gateway after delivery,
+
+15
+00:00:56,901 --> 00:00:58,377
+before the chain write.
+
+16
+00:00:58,417 --> 00:01:04,112
+Restart recovers from persisted evidence and replays the same transaction exactly once.
+
+17
+00:01:06,000 --> 00:01:06,827
+Owner, ledger,
+
+18
+00:01:06,867 --> 00:01:10,170
+chain events and provider credits all read fifty-nine.
+
+19
+00:01:10,210 --> 00:01:11,223
+Difference: zero.
+
+20
+00:01:11,263 --> 00:01:14,504
+Every number here comes from code in this repository.
+

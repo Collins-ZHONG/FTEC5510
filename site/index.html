@@ -19,7 +19,8 @@
     <nav class="links">
       <a href="#guarantees">Guarantees</a>
       <a href="#architecture">Architecture</a>
-      <a href="#demo">90s demo</a>
+      <a href="#demo">Live demo</a>
+      <a href="video.html">Video</a>
       <a href="sandbox.html">Sandbox</a>
       <a href="#evidence">Evidence</a>
     </nav>
@@ -35,9 +36,9 @@
       <p class="lead">Maya, an AI agent, buys as she works. Her owner signs a mandate — not a card, not an API key. Every intent is policy-checked and atomically reserved, only signed delivery evidence releases money, and ten purchases settle in one on-chain transaction that reconciles to the cent.</p>
       <div class="ctas">
         <a class="btn primary" href="sandbox.html">Try a transaction →</a>
-        <a class="btn" href="#demo">Watch the 90-second demo</a>
+        <a class="btn" href="video.html">▶ Watch the 75-second video</a>
       </div>
-      <div class="meta">Interactive · English voiceover (90s) · all numbers traceable to committed outputs</div>
+      <div class="meta">75s video · English voiceover · <a href="#demo" style="color:#9FE8E0;border-bottom:1px solid rgba(79,209,197,.4);">or run the live demo ↓</a></div>
     </div>
 
     <div class="herocard" aria-hidden="true">
@@ -161,25 +162,28 @@
 <section class="demo-sec" id="demo">
   <div class="wrap">
     <div class="sechead">
-      <div class="kick">03 · Guided demo</div>
-      <h2>Ninety seconds. Seven scenes. One transaction.</h2>
-      <p class="sub">Press <b>Play 90s</b> inside the frame to run the narrated walkthrough, or click any control yourself — the page is fully interactive when paused.</p>
+      <div class="kick">03 · Live demo</div>
+      <h2>Seventy-five seconds. Seven scenes. One transaction.</h2>
+      <p class="sub">Press <b>Play 75s</b> inside the frame to run the narrated walkthrough against the real backend, or click any control yourself — the page is fully interactive when paused. Prefer to watch it recorded first? <a href="video.html" style="color:#9FE8E0;border-bottom:1px solid rgba(79,209,197,.4);">Open the video version with full scene notes →</a></p>
     </div>
 
     <div class="frame">
       <div class="framebar">
         <span class="dots"><i></i><i></i><i></i></span>
-        <span class="u">agent-payment-rails · 90s interactive demo</span>
+        <span class="u">agent-payment-rails · 75s interactive demo</span>
         <a class="btn small" href="demo.html" target="_blank" rel="noopener">Open full screen ↗</a>
       </div>
       <div class="ratio">
-        <iframe src="demo.html" title="90-second interactive demo" allow="autoplay"></iframe>
+        <iframe src="demo.html" title="75-second interactive demo" allow="autoplay"></iframe>
       </div>
     </div>
 
     <div class="demofoot">
-      <div class="note"><b>Voiceover included.</b> English female narration, 90 seconds, synced to the seven scenes. Use <b>Space</b> to pause, <b>← →</b> to jump scenes; the audio follows the clock.</div>
-      <a class="btn" href="sandbox.html">Now try it yourself →</a>
+      <div class="note"><b>Voiceover included.</b> English female narration, 75 seconds, synced to the seven scenes. Use <b>Space</b> to pause, <b>← →</b> to jump scenes; the audio follows the clock.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="video.html">▶ Video version + intro</a>
+        <a class="btn" href="sandbox.html">Now try it yourself →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -219,7 +223,7 @@
     </table>
 
     <div class="boundary">
-      <p><b>Honest boundaries.</b> The website and demo are narrative visualisers of the Python gateway, ledger and contracts in this repository — not the running gateway itself.</p>
+      <p><b>Honest boundaries.</b> The 7-scene demo is live when served by <span class="mono">scripts/live_server.py</span>: every scene calls the real Python gateway, SQLite ledger, signed mock providers, Py-EVM settlement contract, scheduler simulation and recovery code. The sandbox page is a client-side walkthrough, not the backend.</p>
       <p>Gas figures are Py-EVM estimates (Solidity 0.8.20, optimizer 200 runs), not mainnet measurements. Scheduling results come from an event simulation over 30 paired seeds per scenario with gas fitted from the M2 receipts.</p>
       <p>Addresses and hashes shown in the demo are shortened for legibility. No key, signature or transaction is produced by the browser.</p>
     </div>
@@ -234,7 +238,7 @@
     </div>
     <div style="text-align:right;">
       <p><a href="https://github.com/Collins-ZHONG/FTEC5510" target="_blank" rel="noopener">github.com/Collins-ZHONG/FTEC5510</a><br>
-      <a href="sandbox.html">Sandbox</a> · <a href="demo.html">Guided demo</a> · <a href="SPEAKER_SCRIPT.md">Speaker script</a></p>
+      <a href="sandbox.html">Sandbox</a> · <a href="demo.html">Live demo</a> · <a href="video.html">Video walkthrough</a> · <a href="SPEAKER_SCRIPT.md">Speaker script</a></p>
     </div>
   </div>
 </footer>

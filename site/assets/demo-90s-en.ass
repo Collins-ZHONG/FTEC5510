@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,DejaVu Sans,23,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,3,6,0,2,45,45,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.64,Sub,,0,0,0,,Meet Maya, an AI agent.
+Dialogue: 0,0:00:01.68,0:00:06.39,Sub,,0,0,0,,Her owner signs a mandate: one hundred cap, fifteen per purchase,
+Dialogue: 0,0:00:06.43,0:00:07.42,Sub,,0,0,0,,two providers.
+Dialogue: 0,0:00:07.46,0:00:09.39,Sub,,0,0,0,,EIP-191 signed, not stored.
+Dialogue: 0,0:00:10.00,0:00:13.11,Sub,,0,0,0,,Maya buys as she works: seven data calls at two,
+Dialogue: 0,0:00:13.15,0:00:16.38,Sub,,0,0,0,,three compute calls at fifteen — fifty-nine total.
+Dialogue: 0,0:00:16.42,0:00:22.35,Sub,,0,0,0,,Each intent is checked against the mandate and reserved atomically with an idempotency key.
+Dialogue: 0,0:00:22.39,0:00:25.30,Sub,,0,0,0,,Replay it: existing record, no second charge.
+Dialogue: 0,0:00:26.00,0:00:30.22,Sub,,0,0,0,,Before executing, the gateway checks the provider's signed quote.
+Dialogue: 0,0:00:30.26,0:00:31.27,Sub,,0,0,0,,After executing,
+Dialogue: 0,0:00:31.31,0:00:34.94,Sub,,0,0,0,,the provider signs a receipt bound to the intent digest.
+Dialogue: 0,0:00:34.98,0:00:38.22,Sub,,0,0,0,,Only a matching delivered receipt becomes payable.
+Dialogue: 0,0:00:38.26,0:00:40.91,Sub,,0,0,0,,Forged receipts are rejected on the spot.
+Dialogue: 0,0:00:42.00,0:00:42.95,Sub,,0,0,0,,Now settlement.
+Dialogue: 0,0:00:42.99,0:00:48.76,Sub,,0,0,0,,Paying separately costs seven hundred ninety-three thousand gas across ten transactions.
+Dialogue: 0,0:00:48.80,0:00:52.65,Sub,,0,0,0,,Aggregate by payee: one transaction, same fifty-nine units,
+Dialogue: 0,0:00:52.69,0:00:54.76,Sub,,0,0,0,,one hundred thirty thousand gas.
+Dialogue: 0,0:00:54.80,0:00:57.27,Sub,,0,0,0,,Saved: eighty-three point six percent.
+Dialogue: 0,0:00:58.00,0:00:59.99,Sub,,0,0,0,,Timing matters as much as netting.
+Dialogue: 0,0:01:00.03,0:01:01.84,Sub,,0,0,0,,The scheduler weighs gas price,
+Dialogue: 0,0:01:01.88,0:01:04.28,Sub,,0,0,0,,arrivals and outstanding budget together.
+Dialogue: 0,0:01:04.32,0:01:06.01,Sub,,0,0,0,,Under a tight sixty-unit cap,
+Dialogue: 0,0:01:06.05,0:01:09.94,Sub,,0,0,0,,liquidity-aware waiting completes ninety-two percent of purchases.
+Dialogue: 0,0:01:09.98,0:01:11.38,Sub,,0,0,0,,Without it: fifty-three.
+Dialogue: 0,0:01:12.00,0:01:13.45,Sub,,0,0,0,,Now the costly failure.
+Dialogue: 0,0:01:13.50,0:01:17.03,Sub,,0,0,0,,Cut the gateway after delivery, before the chain write.
+Dialogue: 0,0:01:17.07,0:01:19.69,Sub,,0,0,0,,Payment stays uncertain, budget reserved.
+Dialogue: 0,0:01:19.73,0:01:22.42,Sub,,0,0,0,,Restart replays the same transaction once.
+Dialogue: 0,0:01:23.00,0:01:26.19,Sub,,0,0,0,,Ten purchases, two providers, one settlement.
+Dialogue: 0,0:01:26.23,0:01:28.27,Sub,,0,0,0,,Four books agree: fifty-nine.
+Dialogue: 0,0:01:28.31,0:01:29.49,Sub,,0,0,0,,Difference: zero.

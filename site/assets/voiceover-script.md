@@ -1,13 +1,15 @@
-# 90-second voiceover script
+# 75-second voiceover script (implementability cut)
 
-Voice: **en-US-AvaNeural** (English, female). One continuous track `narration-90s.mp3`, 90.0 s exactly, aligned to the seven scenes of `demo.html`.
+Voice: **en-US-AvaNeural** (English, female). One continuous track `narration-75s.mp3`, 75.0 s exactly, aligned to the seven scenes of `demo.html`.
 
 | Time | Scene | Narration |
 |---|---|---|
-| 00:00–00:10 | 01 · Mandate | Meet Maya, an AI agent. Her owner signs a mandate: one hundred cap, fifteen per purchase, two providers. EIP-191 signed, not stored. |
-| 00:10–00:26 | 02 · Authorize | Maya buys as she works: seven data calls at two, three compute calls at fifteen — fifty-nine total. Each intent is checked against the mandate and reserved atomically with an idempotency key. Replay it: existing record, no second charge. |
-| 00:26–00:42 | 03 · Prove | Before executing, the gateway checks the provider's signed quote. After executing, the provider signs a receipt bound to the intent digest. Only a matching delivered receipt becomes payable. Forged receipts are rejected on the spot. |
-| 00:42–00:58 | 04 · Net | Now settlement. Paying separately costs seven hundred ninety-three thousand gas across ten transactions. Aggregate by payee: one transaction, same fifty-nine units, one hundred thirty thousand gas. Saved: eighty-three point six percent. |
-| 00:58–01:12 | 05 · Schedule | Timing matters as much as netting. The scheduler weighs gas price, arrivals and outstanding budget together. Under a tight sixty-unit cap, liquidity-aware waiting completes ninety-two percent of purchases. Without it: fifty-three. |
-| 01:12–01:23 | 06 · Recover | Now the costly failure. Cut the gateway after delivery, before the chain write. Payment stays uncertain, budget reserved. Restart replays the same transaction once. |
-| 01:23–01:30 | 07 · Reconcile | Ten purchases, two providers, one settlement. Four books agree: fifty-nine. Difference: zero. |
+| 00:00–00:08 | 01 · Mandate | This is live code, not a slide: the owner signs a real EIP-191 mandate, scoped to one agent, one cap, two providers. |
+| 00:08–00:18 | 02 · Authorize | Ten signed intents hit the real gateway: policy-checked, then reserved atomically in SQLite. Replaying one returns the existing record, so there is no second charge. |
+| 00:18–00:30 | 03 · Prove | Providers return receipts signed over each intent digest. A forged receipt is rejected by the verifier on the spot; only verified deliveries become payable. |
+| 00:30–00:42 | 04 · Net | On a real EVM: ten settlements cost 793,606 gas. One aggregated batch settles 59 for 130,359 — 83.6% saved. |
+| 00:42–00:54 | 05 · Schedule | The scheduler runs thirty paired bursty traces: 92.4% completion under a sixty-unit cap, versus 53.5% without liquidity awareness. |
+| 00:54–01:06 | 06 · Recover | We actually kill the gateway after delivery, before the chain write. Restart recovers from persisted evidence and replays the same transaction exactly once. |
+| 01:06–01:15 | 07 · Reconcile | Owner, ledger, chain events and provider credits all read fifty-nine. Difference: zero. Every number here comes from code in this repository. |
+
+Narration leads with what is running and what was measured (live code, real EVM, 30-trace scheduler, crash recovery, four-book reconciliation); the generic workflow is left to the preceding slides.

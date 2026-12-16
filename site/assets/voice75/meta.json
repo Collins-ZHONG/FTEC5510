@@ -1,0 +1,51 @@
+[
+  {
+    "id": "s1",
+    "slot": 8.0,
+    "dur": 7.56,
+    "rate": 29,
+    "text": "This is live code, not a slide: the owner signs a real EIP-191 mandate, scoped to one agent, one cap, two providers."
+  },
+  {
+    "id": "s2",
+    "slot": 10.0,
+    "dur": 9.6,
+    "rate": 18,
+    "text": "Ten signed intents hit the real gateway: policy-checked, then reserved atomically in SQLite. Replaying one returns the existing record, so there is no second charge."
+  },
+  {
+    "id": "s3",
+    "slot": 12.0,
+    "dur": 10.416,
+    "rate": 0,
+    "text": "Providers return receipts signed over each intent digest. A forged receipt is rejected by the verifier on the spot; only verified deliveries become payable."
+  },
+  {
+    "id": "s4",
+    "slot": 12.0,
+    "dur": 11.52,
+    "rate": 30,
+    "text": "On a real EVM: ten settlements cost 793,606 gas. One aggregated batch settles 59 for 130,359 \u2014 83.6% saved."
+  },
+  {
+    "id": "s5",
+    "slot": 12.0,
+    "dur": 11.496,
+    "rate": 4,
+    "text": "The scheduler runs thirty paired bursty traces: 92.4% completion under a sixty-unit cap, versus 53.5% without liquidity awareness."
+  },
+  {
+    "id": "s6",
+    "slot": 12.0,
+    "dur": 10.152,
+    "rate": 0,
+    "text": "We actually kill the gateway after delivery, before the chain write. Restart recovers from persisted evidence and replays the same transaction exactly once."
+  },
+  {
+    "id": "s7",
+    "slot": 9.0,
+    "dur": 8.544,
+    "rate": 18,
+    "text": "Owner, ledger, chain events and provider credits all read fifty-nine. Difference: zero. Every number here comes from code in this repository."
+  }
+]

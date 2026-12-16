@@ -1,18 +1,22 @@
 # FTEC5510
 
-## 演示网站（90 秒交互 Demo · 沙盒 · 英文配音）
+## 演示网站（75 秒交互 Demo · 沙盒 · 英文配音）
 
-`site/` 是一套零依赖的静态网站：首页讲清四项保证与架构、内嵌带英文女声配音的 90 秒交互 Demo，并提供可反复点击完成交易的沙盒页。
+`site/` 是一套零依赖的静态网站：首页讲清四项保证与架构、内嵌带英文女声配音的 75 秒交互 Demo，并提供可反复点击完成交易的沙盒页。
 
 ```bash
-python3 -m http.server 8000 --directory site
-# 打开 http://localhost:8000
+python3 scripts/live_server.py 8000
+# 打开 http://localhost:8000/demo.html
 ```
 
-- `site/index.html`：首页（保证、架构、90s Demo、证据表）
-- `site/demo.html`：90 秒七场景交互演示，含 `Voice: On/Off` 与同步配音
+`scripts/live_server.py` 同时托管 `site/` 并提供 `/api/*` 实时后端：demo 的 7 个场景分别调用真实 EIP-191 签名与 SQLite 账本、签名 Mock 服务、Py-EVM 合约结算、30-seed 调度模拟、崩溃恢复与四本账对账；页面右上角显示 `LIVE · Py-EVM`。仅用静态服务器打开 `demo.html` 会显示 `LIVE error`。
+
+- `site/index.html`：首页（保证、架构、75s Demo、证据表）
+- `site/demo.html`：75 秒七场景实时交互演示（真实后端），含 `Voice: On/Off` 与同步配音
+- `site/video.html`：75 秒视频版（烧录字幕、可按 7 个场景章节跳转）+ 逐场景介绍与后端调用说明；首页 hero 与 Live demo 区均有入口
+- `scripts/live_server.py`：实时后端（Flask + 真实 `core/`、`contracts/`、`experiments/` 代码）
 - `site/sandbox.html`：自己点鼠标完成交易（授权 → 预留 → 回执 → 净额结算 → 对账），可连续多笔
-- `site/assets/narration-90s.mp3`：90.0 秒英文女声配音（en-US-AvaNeural）
+- `site/assets/narration-75s.mp3`：75.0 秒英文女声配音（en-US-AvaNeural）
 
 详见 [site/README.md](site/README.md)。
 

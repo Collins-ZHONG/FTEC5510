@@ -1,0 +1,7 @@
+file '/workspace/FTEC5510/site/assets/voice75/seg_s1.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s2.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s3.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s4.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s5.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s6.wav'
+file '/workspace/FTEC5510/site/assets/voice75/seg_s7.wav'
