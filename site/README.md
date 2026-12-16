@@ -57,3 +57,9 @@ Completed runs stay in the page’s history table (session only; nothing is pers
 All figures on the site come from committed artefacts: `outputs/v3_m2/gas/gas_comparison.json`, `outputs/v3_m2/ten_purchase.json`, `outputs/strategy_summary.json`, `outputs/v3_m4/summary.json`, `outputs/v3_m1_summary.json`, `outputs/interim_summary.json`. When served by `scripts/live_server.py`, the 7-scene demo executes the real Python gateway, ledger, scheduler and contracts; the sandbox page stays a client-side simulation. Gas figures are Py-EVM estimates; scheduling numbers are event-simulation results over 30 paired seeds.
 
 - `video.html` — 75s video walkthrough page: captioned player with 7 clickable scene chapters, written intro, and a scene → backend-call table.
+
+## Implementation-plan demo (80s, captions, no voiceover)
+
+- `demo80.html` + `scripts/demo80_server.py` — three fixed purchases (Data 2, Compute 15, Data 2 = 19), tamper probe, lost-response recovery, one window (Data 4 / Compute 15), replay rejection and four-book reconciliation, all against real SQLite + Py-EVM.
+- Run: `python3 scripts/demo80_server.py 8001` → `http://localhost:8001/demo80.html`
+- Video: `assets/demo-80s-subtitled.mp4` (80s, burned-in captions, no audio), `assets/demo-80s.mp4`, `assets/demo-80s-en.srt` / `.ass`.

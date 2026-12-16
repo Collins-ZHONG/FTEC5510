@@ -150,3 +150,15 @@ SOLCX_BINARY_PATH="$(pwd)/.solcx" .venv/bin/python scripts/check_environment.py
 .venv/bin/python -m experiments.bench_gas
 .venv/bin/python -m experiments.run_check
 ```
+
+## 规划版演示（80 秒 · 加字幕 · 无配音）
+
+按 `DEMO_IMPLEMENTATION_PLAN.md` 的三笔固定购买与三个安全场景制作：
+
+```bash
+python3 scripts/demo80_server.py 8001
+# 打开 http://localhost:8001/demo80.html
+```
+
+- 视频：`site/assets/demo-80s-subtitled.mp4`（80 秒，1280×720，烧录英文字幕，无音轨），无字幕版 `demo-80s.mp4`，字幕 `demo-80s-en.srt` / `.ass`
+- 场景：Data 2 + Compute 15 + Data 2 = 19 → 篡改探测被拒绝 → Provider 已执行但响应丢失、按 intent_id 恢复且只执行一次 → LSM-Adaptive 选中三笔并按收款方清分（Data 4、Compute 15）本地 Py-EVM 结算 → 同 window_id 重放被合约 revert → 四本账对账 Δ 0.00

@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:03,000
+Three fixed purchases: Data 2, Compute 15, Data 2 — total 19.
+
+2
+00:00:03,000 --> 00:00:06,500
+The owner signs an EIP-191 mandate for a 20-unit session,
+
+3
+00:00:06,500 --> 00:00:09,900
+15 per purchase, bound to one agent and two providers.
+
+4
+00:00:10,000 --> 00:00:14,500
+Each purchase gets a provider-signed quote and an agent-signed intent.
+
+5
+00:00:14,500 --> 00:00:18,500
+All three pass the policy guard and are reserved in one SQLite transaction:
+
+6
+00:00:18,500 --> 00:00:21,900
+19 locked, 1 left in the cap.
+
+7
+00:00:22,000 --> 00:00:25,800
+Providers return receipts bound to the intent digest.
+
+8
+00:00:25,800 --> 00:00:29,800
+Only verified deliveries become Payable: purchases 01 and 02 — 17.00.
+
+9
+00:00:29,800 --> 00:00:32,900
+Purchase 03 is still reserved.
+
+10
+00:00:33,000 --> 00:00:36,500
+Tamper probe: the quote and intent are signed for 2.00,
+
+11
+00:00:36,500 --> 00:00:39,500
+then the provider is asked to execute with changed parameters.
+
+12
+00:00:39,500 --> 00:00:42,300
+The digest mismatch is rejected — the probe never enters the main ledger.
+
+13
+00:00:42,300 --> 00:00:44,950
+Ledger unchanged: 19.00 still locked.
+
+14
+00:00:45,000 --> 00:00:48,200
+Lost response: the provider persists its signed receipt,
+
+15
+00:00:48,200 --> 00:00:51,000
+but the gateway never hears back. Purchase 03 stays uncertain.
+
+16
+00:00:51,000 --> 00:00:53,600
+Recovery reads the persisted receipt by intent id and verifies it.
+
+17
+00:00:53,600 --> 00:00:55,700
+Purchase 03 becomes Payable; a second recovery is a no-op.
+
+18
+00:00:55,700 --> 00:00:56,950
+The provider executed exactly once.
+
+19
+00:00:57,000 --> 00:01:00,400
+LSM-Adaptive selects all three under liquidity pressure.
+
+20
+00:01:00,400 --> 00:01:03,600
+M2 nets by payee into one window: Data 4, Compute 15, total 19.
+
+21
+00:01:03,600 --> 00:01:05,900
+One transaction settles the window on the local Py-EVM.
+
+22
+00:01:05,900 --> 00:01:07,950
+Measured gas: 135,159. All three purchases are Settled.
+
+23
+00:01:08,000 --> 00:01:11,200
+Replay: the same window id is submitted again.
+
+24
+00:01:11,200 --> 00:01:14,000
+The contract reverts the repeated batch; no balance moves.
+
+25
+00:01:14,000 --> 00:01:16,300
+Four books agree at 19.00: ledger, owner debit, chain spend,
+
+26
+00:01:16,300 --> 00:01:18,000
+and provider credits — Data 4, Compute 15.
+
+27
+00:01:18,000 --> 00:01:19,950
+Difference: zero. Local Py-EVM, mock providers, simulated balances.
+

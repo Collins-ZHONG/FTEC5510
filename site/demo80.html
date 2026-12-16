@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three purchases. Three attacks. One window. — 80s implementation demo</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#070D17; --panel:#0D1728; --panel2:#111F33;
+  --line:rgba(147,178,214,.16); --line2:rgba(147,178,214,.28);
+  --text:#E9F0F8; --muted:#8CA0B8; --dim:#5F7288;
+  --cyan:#4FD1C5; --blue:#5AA9FF; --amber:#F6C453; --red:#FF6B6B; --green:#58D68D; --violet:#B794F4;
+  --mono:"JetBrains Mono","SF Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Inter","Helvetica Neue",-apple-system,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;}
+#app{display:grid;grid-template-rows:56px 1fr 34px 92px;height:100vh;background:
+  radial-gradient(900px 500px at 18% -10%,rgba(79,209,197,.10),transparent 60%),
+  radial-gradient(800px 480px at 100% 110%,rgba(90,169,255,.10),transparent 60%),var(--bg);}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.logo{width:26px;height:26px;border-radius:7px;border:1px solid rgba(79,209,197,.6);position:relative;background:rgba(79,209,197,.08);flex:0 0 26px;}
+.logo:before,.logo:after{content:"";position:absolute;background:var(--cyan);border-radius:50%;}
+.logo:before{width:6px;height:6px;left:4px;top:5px;}
+.logo:after{width:6px;height:6px;right:4px;bottom:5px;}
+.brand .t{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.25;white-space:nowrap;}
+.brand .t b{display:block;color:var(--text);letter-spacing:.09em;font-weight:650;font-size:11.5px;}
+.headline{font-size:11.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;}
+.headline b{color:var(--text);font-weight:600;}
+.controls{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em;margin-left:2px;}
+.clock b{color:var(--text);font-weight:600;}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.05em;padding:4px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;}
+.badge.ok{border-color:rgba(88,214,141,.55);color:var(--green);background:rgba(88,214,141,.08);}
+.badge.warn{border-color:rgba(246,196,83,.6);color:var(--amber);background:rgba(246,196,83,.08);}
+.badge.bad{border-color:rgba(255,107,107,.6);color:var(--red);background:rgba(255,107,107,.08);}
+.badge.info{border-color:rgba(90,169,255,.55);color:#A9D1FF;background:rgba(90,169,255,.08);}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer;transition:.18s;}
+.btn:hover{border-color:rgba(79,209,197,.6);background:rgba(79,209,197,.08);}
+.btn.primary{background:linear-gradient(180deg,rgba(79,209,197,.24),rgba(79,209,197,.10));border-color:rgba(79,209,197,.65);color:#D9FBF7;}
+
+main{display:grid;grid-template-columns:1fr 438px;gap:16px;padding:14px 22px 0;overflow:hidden;}
+.left{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.card{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.012));overflow:hidden;}
+.cardhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);font-weight:600;padding:7px 14px;border-bottom:1px solid var(--line);}
+tbody td{padding:13px 14px;border-bottom:1px solid rgba(147,178,214,.09);font-size:12.5px;color:#C6D4E4;vertical-align:middle;}
+tbody tr:last-child td{border-bottom:0;}
+td.id{font-family:var(--mono);font-size:11px;color:var(--dim);width:38px;}
+td.svc b{color:var(--text);font-weight:600;}
+td.svc span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:2px;}
+td.amt{font-family:var(--mono);font-size:13px;color:var(--text);font-weight:600;}
+td.ev{font-family:var(--mono);font-size:10.5px;color:var(--muted);}
+.st{display:inline-block;font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);min-width:72px;text-align:center;transition:.25s;}
+.st.reserved{border-color:rgba(90,169,255,.55);color:#A9D1FF;background:rgba(90,169,255,.08);}
+.st.payable{border-color:rgba(246,196,83,.6);color:var(--amber);background:rgba(246,196,83,.08);}
+.st.uncertain{border-color:rgba(246,196,83,.6);color:var(--amber);background:rgba(246,196,83,.14);}
+.st.settled{border-color:rgba(88,214,141,.6);color:var(--green);background:rgba(88,214,141,.1);}
+.sumrow{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(255,255,255,.015);}
+.sumrow>div{padding:12px 14px;border-right:1px solid var(--line);}
+.sumrow>div:last-child{border-right:0;}
+.sumrow b{display:block;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.01em;}
+.sumrow b.cy{color:var(--cyan);} .sumrow b.am{color:var(--amber);} .sumrow b.gr{color:var(--green);}
+.sumrow span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+.probe{display:grid;grid-template-columns:118px 1fr 112px;align-items:center;gap:12px;padding:14px 14px;border-bottom:1px solid rgba(147,178,214,.09);}
+.probe:last-child{border-bottom:0;}
+.probe .pt{font-size:12.5px;font-weight:650;color:var(--text);}
+.probe .ps{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pb{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--dim);text-align:center;white-space:nowrap;}
+.pb.bad{border-color:rgba(255,107,107,.6);color:var(--red);background:rgba(255,107,107,.08);}
+.pb.ok{border-color:rgba(88,214,141,.6);color:var(--green);background:rgba(88,214,141,.08);}
+.pb.warn{border-color:rgba(246,196,83,.6);color:var(--amber);background:rgba(246,196,83,.08);}
+
+.right{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));padding:20px 22px;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+.kick{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:650;}
+.right h2{font-size:26px;line-height:1.17;letter-spacing:-.02em;margin:10px 0 10px;font-weight:720;}
+.desc{font-size:13px;line-height:1.62;color:#B8C8DA;margin:0 0 12px;}
+.metrics{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px;}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 11px;border-bottom:1px solid rgba(147,178,214,.1);font-size:11.5px;}
+.mrow:last-child{border-bottom:0;}
+.mrow .ml{color:var(--muted);white-space:nowrap;}
+.mrow .mv{font-family:var(--mono);font-size:11.5px;color:var(--text);text-align:right;line-height:1.35;}
+.mrow .mv.ok{color:var(--green);} .mrow .mv.bad{color:var(--red);} .mrow .mv.warn{color:var(--amber);} .mrow .mv.cy{color:var(--cyan);}
+.path{margin-top:auto;font-family:var(--mono);font-size:10px;color:#9FE8E0;border:1px solid rgba(79,209,197,.28);background:rgba(79,209,197,.05);border-radius:7px;padding:7px 10px;line-height:1.45;}
+
+.timeline{display:flex;gap:6px;padding:4px 22px 0;align-items:center;}
+.seg{flex:1;height:22px;border-radius:5px;background:rgba(255,255,255,.05);position:relative;overflow:hidden;}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(79,209,197,.85),rgba(90,169,255,.75));border-radius:5px;}
+.seg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:rgba(233,240,248,.62);white-space:nowrap;z-index:1;}
+.subreserve{pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <span class="logo"></span>
+      <span class="t"><b>Agent Payment Rails</b>implementation demo · plan baseline</span>
+    </div>
+    <div class="headline"><b>3 purchases · 19.00</b> · Data 2 + Compute 15 + Data 2</div>
+    <div class="controls">
+      <span class="badge" id="liveBadge">Connecting…</span>
+      <span class="badge" title="Local demo only">local Py-EVM · mock · simulated</span>
+      <div class="clock"><b id="clockNow">00:00</b> / 01:20</div>
+      <button class="btn" id="btnPlay">Play 80s</button>
+      <button class="btn" id="btnReset">Replay</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="card">
+        <div class="cardhead"><span>Payments · mandate-plan-01</span><span class="badge" id="capBadge">cap 20 · per-tx 15</span></div>
+        <table>
+          <thead><tr><th>#</th><th>Service</th><th>Amount</th><th>Evidence</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td class="id">01</td><td class="svc"><b>Data</b><span>MockDataProvider</span></td><td class="amt">2.00</td><td class="ev" id="ev1">—</td><td><span class="st" id="st1">Draft</span></td></tr>
+            <tr><td class="id">02</td><td class="svc"><b>Compute</b><span>MockComputeProvider</span></td><td class="amt">15.00</td><td class="ev" id="ev2">—</td><td><span class="st" id="st2">Draft</span></td></tr>
+            <tr><td class="id">03</td><td class="svc"><b>Data</b><span>MockDataProvider</span></td><td class="amt">2.00</td><td class="ev" id="ev3">—</td><td><span class="st" id="st3">Draft</span></td></tr>
+          </tbody>
+        </table>
+        <div class="sumrow">
+          <div><b id="sumLocked">0.00</b><span>locked / reserved</span></div>
+          <div><b class="am" id="sumPayable">0.00</b><span>payable</span></div>
+          <div><b class="gr" id="sumSettled">0.00</b><span>settled</span></div>
+          <div><b class="cy" id="sumRemain">20.00</b><span>remaining / 20</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="probeCard">
+        <div class="cardhead"><span>Security controls · required</span><span class="badge" id="probeCount">0 / 3 exercised</span></div>
+        <div class="probe"><div class="pt">Tamper probe</div><div class="ps" id="ps1">signed for 2.00 · asked to execute changed params</div><span class="pb" id="pb1">IDLE</span></div>
+        <div class="probe"><div class="pt">Lost response</div><div class="ps" id="ps2">provider delivered · gateway lost the response</div><span class="pb" id="pb2">IDLE</span></div>
+        <div class="probe"><div class="pt">Window replay</div><div class="ps" id="ps3">same window_id submitted again after settlement</div><span class="pb" id="pb3">IDLE</span></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="kick" id="kick">SCENE 01 / 07</div>
+      <h2 id="title">Three fixed purchases, one signed mandate.</h2>
+      <p class="desc" id="desc"></p>
+      <div class="metrics" id="metrics"></div>
+      <div class="path" id="path"></div>
+    </aside>
+  </main>
+
+  <div class="timeline" id="timeline"></div>
+  <div class="subreserve"></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var qsa = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+
+  var NS = 80;
+  var scenes = [
+    {t:0,  dur:10, kicker:'Scene 01 · Scenario & mandate', short:'Mandate', title:'Three fixed purchases, one signed mandate.',
+     desc:'The owner signs an EIP-191 mandate for a 20-unit session with a 15 per-purchase limit, bound to one agent and two approved providers. The workload is fixed: Data 2, Compute 15, Data 2 — 19 in total.',
+     path:'core/crypto.py · LedgerDB.register_mandate · EIP-191',
+     auto:[{at:1.8, run:doMandate}]},
+    {t:10, dur:12, kicker:'Scene 02 · Quote → intent → reserve', title:'Quotes, signed intents, one atomic reservation.',
+     desc:'Each purchase gets a provider-signed quote and an agent-signed intent. All three pass the policy guard and are reserved in one SQLite write transaction: 19 locked, 1 left in the cap.',
+     path:'core/ledger_db.py · admit_and_reserve · SQLite WAL',
+     auto:[{at:1.8, run:doAuthorize}]},
+    {t:22, dur:11, kicker:'Scene 03 · Normal payment & evidence', title:'Only a signed receipt becomes Payable.',
+     desc:'Providers execute and return receipts bound to the intent digest. The gateway verifies each signature: purchases 01 and 02 move to Payable (17.00); purchase 03 is still reserved.',
+     path:'services/mock_services.py · record_verified_receipt',
+     auto:[{at:3.8, run:doDeliver}]},
+    {t:33, dur:12, kicker:'Scene 04 · Control 1 — tampering', title:'Tamper probe: signed for 2, executed as something else.',
+     desc:'A probe quote and intent are signed for the original parameters, then the provider is asked to execute with changed ones. The digest mismatch is rejected; the probe never enters the main ledger.',
+     path:'services/mock_services.py · execute_signed() · digest_json',
+     auto:[{at:6.6, run:doTamper}]},
+    {t:45, dur:12, kicker:'Scene 05 · Control 2 — lost response', title:'The provider delivered. The gateway never heard back.',
+     desc:'The provider persists its signed receipt before the response is lost. Purchase 03 stays DeliveryUncertain with budget still locked. Recovery queries the provider by intent_id, verifies the receipt and retries idempotently.',
+     path:'core/recovery.py · recover_delivery() · mock_services.get_status()',
+     auto:[{at:1.8, run:doLose},{at:8.8, run:doRecover}]},
+    {t:57, dur:11, kicker:'Scene 06 · Net & settle', title:'One window: Data 4, Compute 15, settled on local Py-EVM.',
+     desc:'LSM-Adaptive selects all three under liquidity pressure (19 of 20 outstanding). M2 nets by payee into one window — Data 4, Compute 15, total 19 — and settles it in one on-chain transaction.',
+     path:'core/scheduled_settlement.py · SettlementLedger.sol · Py-EVM',
+     auto:[{at:3.4, run:doSettle}]},
+    {t:68, dur:12, kicker:'Scene 07 · Replay blocked & reconciliation', title:'Replay blocked. Four books close at Δ 0.00.',
+     desc:'The same window_id is submitted again: the contract rejects the repeated batch and every balance is unchanged. Ledger, owner debit, chain spend and provider credits all read 19.00 — difference zero.',
+     path:'contracts/SettlementLedger.sol · get_mandate_summary() · balances()',
+     auto:[{at:3.6, run:doReplay},{at:6.6, run:doReconcile}]}
+  ];
+
+  var elapsed = 0, sceneIdx = -1, playing = false, lastTs = 0, fired = {};
+  var liveReady = null;
+  var api = function(path){
+    return fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false, error:'HTTP '+r.status}; }).then(function(j){
+        if(!r.ok || !j.ok) throw new Error(j.error || ('HTTP '+r.status));
+        return j.data;
+      });});
+  };
+  function toast(msg, bad){
+    console.log((bad?'ERR ':'')+msg);
+  }
+  function startLive(){
+    liveReady = api('/api/session/start').then(function(d){
+      var b=$('liveBadge'); b.textContent='LIVE · Py-EVM'; b.className='badge ok';
+      return d;
+    }).catch(function(e){
+      var b=$('liveBadge'); b.textContent='LIVE error'; b.className='badge bad';
+      toast(e.message, true); throw e;
+    });
+    liveReady.catch(function(){});
+    return liveReady;
+  }
+  function fmt(n){ return Number(n).toFixed(2); }
+  function shortHash(h){ return h ? h.slice(0,10)+'…'+h.slice(-6) : ''; }
+  function shortHex(h){ return h ? h.slice(0,12)+'…' : ''; }
+
+  function setState(i, state){
+    var el=$('st'+i);
+    var map={Reserved:'reserved',Payable:'payable',DeliveryUncertain:'uncertain',Settled:'settled',Draft:'',Batched:'reserved',Submitted:'reserved'};
+    el.textContent=state;
+    el.className='st '+(map[state]||'');
+  }
+  function setEv(i, txt){ $('ev'+i).textContent = txt; }
+  function setSums(locked, payable, settled, remain){
+    $('sumLocked').textContent=fmt(locked);
+    $('sumPayable').textContent=fmt(payable);
+    $('sumSettled').textContent=fmt(settled);
+    $('sumRemain').textContent=fmt(remain);
+  }
+  function renderPayments(pays){
+    for(var i=0;i<pays.length;i++){
+      var p=pays[i];
+      var idx=parseInt(p.intent_id.replace('intent-plan-',''),10);
+      setState(idx, p.state);
+      if(p.receipt_id) setEv(idx, p.receipt_id);
+    }
+  }
+  function metrics(rows){
+    var html='';
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      html += '<div class="mrow"><span class="ml">'+r[0]+'</span><span class="mv '+(r[2]||'')+'">'+r[1]+'</span></div>';
+    }
+    $('metrics').innerHTML=html;
+  }
+  function probe(n, status, cls, sub){
+    $('pb'+n).textContent=status;
+    $('pb'+n).className='pb '+(cls||'');
+    if(sub) $('ps'+n).textContent=sub;
+  }
+  function probeCount(){
+    var n=0; for(var i=1;i<=3;i++){ if($('pb'+i).className.indexOf('IDLE')<0 && $('pb'+i).textContent!=='IDLE') n++; }
+    $('probeCount').textContent = n+' / 3 exercised';
+    $('probeCount').className = 'badge '+(n===3?'ok':'');
+  }
+
+  // ---------- scene actions (all real backend calls) ----------
+  function doMandate(){
+    liveReady.then(function(){ return api('/api/mandate'); }).then(function(d){
+      $('capBadge').textContent='cap '+d.session_cap+' · per-tx '+d.max_per_tx;
+      metrics([
+        ['Mandate', d.mandate_id],
+        ['Owner', d.owner_short],
+        ['Session cap', fmt(d.session_cap)+' · per-tx '+d.max_per_tx],
+        ['Signature', 'EIP-191 · '+(d.signature||'').slice(0,10)+'…'],
+        ['Endpoints', d.endpoints.join(' · ')],
+        ['Contract', shortHash(d.contract)]
+      ]);
+      setSums(0,0,0,d.session_cap);
+    }).catch(function(e){ toast('mandate: '+e.message,true); });
+  }
+  function doAuthorize(){
+    liveReady.then(function(){ return api('/api/authorize'); }).then(function(d){
+      renderPayments(d.payments);
+      for(var i=1;i<=3;i++){ $('ev'+i).textContent='idem-plan-'+i; }
+      setSums(d.reserved_total, 0, 0, d.remaining);
+      metrics([
+        ['Quotes signed', '3 · provider-bound'],
+        ['Intents admitted', d.admitted+' / 3'],
+        ['Reserved (atomic)', fmt(d.reserved_total)],
+        ['Remaining in cap', fmt(d.remaining)+' / '+d.session_cap],
+        ['Ledger states', JSON.stringify(d.states).replace(/[{}"]/g,'').replace(/:/g,': ')]
+      ]);
+    }).catch(function(e){ toast('authorize: '+e.message,true); });
+  }
+  function doDeliver(){
+    liveReady.then(function(){ return api('/api/deliver'); }).then(function(d){
+      renderPayments(d.payments);
+      setSums(19, d.payable_total, 0, 1);
+      metrics([
+        ['Receipts verified', d.results.length+' / 3'],
+        ['Payable now', fmt(d.payable_total)],
+        ['Still reserved', '2.00 · purchase 03'],
+        ['Receipt 01', d.results[0].receipt_id],
+        ['Receipt 02', d.results[1].receipt_id]
+      ]);
+      setEv(1,'receipt-intent-plan-01'); setEv(2,'receipt-intent-plan-02');
+    }).catch(function(e){ toast('deliver: '+e.message,true); });
+  }
+  function doTamper(){
+    liveReady.then(function(){ return api('/api/tamper'); }).then(function(d){
+      if(d.rejected){
+        probe(1,'REJECTED','bad','signed for 2.00 · sent '+JSON.stringify(d.attempted_params)+' → '+d.reason);
+      } else { probe(1,'ACCEPTED','warn','unexpected acceptance'); }
+      probeCount();
+      metrics([
+        ['Signed amount', fmt(d.signed_amount)],
+        ['Original params', JSON.stringify(d.original_params)],
+        ['Attempted params', JSON.stringify(d.attempted_params), 'warn'],
+        ['Provider verdict', d.rejected?'REJECTED — '+d.reason:'ACCEPTED', d.rejected?'bad':'warn'],
+        ['Probe in main ledger?', d.in_ledger?'YES':'NO — 3 rows unchanged', d.in_ledger?'bad':'ok'],
+        ['Ledger state', '17.00 payable · 19.00 locked']
+      ]);
+    }).catch(function(e){ toast('tamper: '+e.message,true); });
+  }
+  function doLose(){
+    liveReady.then(function(){ return api('/api/lose'); }).then(function(d){
+      renderPayments(d.payments);
+      setSums(19, 17, 0, 1);
+      probe(2,'UNCERTAIN','warn','provider receipt persisted · gateway response lost');
+      probeCount();
+      metrics([
+        ['Gateway error', d.error, 'warn'],
+        ['Provider receipt persisted', d.provider_persisted?'YES':'NO', d.provider_persisted?'ok':'bad'],
+        ['Payment 03 state', d.payment.state, 'warn'],
+        ['Budget still locked', fmt(d.reserved_total)],
+        ['Provider results stored', String(d.provider_rows)]
+      ]);
+    }).catch(function(e){ toast('lose: '+e.message,true); });
+  }
+  function doRecover(){
+    liveReady.then(function(){ return api('/api/recover'); }).then(function(d){
+      renderPayments(d.payments);
+      setSums(19, d.payable_total, 0, 1);
+      probe(2,'RECOVERED','ok','same signed receipt re-read · second recovery is a no-op');
+      probeCount();
+      metrics([
+        ['Recovery #1', d.first.status+' · from persisted receipt', 'ok'],
+        ['Payment 03 state', d.state_first, 'ok'],
+        ['Recovery #2 (repeat)', d.state_after_repeat+' — '+d.repeat.status, 'ok'],
+        ['Provider executions', d.provider_rows+' → served once', d.served_once?'ok':'warn'],
+        ['Payable total', fmt(d.payable_total)+' / 19.00', 'ok']
+      ]);
+    }).catch(function(e){ toast('recover: '+e.message,true); });
+  }
+  function doSettle(){
+    liveReady.then(function(){ return api('/api/settle'); }).then(function(d){
+      renderPayments(d.payments);
+      setSums(0, 0, d.total_amount, 1);
+      var dataG=d.groups.filter(function(g){return g.amount===4;})[0]||d.groups[0];
+      metrics([
+        ['Scheduler decision', d.reason],
+        ['Selected', d.selected.length+' intents · target '+d.target_count],
+        ['Window', shortHex(d.window_id)+' · total '+fmt(d.total_amount)],
+        ['By payee', 'Data '+fmt(d.data_credited)+' · Compute '+fmt(d.compute_credited), 'cy'],
+        ['Tx', shortHash(d.tx_hash), 'ok'],
+        ['Local EVM gas', Number(d.gas_used).toLocaleString('en-US'), 'ok']
+      ]);
+      for(var i=1;i<=2;i++){ setEv(i,'verified · settled'); } setEv(3,'recovered · settled');
+    }).catch(function(e){ toast('settle: '+e.message,true); });
+  }
+  function doReplay(){
+    liveReady.then(function(){ return api('/api/replay'); }).then(function(d){
+      probe(3, d.reverted?'REVERTED':'ACCEPTED', d.reverted?'ok':'bad',
+            'same window_id · contract '+(d.reverted?'rejected "invalid or repeated batch"':'accepted'));
+      probeCount();
+      metrics([
+        ['Resubmitted window', shortHex(d.window_id)],
+        ['Contract status', 'reverted (status '+d.status+')', d.reverted?'ok':'bad'],
+        ['Reason', d.reason, 'ok'],
+        ['Owner balance', fmt(d.after.owner_debit===19?1:20-d.after.owner_debit)+' left · debit '+fmt(d.after.owner_debit)+' unchanged'],
+        ['Provider balances', 'Data '+fmt(d.after.provider_data)+' · Compute '+fmt(d.after.provider_compute), 'cy'],
+        ['Balances changed?', d.balances_unchanged?'NO — Δ 0 on all books':'YES', d.balances_unchanged?'ok':'bad']
+      ]);
+    }).catch(function(e){ toast('replay: '+e.message,true); });
+  }
+  function doReconcile(){
+    liveReady.then(function(){ return api('/api/reconcile'); }).then(function(d){
+      metrics([
+        ['Ledger settled', fmt(d.ledger_settled), 'ok'],
+        ['Owner debit', fmt(d.owner_debit), 'ok'],
+        ['Chain spent', fmt(d.onchain_spent), 'ok'],
+        ['Provider credits', fmt(d.provider_credit)+'  (Data '+fmt(d.provider_data)+' + Compute '+fmt(d.provider_compute)+')', 'ok'],
+        ['Four-party difference', 'Δ '+fmt(d.four_party_difference), 'ok'],
+        ['Controls', 'tamper blocked · recovered once · replay blocked', 'ok']
+      ]);
+      $('probeCount').textContent='3 / 3 exercised · Δ 0.00';
+      $('probeCount').className='badge ok';
+    }).catch(function(e){ toast('reconcile: '+e.message,true); });
+  }
+
+  // ---------- timeline ----------
+  var SCENE_SHORT=['Mandate','Reserve','Deliver','Tamper','Recovery','Settle','Reconcile'];
+  var tl=$('timeline');
+  scenes.forEach(function(s,i){
+    var d=document.createElement('div'); d.className='seg'; d.id='seg'+i;
+    d.innerHTML='<i id="segFill'+i+'"></i><span>'+SCENE_SHORT[i]+'</span>';
+    tl.appendChild(d);
+  });
+
+  function enterScene(i){
+    if(i===sceneIdx) return;
+    sceneIdx=i;
+    var s=scenes[i];
+    $('kick').textContent=s.kicker;
+    $('title').textContent=s.title;
+    $('desc').textContent=s.desc;
+    $('path').textContent=s.path;
+    for(var k=0;k<scenes.length;k++){ $('seg'+k).style.opacity = k===i?'1':'.55'; }
+  }
+  function updateClock(){
+    var t=Math.min(elapsed, NS);
+    var m=Math.floor(t/60), sec=Math.floor(t%60);
+    $('clockNow').textContent=('0'+m).slice(-2)+':'+('0'+sec).slice(-2);
+    for(var i=0;i<scenes.length;i++){
+      var s=scenes[i];
+      var p=Math.max(0, Math.min(1, (elapsed - s.t)/s.dur));
+      $('segFill'+i).style.width=(p*100).toFixed(1)+'%';
+    }
+  }
+  function tick(ts){
+    if(playing){
+      if(!lastTs) lastTs=ts;
+      elapsed += (ts-lastTs)/1000; lastTs=ts;
+      if(elapsed>=NS){ elapsed=NS; playing=false; $('btnPlay').textContent='Replay'; }
+      var idx=0;
+      for(var i=0;i<scenes.length;i++){ if(elapsed>=scenes[i].t) idx=i; }
+      enterScene(idx);
+      var s=scenes[idx];
+      for(var a=0;a<s.auto.length;a++){
+        var key=idx+'@'+s.auto[a].at;
+        if(!fired[key] && elapsed >= s.t + s.auto[a].at){
+          fired[key]=true;
+          (function(fn){ Promise.resolve().then(fn); })(s.auto[a].run);
+        }
+      }
+      updateClock();
+    } else { lastTs=0; }
+    requestAnimationFrame(tick);
+  }
+
+  function resetAll(autostart){
+    elapsed=0; sceneIdx=-1; fired={}; lastTs=0; playing=!!autostart;
+    $('btnPlay').textContent=playing?'Pause':'Play 80s';
+    $('capBadge').textContent='cap 20 · per-tx 15';
+    for(var i=1;i<=3;i++){ setState(i,'Draft'); setEv(i,'—'); }
+    setSums(0,0,0,20);
+    for(var p=1;p<=3;p++){ $('pb'+p).textContent='IDLE'; $('pb'+p).className='pb'; }
+    $('ps1').textContent='signed for 2.00 · asked to execute changed params';
+    $('ps2').textContent='provider delivered · gateway lost the response';
+    $('ps3').textContent='same window_id submitted again after settlement';
+    $('probeCount').textContent='0 / 3 exercised'; $('probeCount').className='badge';
+    startLive();
+    enterScene(0);
+    updateClock();
+  }
+
+  $('btnPlay').addEventListener('click', function(){
+    if(elapsed>=NS){ resetAll(true); return; }
+    playing=!playing; lastTs=0;
+    this.textContent = playing ? 'Pause' : 'Play 80s';
+  });
+  $('btnReset').addEventListener('click', function(){ resetAll(true); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.code==='Space' && document.activeElement.tagName!=='BUTTON'){ e.preventDefault(); $('btnPlay').click(); }
+  });
+
+  resetAll(false);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

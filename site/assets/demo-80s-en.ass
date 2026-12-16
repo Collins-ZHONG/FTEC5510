@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,DejaVu Sans,23,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,3,6,0,2,45,45,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.00,Sub,,0,0,0,,Three fixed purchases: Data 2, Compute 15, Data 2 — total 19.
+Dialogue: 0,0:00:03.00,0:00:06.50,Sub,,0,0,0,,The owner signs an EIP-191 mandate for a 20-unit session,
+Dialogue: 0,0:00:06.50,0:00:09.90,Sub,,0,0,0,,15 per purchase, bound to one agent and two providers.
+Dialogue: 0,0:00:10.00,0:00:14.50,Sub,,0,0,0,,Each purchase gets a provider-signed quote and an agent-signed intent.
+Dialogue: 0,0:00:14.50,0:00:18.50,Sub,,0,0,0,,All three pass the policy guard and are reserved in one SQLite transaction:
+Dialogue: 0,0:00:18.50,0:00:21.90,Sub,,0,0,0,,19 locked, 1 left in the cap.
+Dialogue: 0,0:00:22.00,0:00:25.80,Sub,,0,0,0,,Providers return receipts bound to the intent digest.
+Dialogue: 0,0:00:25.80,0:00:29.80,Sub,,0,0,0,,Only verified deliveries become Payable: purchases 01 and 02 — 17.00.
+Dialogue: 0,0:00:29.80,0:00:32.90,Sub,,0,0,0,,Purchase 03 is still reserved.
+Dialogue: 0,0:00:33.00,0:00:36.50,Sub,,0,0,0,,Tamper probe: the quote and intent are signed for 2.00,
+Dialogue: 0,0:00:36.50,0:00:39.50,Sub,,0,0,0,,then the provider is asked to execute with changed parameters.
+Dialogue: 0,0:00:39.50,0:00:42.30,Sub,,0,0,0,,The digest mismatch is rejected — the probe never enters the main ledger.
+Dialogue: 0,0:00:42.30,0:00:44.95,Sub,,0,0,0,,Ledger unchanged: 19.00 still locked.
+Dialogue: 0,0:00:45.00,0:00:48.20,Sub,,0,0,0,,Lost response: the provider persists its signed receipt,
+Dialogue: 0,0:00:48.20,0:00:51.00,Sub,,0,0,0,,but the gateway never hears back. Purchase 03 stays uncertain.
+Dialogue: 0,0:00:51.00,0:00:53.60,Sub,,0,0,0,,Recovery reads the persisted receipt by intent id and verifies it.
+Dialogue: 0,0:00:53.60,0:00:55.70,Sub,,0,0,0,,Purchase 03 becomes Payable; a second recovery is a no-op.
+Dialogue: 0,0:00:55.70,0:00:56.95,Sub,,0,0,0,,The provider executed exactly once.
+Dialogue: 0,0:00:57.00,0:01:00.40,Sub,,0,0,0,,LSM-Adaptive selects all three under liquidity pressure.
+Dialogue: 0,0:01:00.40,0:01:03.60,Sub,,0,0,0,,M2 nets by payee into one window: Data 4, Compute 15, total 19.
+Dialogue: 0,0:01:03.60,0:01:05.90,Sub,,0,0,0,,One transaction settles the window on the local Py-EVM.
+Dialogue: 0,0:01:05.90,0:01:07.95,Sub,,0,0,0,,Measured gas: 135,159. All three purchases are Settled.
+Dialogue: 0,0:01:08.00,0:01:11.20,Sub,,0,0,0,,Replay: the same window id is submitted again.
+Dialogue: 0,0:01:11.20,0:01:14.00,Sub,,0,0,0,,The contract reverts the repeated batch; no balance moves.
+Dialogue: 0,0:01:14.00,0:01:16.30,Sub,,0,0,0,,Four books agree at 19.00: ledger, owner debit, chain spend,
+Dialogue: 0,0:01:16.30,0:01:18.00,Sub,,0,0,0,,and provider credits — Data 4, Compute 15.
+Dialogue: 0,0:01:18.00,0:01:19.95,Sub,,0,0,0,,Difference: zero. Local Py-EVM, mock providers, simulated balances.
