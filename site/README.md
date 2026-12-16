@@ -34,7 +34,7 @@ python3 scripts/live_server.py 8000
 
 The header badge shows **LIVE · Py-EVM** when connected. Because every scene really settles a window, the live aggregate gas is measured per run (typically 130,359 vs the frozen 130,347 benchmark — calldata bytes differ slightly).
 
-`demo.html` needs the API; opening it via a plain static server shows **LIVE error**. The static sandbox page still works offline. `assets/demo-75s*.mp4` are recordings of the live demo timeline; `demo-90s*` is the earlier 90-second cut.
+`demo.html` needs the API; opening it via a plain static server shows **LIVE error**. The static sandbox page still works offline. `assets/demo-75s*.mp4` are recordings of the live demo timeline.
 
 ## The sandbox
 
