@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Payment Rails — FTEC5510 Group 18</title>
+<meta name="description" content="A payment rail for AI agents: signed mandates, evidence-gated authorization, payee-aggregated settlement, liquidity-aware scheduling and crash-safe reconciliation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap in">
+    <a class="brand" href="index.html">
+      <span class="logo"></span>
+      <span class="t"><b>Agent Payment Rails</b>FTEC5510 · Group 18</span>
+    </a>
+    <nav class="links">
+      <a href="#guarantees">Guarantees</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#demo">90s demo</a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+    <a class="gh" href="https://github.com/Collins-ZHONG/FTEC5510" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="pill"><i></i>Agent payment rail · signed, batched, reconciled</span>
+      <h1>One agent.<br><em>Ten purchases.</em><br>One settlement.</h1>
+      <p class="lead">Maya, an AI agent, buys as she works. Her owner signs a mandate — not a card, not an API key. Every intent is policy-checked and atomically reserved, only signed delivery evidence releases money, and ten purchases settle in one on-chain transaction that reconciles to the cent.</p>
+      <div class="ctas">
+        <a class="btn primary" href="sandbox.html">Try a transaction →</a>
+        <a class="btn" href="#demo">Watch the 90-second demo</a>
+      </div>
+      <div class="meta">Interactive · English voiceover (90s) · all numbers traceable to committed outputs</div>
+    </div>
+
+    <div class="herocard" aria-hidden="true">
+      <div class="hc-head">
+        <span class="k">Settlement window · w-m2-001</span>
+        <span class="badge ok">RECONCILED</span>
+      </div>
+      <div class="tilegrid">
+        <div class="ht">2.00</div><div class="ht">2.00</div><div class="ht">2.00</div><div class="ht">2.00</div><div class="ht">2.00</div>
+        <div class="ht">2.00</div><div class="ht">2.00</div><div class="ht">15.0</div><div class="ht">15.0</div><div class="ht">15.0</div>
+      </div>
+      <div class="hc-row"><span>Individual settlement · 10 tx</span><b>793,606 gas</b></div>
+      <div class="track ind"><i style="width:100%;">10 tx</i></div>
+      <div class="hc-row"><span>Payee-aggregated · 1 tx</span><b>130,347 gas</b></div>
+      <div class="track agg"><i>1 tx</i></div>
+      <div class="hc-foot">
+        <div class="hc-delta">−83.6%<small>gas on the same workload</small></div>
+        <div style="text-align:right;">
+          <div class="badge ok">Δ 0.00</div>
+          <div class="meta" style="margin-top:8px;">owner · ledger · chain · providers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap in">
+    <div class="stat"><div class="v cy">−83.6%</div><div class="l">gas saved at 10 purchases, 2 payees</div></div>
+    <div class="stat"><div class="v">1 tx</div><div class="l">instead of 10 — cost scales with payees, not purchases</div></div>
+    <div class="stat"><div class="v am">92.4%</div><div class="l">completion under a tight cap, vs 53.5% without liquidity awareness</div></div>
+    <div class="stat"><div class="v gr">Δ 0.00</div><div class="l">four-party reconciliation · 6/6 fault cases recovered</div></div>
+  </div>
+</div>
+
+<section class="sec" id="guarantees">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kick">01 · What the rail guarantees</div>
+      <h2>An agent can spend — inside a box the owner drew.</h2>
+      <p class="sub">Agentic commerce fails in four predictable places: standing credentials, unverified delivery, linear settlement cost, and crashes between delivery and payment. The rail closes each one in code.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="num">01 / AUTHORITY</div>
+        <h3>A signed mandate, not a stored credential</h3>
+        <p>The owner signs an EIP-191 message binding session cap, per-purchase limit, allowed endpoints and expiry to one agent. Revocation is a single state change, re-checked on every intent.</p>
+        <div class="tagrow"><span class="badge info">EIP-191</span><span class="badge">session cap</span><span class="badge">allow-list</span></div>
+        <div class="src">core/models.py · core/crypto.py · core/policy_guard.py</div>
+      </div>
+
+      <div class="card">
+        <div class="num">02 / EVIDENCE</div>
+        <h3>Proof, not promises</h3>
+        <p>Each intent passes the policy guard and is reserved atomically in one SQLite write transaction with an idempotency key — a replay returns the existing record, never a second charge. Money moves only on a provider-signed DELIVERED receipt bound to the intent digest; a forged receipt is rejected and a timeout stays reserved.</p>
+        <div class="tagrow"><span class="badge ok">idempotent</span><span class="badge warn">DeliveryUncertain</span><span class="badge">signed receipt</span></div>
+        <div class="src">core/ledger_db.py · services/mock_services.py · outputs/v3_m1_summary.json</div>
+      </div>
+
+      <div class="card">
+        <div class="num">03 / NETTING</div>
+        <h3>Pay per payee, not per purchase</h3>
+        <p>Ten purchases across two providers collapse into one on-chain transaction with two payee sub-batches: 793,606 gas → 130,347 gas. Settlement cost becomes linear in payees while every window keeps its per-purchase audit trail.</p>
+        <div class="tagrow"><span class="badge ok">−83.6% gas</span><span class="badge">window → sub-batch → event</span></div>
+        <div class="src">outputs/v3_m2/ten_purchase.json · outputs/v3_m2/gas/gas_comparison.json</div>
+      </div>
+
+      <div class="card">
+        <div class="num">04 / SCHEDULING</div>
+        <h3>Cheap gas is worthless if payments fail</h3>
+        <p>The adaptive scheduler weighs gas price, arrival rate and outstanding budget together. Under a 60-unit cap, liquidity-aware waiting completes 92.4% of purchases; switching liquidity awareness off collapses completion to 53.5%.</p>
+        <div class="tagrow"><span class="badge warn">92.4% vs 53.5%</span><span class="badge">30 paired seeds</span></div>
+        <div class="src">outputs/strategy_summary.json · experiments/run_m5_strategy.py</div>
+      </div>
+
+      <div class="card wide">
+        <div>
+          <div class="num">05 / RECOVERY &amp; RECONCILIATION</div>
+          <h3 style="margin-top:10px;">Did we pay, or not? The rail always has an answer.</h3>
+          <p>The signed transaction is persisted before broadcast. If the gateway dies after delivery and before the chain write, the payment stays DeliveryUncertain and the budget stays reserved; on restart the same signed transaction is replayed — once. Across six fault cases the four books agree in every one.</p>
+          <div class="tagrow"><span class="badge ok">6 / 6 fault cases</span><span class="badge ok">no double charge</span><span class="badge ok">no lost payment</span></div>
+          <div class="src">outputs/v3_m4/summary.json · outputs/interim_summary.json</div>
+        </div>
+        <div class="big">Δ 0.00<small>owner debit = ledger = chain events = provider credits</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="architecture" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kick">02 · Architecture</div>
+      <h2>Six stages, one signed thread.</h2>
+      <p class="sub">Click a stage to see what it does and where it lives in the repository.</p>
+    </div>
+
+    <div class="arch" id="arch">
+      <button class="node on" data-k="0"><span class="n">01</span><span><span class="tt">Owner mandate</span><span class="ss">EIP-191 signature<br>cap · limit · expiry</span></span></button>
+      <button class="node" data-k="1"><span class="n">02</span><span><span class="tt">Policy guard</span><span class="ss">signature · allow-list<br>revocation · limit</span></span></button>
+      <button class="node" data-k="2"><span class="n">03</span><span><span class="tt">Ledger + reservation</span><span class="ss">SQLite WAL · atomic<br>idempotency key</span></span></button>
+      <button class="node" data-k="3"><span class="n">04</span><span><span class="tt">LSM scheduler</span><span class="ss">gas · arrivals<br>outstanding budget</span></span></button>
+      <button class="node" data-k="4"><span class="n">05</span><span><span class="tt">SettlementLedger.sol</span><span class="ss">batch by payee<br>Solidity 0.8.20</span></span></button>
+      <button class="node" data-k="5"><span class="n">06</span><span><span class="tt">Reconciliation</span><span class="ss">four books<br>Δ 0.00</span></span></button>
+    </div>
+
+    <div class="archdetail" id="archDetail">
+      <div>
+        <h4 id="adTitle">Owner mandate</h4>
+        <p id="adBody"></p>
+        <span class="path" id="adPath"></span>
+      </div>
+      <div>
+        <ul id="adList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-sec" id="demo">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kick">03 · Guided demo</div>
+      <h2>Ninety seconds. Seven scenes. One transaction.</h2>
+      <p class="sub">Press <b>Play 90s</b> inside the frame to run the narrated walkthrough, or click any control yourself — the page is fully interactive when paused.</p>
+    </div>
+
+    <div class="frame">
+      <div class="framebar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="u">agent-payment-rails · 90s interactive demo</span>
+        <a class="btn small" href="demo.html" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+      <div class="ratio">
+        <iframe src="demo.html" title="90-second interactive demo" allow="autoplay"></iframe>
+      </div>
+    </div>
+
+    <div class="demofoot">
+      <div class="note"><b>Voiceover included.</b> English female narration, 90 seconds, synced to the seven scenes. Use <b>Space</b> to pause, <b>← →</b> to jump scenes; the audio follows the clock.</div>
+      <a class="btn" href="sandbox.html">Now try it yourself →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="sandbox-cta">
+      <div>
+        <h3>Don’t just watch — settle a transaction yourself.</h3>
+        <p>Pick a workload, sign the mandate, release intents, reject a forged receipt, aggregate by payee, settle on-chain and reconcile the four books. Run it once, or ten times; every run is recorded in your session history.</p>
+      </div>
+      <a class="btn primary" href="sandbox.html">Open the sandbox →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="evidence">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kick">04 · Evidence</div>
+      <h2>Every number on this page comes from a committed artefact.</h2>
+      <p class="sub">Nothing is re-computed in the browser. The page replays values frozen in the repository’s JSON outputs so the story cannot drift from the evidence.</p>
+    </div>
+
+    <table class="evtable">
+      <thead>
+        <tr><th>Claim</th><th>Value</th><th>Committed source</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10 purchases, 2 payees: individual vs payee-aggregated settlement</td><td class="num">793,606 → 130,347 gas (−83.6%)</td><td class="path">outputs/v3_m2/gas/gas_comparison.json</td></tr>
+        <tr><td>End-to-end 10-purchase scenario and four-party reconciliation</td><td class="num">10 intents → 1 batch · Δ 0.00</td><td class="path">outputs/v3_m2/ten_purchase.json</td></tr>
+        <tr><td>Bursty load, 60-unit cap: liquidity-aware vs ablated scheduler</td><td class="num">92.4% vs 53.5% completion · P95 4.9s vs 13.3s</td><td class="path">outputs/strategy_summary.json</td></tr>
+        <tr><td>Fault injection: six cases, crash between delivery and chain write</td><td class="num">6 / 6 passed · diff 0</td><td class="path">outputs/v3_m4/summary.json</td></tr>
+        <tr><td>Signed quote / receipt evidence chain</td><td class="num">forged receipt rejected · timeout reserved</td><td class="path">outputs/v3_m1_summary.json</td></tr>
+        <tr><td>Budget conservation and cross-layer settlement identities</td><td class="num">50 = 14 + 36 · all layers equal</td><td class="path">outputs/interim_summary.json</td></tr>
+      </tbody>
+    </table>
+
+    <div class="boundary">
+      <p><b>Honest boundaries.</b> The website and demo are narrative visualisers of the Python gateway, ledger and contracts in this repository — not the running gateway itself.</p>
+      <p>Gas figures are Py-EVM estimates (Solidity 0.8.20, optimizer 200 runs), not mainnet measurements. Scheduling results come from an event simulation over 30 paired seeds per scenario with gas fitted from the M2 receipts.</p>
+      <p>Addresses and hashes shown in the demo are shortened for legibility. No key, signature or transaction is produced by the browser.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap in">
+    <div>
+      <div class="brand" style="margin-bottom:12px;"><span class="logo"></span><span class="t"><b>Agent Payment Rails</b>FTEC5510 · Group 18</span></div>
+      <p>Signed mandates · evidence-gated authorization · payee-aggregated settlement · liquidity-aware scheduling · crash-safe reconciliation.</p>
+    </div>
+    <div style="text-align:right;">
+      <p><a href="https://github.com/Collins-ZHONG/FTEC5510" target="_blank" rel="noopener">github.com/Collins-ZHONG/FTEC5510</a><br>
+      <a href="sandbox.html">Sandbox</a> · <a href="demo.html">Guided demo</a> · <a href="SPEAKER_SCRIPT.md">Speaker script</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DATA=[
+    {t:'Owner mandate',
+     body:'The owner starts the rail by signing a mandate with their wallet. The EIP-191 signature binds a session cap, a per-purchase limit, the allowed service endpoints and an expiry to exactly one agent address. It is a revocable authorisation, not a card number or an API key.',
+     path:'core/models.py · core/crypto.py · core/policy_guard.py',
+     list:['Cap, per-tx limit and allow-list live in a signed typed record','Recovered owner address must match the registered owner','Revocation and expiry are checked before every admission','No stored credential for an attacker to steal']},
+    {t:'Policy guard',
+     body:'Before anything is reserved, every payment intent is checked against the signed mandate: signature recovery, per-purchase limit, endpoint allow-list, revocation state, expiry and a fresh idempotency key. Values come from trusted gateway state, never from the request itself.',
+     path:'core/policy_guard.py · tests/test_controls.py',
+     list:['Rejects over-limit, unlisted, expired or revoked intents','Trusted owner / service / payee maps, not request fields','A failed check never touches the budget']},
+    {t:'Ledger + reservation',
+     body:'Admission and reservation happen inside one SQLite write transaction (WAL mode). A payment moves DRAFT → RESERVED, the remaining budget drops atomically, and the idempotency key makes retries safe: the same payload returns the existing record; a different payload reusing the key is rejected.',
+     path:'core/ledger_db.py · core/schema.sql · tests/test_ledger.py',
+     list:['One write transaction: verify, reserve, record','Idempotency: replay returns the existing record','States: Reserved → Payable → Batched → Submitted → Settled','DeliveryUncertain keeps the budget reserved']},
+    {t:'LSM scheduler',
+     body:'The adaptive scheduler runs over the session’s Payable queue and combines three signals: gas price, EWMA arrival rate and outstanding budget. Liquidity pressure, hard count/amount caps and earliest deadlines override the gas trade-off, so batching never starves the budget.',
+     path:'core/scheduler.py · outputs/strategy_summary.json',
+     list:['Liquidity-aware waiting: 92.4% completion under a 60-unit cap','Ablation without liquidity awareness: 53.5%','P95 settlement wait 4.9s vs 13.3s','30 paired seeds per scenario; gas fitted from M2 receipts']},
+    {t:'SettlementLedger.sol',
+     body:'Settlement compresses a window’s ready payments into one on-chain transaction with per-payee sub-batches. The contract uses simulated session balances; the gateway performs the off-chain authorisation and ledger checks first. The mapping window → sub-batch → event keeps every purchase auditable.',
+     path:'contracts/SettlementLedger.sol · outputs/v3_m2/ten_purchase.json',
+     list:['10 purchases, 2 payees → 1 tx · 2 sub-batches','793,606 gas → 130,347 gas (−83.6%)','Cost scales with payees, not purchases','Solidity 0.8.20 · optimizer 200 runs · Py-EVM']},
+    {t:'Reconciliation',
+     body:'After settlement the rail proves the books close: owner debit on-chain, ledger settled total, chain events and provider credits must all read the same number. Allocation conservation (cap = remaining + spent) is checked as a second identity. On the reference run every figure equals 59.00, Δ 0.00.',
+     path:'outputs/interim_summary.json · outputs/v3_m4/summary.json',
+     list:['Owner debit = ledger = chain events = provider credits','Budget conservation: 50 = 14 + 36','Six fault cases: four-party difference 0 in every case','Auditable by construction, not by report']}
+  ];
+  var nodes=[].slice.call(document.querySelectorAll('#arch .node'));
+  function sel(k){
+    nodes.forEach(function(n,i){n.classList.toggle('on', i===k);});
+    var d=DATA[k];
+    document.getElementById('adTitle').textContent=d.t;
+    document.getElementById('adBody').textContent=d.body;
+    document.getElementById('adPath').textContent=d.path;
+    var ul=document.getElementById('adList'); ul.innerHTML='';
+    d.list.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+  }
+  nodes.forEach(function(n,i){n.addEventListener('click',function(){sel(i);});});
+  sel(0);
+})();
+</script>
+</body>
+</html>

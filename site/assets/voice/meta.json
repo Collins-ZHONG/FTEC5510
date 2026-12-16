@@ -1,0 +1,51 @@
+[
+  {
+    "id": "s1",
+    "slot": 10.0,
+    "dur": 9.432,
+    "rate": 21,
+    "text": "Meet Maya, an AI agent. Her owner signs a mandate: one hundred cap, fifteen per purchase, two providers. EIP-191 signed, not stored."
+  },
+  {
+    "id": "s2",
+    "slot": 16.0,
+    "dur": 15.336,
+    "rate": 7,
+    "text": "Maya buys as she works: seven data calls at two, three compute calls at fifteen \u2014 fifty-nine total. Each intent is checked against the mandate and reserved atomically with an idempotency key. Replay it: existing record, no second charge."
+  },
+  {
+    "id": "s3",
+    "slot": 16.0,
+    "dur": 14.952,
+    "rate": 0,
+    "text": "Before executing, the gateway checks the provider's signed quote. After executing, the provider signs a receipt bound to the intent digest. Only a matching delivered receipt becomes payable. Forged receipts are rejected on the spot."
+  },
+  {
+    "id": "s4",
+    "slot": 16.0,
+    "dur": 15.312,
+    "rate": 10,
+    "text": "Now settlement. Paying separately costs seven hundred ninety-three thousand gas across ten transactions. Aggregate by payee: one transaction, same fifty-nine units, one hundred thirty thousand gas. Saved: eighty-three point six percent."
+  },
+  {
+    "id": "s5",
+    "slot": 14.0,
+    "dur": 13.416,
+    "rate": 16,
+    "text": "Timing matters as much as netting. The scheduler weighs gas price, arrivals and outstanding budget together. Under a tight sixty-unit cap, liquidity-aware waiting completes ninety-two percent of purchases. Without it: fifty-three."
+  },
+  {
+    "id": "s6",
+    "slot": 11.0,
+    "dur": 10.464,
+    "rate": 12,
+    "text": "Now the costly failure. Cut the gateway after delivery, before the chain write. Payment stays uncertain, budget reserved. Restart replays the same transaction once."
+  },
+  {
+    "id": "s7",
+    "slot": 7.0,
+    "dur": 6.528,
+    "rate": 14,
+    "text": "Ten purchases, two providers, one settlement. Four books agree: fifty-nine. Difference: zero."
+  }
+]

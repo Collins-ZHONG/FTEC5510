@@ -1,5 +1,22 @@
 # FTEC5510
 
+## 演示网站（90 秒交互 Demo · 沙盒 · 英文配音）
+
+`site/` 是一套零依赖的静态网站：首页讲清四项保证与架构、内嵌带英文女声配音的 90 秒交互 Demo，并提供可反复点击完成交易的沙盒页。
+
+```bash
+python3 -m http.server 8000 --directory site
+# 打开 http://localhost:8000
+```
+
+- `site/index.html`：首页（保证、架构、90s Demo、证据表）
+- `site/demo.html`：90 秒七场景交互演示，含 `Voice: On/Off` 与同步配音
+- `site/sandbox.html`：自己点鼠标完成交易（授权 → 预留 → 回执 → 净额结算 → 对账），可连续多笔
+- `site/assets/narration-90s.mp3`：90.0 秒英文女声配音（en-US-AvaNeural）
+
+详见 [site/README.md](site/README.md)。
+
+
 ## 中期项目环境（Windows PowerShell）
 
 需要 Python 3.11、uv 和网络访问。在项目根目录执行：

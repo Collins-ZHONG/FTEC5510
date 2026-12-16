@@ -4,6 +4,8 @@ A single-file, offline, presenter-driven demo for the **FTEC5510 Group 18** agen
 It tells one continuous story in **90 seconds** and uses real artefacts from this repository
 (`outputs/`, `core/`, `contracts/`, `services/`) as its numbers, states and trust boundaries.
 
+> 新版网站入口见 [`../../site/`](../../site/)：`site/demo.html` 在本页基础上加入了 90 秒英文女声配音（`Voice: On/Off`），`site/sandbox.html` 可自由点击完成多笔交易。
+
 ## Run it
 
 No build step, no network, no dependencies:
